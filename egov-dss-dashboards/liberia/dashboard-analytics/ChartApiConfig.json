@@ -407,7 +407,7 @@
     "insight": {},
     "_comment": "Households ITNs Redeemed Map Bednets ICCD District"
   },
-  "itnRegHh": {
+  "bednetRegHh": {
     "chartName": "DSS_SI_ITN_REG_HH",
     "chartType": "metric",
     "valueType": "number",
@@ -429,7 +429,7 @@
       }
     ]
   },
-  "itnRegHhTotal": {
+  "bednetRegHhTotal": {
     "chartName": "DSS_ITN_REG_HH_TOTAL",
     "chartType": "metric",
     "valueType": "number",
@@ -451,7 +451,7 @@
       }
     ]
   },
-  "itnRegPopTotal": {
+  "bednetRegPopTotal": {
     "chartName": "DSS_ITN_REG_POP_TOTAL",
     "chartType": "metric",
     "valueType": "number",
@@ -473,7 +473,7 @@
       }
     ]
   },
-  "itnRegAvgHhSize": {
+  "bednetRegAvgHhSize": {
     "chartName": "DSS_ITN_REG_AVG_HH_SIZE",
     "chartType": "metric",
     "valueType": "number",
@@ -503,7 +503,7 @@
       }
     ]
   },
-  "itnRegItnRequired": {
+  "bednetRegItnRequired": {
     "chartName": "DSS_SI_ITN_REG_ITN_REQUIRED",
     "chartType": "metric",
     "valueType": "number",
@@ -525,7 +525,7 @@
       }
     ]
   },
-  "itnRegSettlementsPlanned": {
+  "bednetRegSettlementsPlanned": {
     "chartName": "DSS_ITN_REG_SETTLEMENTS_PLANNED",
     "chartType": "metric",
     "valueType": "number",
@@ -547,7 +547,7 @@
       }
     ]
   },
-  "itnRegSettlementsRegistered": {
+  "bednetRegSettlementsRegistered": {
     "chartName": "DSS_ITN_REG_SETTLEMENTS_REGISTERED",
     "chartType": "metric",
     "valueType": "number",
@@ -569,7 +569,7 @@
       }
     ]
   },
-  "itnRegSettlementsOutstanding": {
+  "bednetRegSettlementsOutstanding": {
     "chartName": "DSS_ITN_REG_SETTLEMENTS_OUTSTANDING",
     "chartType": "metric",
     "valueType": "number",
@@ -599,7 +599,7 @@
       }
     ]
   },
-  "itnRegSettlementsPct": {
+  "bednetRegSettlementsPct": {
     "chartName": "DSS_ITN_REG_SETTLEMENTS_PCT",
     "chartType": "metric",
     "valueType": "percentage",
@@ -629,11 +629,11 @@
       }
     ]
   },
-  "itnRegHhPctByDistrict": {
+  "bednetRegHhPctByDistrict": {
     "chartName": "DSS_ITN_REG_HH_PCT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegHhPctByPhu",
+    "drillChart": "bednetRegHhPctByPhu",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -667,11 +667,11 @@
       }
     ]
   },
-  "itnRegHhPctByPhu": {
+  "bednetRegHhPctByPhu": {
     "chartName": "DSS_ITN_REG_HH_PCT_BY_PHU",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegHhPctByDp",
+    "drillChart": "bednetRegHhPctByDp",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -705,11 +705,11 @@
       }
     ]
   },
-  "itnRegHhPctByDp": {
+  "bednetRegHhPctByDp": {
     "chartName": "DSS_ITN_REG_HH_PCT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegHhPctByCommunity",
+    "drillChart": "bednetRegHhPctByCommunity",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -743,7 +743,7 @@
       }
     ]
   },
-  "itnRegHhPctByCommunity": {
+  "bednetRegHhPctByCommunity": {
     "chartName": "DSS_ITN_REG_HH_PCT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "percentage",
@@ -776,11 +776,11 @@
       }
     ]
   },
-  "itnRegHhCountByDistrict": {
+  "bednetRegHhCountByDistrict": {
     "chartName": "DSS_ITN_REG_HH_COUNT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegHhCountByPhu",
+    "drillChart": "bednetRegHhCountByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -814,11 +814,11 @@
       }
     ]
   },
-  "itnRegHhCountByPhu": {
+  "bednetRegHhCountByPhu": {
     "chartName": "DSS_ITN_REG_HH_COUNT_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegHhCountByDp",
+    "drillChart": "bednetRegHhCountByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -852,11 +852,11 @@
       }
     ]
   },
-  "itnRegHhCountByDp": {
+  "bednetRegHhCountByDp": {
     "chartName": "DSS_ITN_REG_HH_COUNT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegHhCountByCommunity",
+    "drillChart": "bednetRegHhCountByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -890,7 +890,7 @@
       }
     ]
   },
-  "itnRegHhCountByCommunity": {
+  "bednetRegHhCountByCommunity": {
     "chartName": "DSS_ITN_REG_HH_COUNT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "number",
@@ -923,11 +923,11 @@
       }
     ]
   },
-  "itnRegPopPctByDistrict": {
+  "bednetRegPopPctByDistrict": {
     "chartName": "DSS_ITN_REG_POP_PCT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegPopPctByPhu",
+    "drillChart": "bednetRegPopPctByPhu",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -961,11 +961,11 @@
       }
     ]
   },
-  "itnRegPopPctByPhu": {
+  "bednetRegPopPctByPhu": {
     "chartName": "DSS_ITN_REG_POP_PCT_BY_PHU",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegPopPctByDp",
+    "drillChart": "bednetRegPopPctByDp",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -999,11 +999,11 @@
       }
     ]
   },
-  "itnRegPopPctByDp": {
+  "bednetRegPopPctByDp": {
     "chartName": "DSS_ITN_REG_POP_PCT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegPopPctByCommunity",
+    "drillChart": "bednetRegPopPctByCommunity",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -1037,7 +1037,7 @@
       }
     ]
   },
-  "itnRegPopPctByCommunity": {
+  "bednetRegPopPctByCommunity": {
     "chartName": "DSS_ITN_REG_POP_PCT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "percentage",
@@ -1070,11 +1070,11 @@
       }
     ]
   },
-  "itnRegPopCountByDistrict": {
+  "bednetRegPopCountByDistrict": {
     "chartName": "DSS_ITN_REG_POP_COUNT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegPopCountByPhu",
+    "drillChart": "bednetRegPopCountByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1108,11 +1108,11 @@
       }
     ]
   },
-  "itnRegPopCountByPhu": {
+  "bednetRegPopCountByPhu": {
     "chartName": "DSS_ITN_REG_POP_COUNT_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegPopCountByDp",
+    "drillChart": "bednetRegPopCountByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1146,11 +1146,11 @@
       }
     ]
   },
-  "itnRegPopCountByDp": {
+  "bednetRegPopCountByDp": {
     "chartName": "DSS_ITN_REG_POP_COUNT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegPopCountByCommunity",
+    "drillChart": "bednetRegPopCountByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1184,7 +1184,7 @@
       }
     ]
   },
-  "itnRegPopCountByCommunity": {
+  "bednetRegPopCountByCommunity": {
     "chartName": "DSS_ITN_REG_POP_COUNT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "number",
@@ -1217,11 +1217,11 @@
       }
     ]
   },
-  "itnRegCommPctByDistrict": {
+  "bednetRegCommPctByDistrict": {
     "chartName": "DSS_ITN_REG_COMM_PCT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegCommPctByPhu",
+    "drillChart": "bednetRegCommPctByPhu",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -1255,11 +1255,11 @@
       }
     ]
   },
-  "itnRegCommPctByPhu": {
+  "bednetRegCommPctByPhu": {
     "chartName": "DSS_ITN_REG_COMM_PCT_BY_PHU",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnRegCommPctByDp",
+    "drillChart": "bednetRegCommPctByDp",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -1293,7 +1293,7 @@
       }
     ]
   },
-  "itnRegCommPctByDp": {
+  "bednetRegCommPctByDp": {
     "chartName": "DSS_ITN_REG_COMM_PCT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "percentage",
@@ -1326,11 +1326,11 @@
       }
     ]
   },
-  "itnRegCommCountByDistrict": {
+  "bednetRegCommCountByDistrict": {
     "chartName": "DSS_ITN_REG_COMM_COUNT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegCommCountByPhu",
+    "drillChart": "bednetRegCommCountByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1364,11 +1364,11 @@
       }
     ]
   },
-  "itnRegCommCountByPhu": {
+  "bednetRegCommCountByPhu": {
     "chartName": "DSS_ITN_REG_COMM_COUNT_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegCommCountByDp",
+    "drillChart": "bednetRegCommCountByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1402,7 +1402,7 @@
       }
     ]
   },
-  "itnRegCommCountByDp": {
+  "bednetRegCommCountByDp": {
     "chartName": "DSS_ITN_REG_COMM_COUNT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
@@ -1435,11 +1435,11 @@
       }
     ]
   },
-  "itnRegItnByDistrict": {
+  "bednetRegItnByDistrict": {
     "chartName": "DSS_ITN_REG_ITN_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegItnByPhu",
+    "drillChart": "bednetRegItnByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1465,11 +1465,11 @@
       }
     ]
   },
-  "itnRegItnByPhu": {
+  "bednetRegItnByPhu": {
     "chartName": "DSS_ITN_REG_ITN_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegItnByDp",
+    "drillChart": "bednetRegItnByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1495,11 +1495,11 @@
       }
     ]
   },
-  "itnRegItnByDp": {
+  "bednetRegItnByDp": {
     "chartName": "DSS_ITN_REG_ITN_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegItnByCommunity",
+    "drillChart": "bednetRegItnByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1525,7 +1525,7 @@
       }
     ]
   },
-  "itnRegItnByCommunity": {
+  "bednetRegItnByCommunity": {
     "chartName": "DSS_ITN_REG_ITN_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "number",
@@ -1550,11 +1550,11 @@
       }
     ]
   },
-  "itnRegSummaryByDistrict": {
+  "bednetRegSummaryByDistrict": {
     "chartName": "DSS_ITN_REG_SUMMARY_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnRegSummaryByPhu",
+    "drillChart": "bednetRegSummaryByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1677,11 +1677,11 @@
       }
     ]
   },
-  "itnRegSummaryByPhu": {
+  "bednetRegSummaryByPhu": {
     "chartName": "DSS_ITN_REG_SUMMARY_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnRegSummaryByDp",
+    "drillChart": "bednetRegSummaryByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1804,11 +1804,11 @@
       }
     ]
   },
-  "itnRegSummaryByDp": {
+  "bednetRegSummaryByDp": {
     "chartName": "DSS_ITN_REG_SUMMARY_BY_DISTRIBUTIONPOINT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnRegSummaryByCommunity",
+    "drillChart": "bednetRegSummaryByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -1931,7 +1931,7 @@
       }
     ]
   },
-  "itnRegSummaryByCommunity": {
+  "bednetRegSummaryByCommunity": {
     "chartName": "DSS_ITN_REG_SUMMARY_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -2053,7 +2053,7 @@
       }
     ]
   },
-  "itnRegDaily": {
+  "bednetRegDaily": {
     "chartName": "DSS_ITN_REG_DAILY",
     "chartType": "line",
     "valueType": "number",
@@ -2077,7 +2077,7 @@
     "isCumulative": false,
     "interval": "day"
   },
-  "itnRegDailyCum": {
+  "bednetRegDailyCum": {
     "chartName": "DSS_ITN_REG_DAILY_CUM",
     "chartType": "line",
     "valueType": "number",
@@ -2101,7 +2101,7 @@
     "isCumulative": true,
     "interval": "day"
   },
-  "itnRegHhTargetN": {
+  "bednetRegHhTargetN": {
     "chartName": "DSS_SI_ITN_REG_HH_TARGET_N",
     "chartType": "metric",
     "valueType": "number",
@@ -2123,7 +2123,7 @@
       }
     ]
   },
-  "itnRegHhCoverageN": {
+  "bednetRegHhCoverageN": {
     "chartName": "DSS_SI_ITN_REG_HH_COVERAGE_N",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2153,7 +2153,7 @@
       }
     ]
   },
-  "itnRegPopTargetN": {
+  "bednetRegPopTargetN": {
     "chartName": "DSS_SI_ITN_REG_POP_TARGET_N",
     "chartType": "metric",
     "valueType": "number",
@@ -2175,7 +2175,7 @@
       }
     ]
   },
-  "itnRegHhTargetP": {
+  "bednetRegHhTargetP": {
     "chartName": "DSS_ITN_REG_HH_TARGET_P",
     "chartType": "metric",
     "valueType": "number",
@@ -2197,7 +2197,7 @@
       }
     ]
   },
-  "itnRegHhCoverageP": {
+  "bednetRegHhCoverageP": {
     "chartName": "DSS_ITN_REG_HH_COVERAGE_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2227,7 +2227,7 @@
       }
     ]
   },
-  "itnRegOutstandingP": {
+  "bednetRegOutstandingP": {
     "chartName": "DSS_ITN_REG_OUTSTANDING_P",
     "chartType": "metric",
     "valueType": "number",
@@ -2257,7 +2257,7 @@
       }
     ]
   },
-  "itnRegOutstandingD": {
+  "bednetRegOutstandingD": {
     "chartName": "DSS_ITN_REG_OUTSTANDING_D",
     "chartType": "metric",
     "valueType": "number",
@@ -2287,7 +2287,7 @@
       }
     ]
   },
-  "itnRegPopTargetP": {
+  "bednetRegPopTargetP": {
     "chartName": "DSS_ITN_REG_POP_TARGET_P",
     "chartType": "metric",
     "valueType": "number",
@@ -2309,7 +2309,7 @@
       }
     ]
   },
-  "itnRegPopCoverageP": {
+  "bednetRegPopCoverageP": {
     "chartName": "DSS_ITN_REG_POP_COVERAGE_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2339,7 +2339,7 @@
       }
     ]
   },
-  "itnRegPopCoverageD": {
+  "bednetRegPopCoverageD": {
     "chartName": "DSS_ITN_REG_POP_COVERAGE_D",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2369,11 +2369,11 @@
       }
     ]
   },
-  "itnRegCoverageByAreaP": {
+  "bednetRegCoverageByAreaP": {
     "chartName": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_P",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnRegCoverageByAreaD",
+    "drillChart": "bednetRegCoverageByAreaD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -2407,7 +2407,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnRegRegistrarSyncP": {
+  "bednetRegRegistrarSyncP": {
     "chartName": "DSS_ITN_REG_REGISTRAR_SYNC_P",
     "chartType": "xtable",
     "valueType": "number",
@@ -2452,11 +2452,11 @@
       }
     ]
   },
-  "itnRegRegistrarSyncTableP": {
+  "bednetRegRegistrarSyncTableP": {
     "chartName": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnRegRegistrarSyncTableD",
+    "drillChart": "bednetRegRegistrarSyncTableD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -2504,7 +2504,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnDqByAreaP": {
+  "bednetDqByAreaP": {
     "chartName": "DSS_SI_ITN_DQ_BY_AREA_P",
     "chartType": "line",
     "valueType": "number",
@@ -2528,11 +2528,11 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnDqSummaryP": {
+  "bednetDqSummaryP": {
     "chartName": "DSS_SI_ITN_DQ_SUMMARY_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDqSummaryD",
+    "drillChart": "bednetDqSummaryD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -2565,7 +2565,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnRegHhTargetD": {
+  "bednetRegHhTargetD": {
     "chartName": "DSS_SI_ITN_REG_HH_TARGET_D",
     "chartType": "metric",
     "valueType": "number",
@@ -2587,7 +2587,7 @@
       }
     ]
   },
-  "itnRegHhCoverageD": {
+  "bednetRegHhCoverageD": {
     "chartName": "DSS_SI_ITN_REG_HH_COVERAGE_D",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2617,7 +2617,7 @@
       }
     ]
   },
-  "itnRegPopTargetD": {
+  "bednetRegPopTargetD": {
     "chartName": "DSS_SI_ITN_REG_POP_TARGET_D",
     "chartType": "metric",
     "valueType": "number",
@@ -2639,7 +2639,7 @@
       }
     ]
   },
-  "itnRegCoverageByAreaD": {
+  "bednetRegCoverageByAreaD": {
     "chartName": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
@@ -2671,7 +2671,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnRegRegistrarSyncD": {
+  "bednetRegRegistrarSyncD": {
     "chartName": "DSS_SI_ITN_REG_REGISTRAR_SYNC_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -2716,7 +2716,7 @@
       }
     ]
   },
-  "itnRegRegistrarSyncTableD": {
+  "bednetRegRegistrarSyncTableD": {
     "chartName": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -2750,7 +2750,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnDqByAreaD": {
+  "bednetDqByAreaD": {
     "chartName": "DSS_SI_ITN_DQ_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
@@ -2774,7 +2774,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnDqSummaryD": {
+  "bednetDqSummaryD": {
     "chartName": "DSS_SI_ITN_DQ_SUMMARY_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -2804,7 +2804,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnDstHhEligible": {
+  "bednetDstHhEligible": {
     "chartName": "DSS_ITN_DST_HH_ELIGIBLE",
     "chartType": "metric",
     "valueType": "number",
@@ -2826,7 +2826,7 @@
       }
     ]
   },
-  "itnDstHhServed": {
+  "bednetDstHhServed": {
     "chartName": "DSS_ITN_DST_HH_SERVED",
     "chartType": "metric",
     "valueType": "number",
@@ -2848,7 +2848,7 @@
       }
     ]
   },
-  "itnDstHhUnserved": {
+  "bednetDstHhUnserved": {
     "chartName": "DSS_ITN_DST_HH_UNSERVED",
     "chartType": "metric",
     "valueType": "number",
@@ -2878,7 +2878,7 @@
       }
     ]
   },
-  "itnDstHhCoverageP": {
+  "bednetDstHhCoverageP": {
     "chartName": "DSS_ITN_DST_HH_COVERAGE_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -2908,7 +2908,7 @@
       }
     ]
   },
-  "itnDstItnRequired": {
+  "bednetDstItnRequired": {
     "chartName": "DSS_ITN_DST_ITN_REQUIRED",
     "chartType": "metric",
     "valueType": "number",
@@ -2930,7 +2930,7 @@
       }
     ]
   },
-  "itnDstItnDistributed": {
+  "bednetDstItnDistributed": {
     "chartName": "DSS_ITN_DST_ITN_DISTRIBUTED",
     "chartType": "metric",
     "valueType": "number",
@@ -2952,7 +2952,7 @@
       }
     ]
   },
-  "itnDstItnRemaining": {
+  "bednetDstItnRemaining": {
     "chartName": "DSS_ITN_DST_ITN_REMAINING",
     "chartType": "metric",
     "valueType": "number",
@@ -2982,7 +2982,7 @@
       }
     ]
   },
-  "itnDstItnCoverageP": {
+  "bednetDstItnCoverageP": {
     "chartName": "DSS_ITN_DST_ITN_COVERAGE_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -3012,7 +3012,7 @@
       }
     ]
   },
-  "itnDstPopRegistered": {
+  "bednetDstPopRegistered": {
     "chartName": "DSS_ITN_DST_POP_REGISTERED",
     "chartType": "metric",
     "valueType": "number",
@@ -3034,7 +3034,7 @@
       }
     ]
   },
-  "itnDstPopCovered": {
+  "bednetDstPopCovered": {
     "chartName": "DSS_ITN_DST_POP_COVERED",
     "chartType": "metric",
     "valueType": "number",
@@ -3056,7 +3056,7 @@
       }
     ]
   },
-  "itnDstPopRemaining": {
+  "bednetDstPopRemaining": {
     "chartName": "DSS_ITN_DST_POP_REMAINING",
     "chartType": "metric",
     "valueType": "number",
@@ -3086,7 +3086,7 @@
       }
     ]
   },
-  "itnDstPopCoveredP": {
+  "bednetDstPopCoveredP": {
     "chartName": "DSS_ITN_DST_POP_COVERED_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -3116,11 +3116,11 @@
       }
     ]
   },
-  "itnDstHhPctByDistrict": {
+  "bednetDstHhPctByDistrict": {
     "chartName": "DSS_ITN_DST_HH_PCT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstHhPctByPhu",
+    "drillChart": "bednetDstHhPctByPhu",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3154,11 +3154,11 @@
       }
     ]
   },
-  "itnDstHhPctByPhu": {
+  "bednetDstHhPctByPhu": {
     "chartName": "DSS_ITN_DST_HH_PCT_BY_PHU",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstHhPctByDp",
+    "drillChart": "bednetDstHhPctByDp",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3192,11 +3192,11 @@
       }
     ]
   },
-  "itnDstHhPctByDp": {
+  "bednetDstHhPctByDp": {
     "chartName": "DSS_ITN_DST_HH_PCT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstHhPctByCommunity",
+    "drillChart": "bednetDstHhPctByCommunity",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3230,7 +3230,7 @@
       }
     ]
   },
-  "itnDstHhPctByCommunity": {
+  "bednetDstHhPctByCommunity": {
     "chartName": "DSS_ITN_DST_HH_PCT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "percentage",
@@ -3263,11 +3263,11 @@
       }
     ]
   },
-  "itnDstHhCountByDistrict": {
+  "bednetDstHhCountByDistrict": {
     "chartName": "DSS_ITN_DST_HH_COUNT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstHhCountByPhu",
+    "drillChart": "bednetDstHhCountByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3301,11 +3301,11 @@
       }
     ]
   },
-  "itnDstHhCountByPhu": {
+  "bednetDstHhCountByPhu": {
     "chartName": "DSS_ITN_DST_HH_COUNT_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstHhCountByDp",
+    "drillChart": "bednetDstHhCountByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3339,11 +3339,11 @@
       }
     ]
   },
-  "itnDstHhCountByDp": {
+  "bednetDstHhCountByDp": {
     "chartName": "DSS_ITN_DST_HH_COUNT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstHhCountByCommunity",
+    "drillChart": "bednetDstHhCountByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3377,7 +3377,7 @@
       }
     ]
   },
-  "itnDstHhCountByCommunity": {
+  "bednetDstHhCountByCommunity": {
     "chartName": "DSS_ITN_DST_HH_COUNT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "number",
@@ -3410,11 +3410,11 @@
       }
     ]
   },
-  "itnDstItnPctByDistrict": {
+  "bednetDstItnPctByDistrict": {
     "chartName": "DSS_ITN_DST_ITN_PCT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstItnPctByPhu",
+    "drillChart": "bednetDstItnPctByPhu",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3448,11 +3448,11 @@
       }
     ]
   },
-  "itnDstItnPctByPhu": {
+  "bednetDstItnPctByPhu": {
     "chartName": "DSS_ITN_DST_ITN_PCT_BY_PHU",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstItnPctByDp",
+    "drillChart": "bednetDstItnPctByDp",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3486,11 +3486,11 @@
       }
     ]
   },
-  "itnDstItnPctByDp": {
+  "bednetDstItnPctByDp": {
     "chartName": "DSS_ITN_DST_ITN_PCT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "percentage",
-    "drillChart": "itnDstItnPctByCommunity",
+    "drillChart": "bednetDstItnPctByCommunity",
     "documentType": "_doc",
     "action": "percentage",
     "aggregationPaths": [
@@ -3524,7 +3524,7 @@
       }
     ]
   },
-  "itnDstItnPctByCommunity": {
+  "bednetDstItnPctByCommunity": {
     "chartName": "DSS_ITN_DST_ITN_PCT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "percentage",
@@ -3557,11 +3557,11 @@
       }
     ]
   },
-  "itnDstItnCountByDistrict": {
+  "bednetDstItnCountByDistrict": {
     "chartName": "DSS_ITN_DST_ITN_COUNT_BY_DISTRICT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstItnCountByPhu",
+    "drillChart": "bednetDstItnCountByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3595,11 +3595,11 @@
       }
     ]
   },
-  "itnDstItnCountByPhu": {
+  "bednetDstItnCountByPhu": {
     "chartName": "DSS_ITN_DST_ITN_COUNT_BY_PHU",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstItnCountByDp",
+    "drillChart": "bednetDstItnCountByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3633,11 +3633,11 @@
       }
     ]
   },
-  "itnDstItnCountByDp": {
+  "bednetDstItnCountByDp": {
     "chartName": "DSS_ITN_DST_ITN_COUNT_BY_DISTRIBUTIONPOINT",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstItnCountByCommunity",
+    "drillChart": "bednetDstItnCountByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3671,7 +3671,7 @@
       }
     ]
   },
-  "itnDstItnCountByCommunity": {
+  "bednetDstItnCountByCommunity": {
     "chartName": "DSS_ITN_DST_ITN_COUNT_BY_COMMUNITY",
     "chartType": "line",
     "valueType": "number",
@@ -3704,7 +3704,7 @@
       }
     ]
   },
-  "itnDstHhDaily": {
+  "bednetDstHhDaily": {
     "chartName": "DSS_ITN_DST_HH_DAILY",
     "chartType": "line",
     "valueType": "number",
@@ -3728,7 +3728,7 @@
     "isCumulative": false,
     "interval": "day"
   },
-  "itnDstHhDailyCum": {
+  "bednetDstHhDailyCum": {
     "chartName": "DSS_ITN_DST_HH_DAILY_CUM",
     "chartType": "line",
     "valueType": "number",
@@ -3752,7 +3752,7 @@
     "isCumulative": true,
     "interval": "day"
   },
-  "itnDstItnDaily": {
+  "bednetDstItnDaily": {
     "chartName": "DSS_ITN_DST_ITN_DAILY",
     "chartType": "line",
     "valueType": "number",
@@ -3776,7 +3776,7 @@
     "isCumulative": false,
     "interval": "day"
   },
-  "itnDstItnDailyCum": {
+  "bednetDstItnDailyCum": {
     "chartName": "DSS_ITN_DST_ITN_DAILY_CUM",
     "chartType": "line",
     "valueType": "number",
@@ -3800,7 +3800,7 @@
     "isCumulative": true,
     "interval": "day"
   },
-  "itnDstServed": {
+  "bednetDstServed": {
     "chartName": "DSS_SI_ITN_DST_SERVED",
     "chartType": "metric",
     "valueType": "number",
@@ -3822,7 +3822,7 @@
       }
     ]
   },
-  "itnDstServedTotal": {
+  "bednetDstServedTotal": {
     "chartName": "DSS_SI_ITN_DST_SERVED_TOTAL",
     "chartType": "metric",
     "valueType": "number",
@@ -3844,7 +3844,7 @@
       }
     ]
   },
-  "itnDstEligible": {
+  "bednetDstEligible": {
     "chartName": "DSS_SI_ITN_DST_ELIGIBLE",
     "chartType": "metric",
     "valueType": "number",
@@ -3874,7 +3874,7 @@
       }
     ]
   },
-  "itnDstCoverage": {
+  "bednetDstCoverage": {
     "chartName": "DSS_SI_ITN_DST_COVERAGE",
     "chartType": "metric",
     "valueType": "percentage",
@@ -3904,7 +3904,7 @@
       }
     ]
   },
-  "itnDstNets": {
+  "bednetDstNets": {
     "chartName": "DSS_SI_ITN_DST_NETS",
     "chartType": "metric",
     "valueType": "number",
@@ -3926,7 +3926,7 @@
       }
     ]
   },
-  "itnDstNetsTotal": {
+  "bednetDstNetsTotal": {
     "chartName": "DSS_SI_ITN_DST_NETS_TOTAL",
     "chartType": "metric",
     "valueType": "number",
@@ -3948,7 +3948,7 @@
       }
     ]
   },
-  "itnDstNetsCoverage": {
+  "bednetDstNetsCoverage": {
     "chartName": "DSS_SI_ITN_DST_NETS_COVERAGE",
     "chartType": "metric",
     "valueType": "percentage",
@@ -3978,7 +3978,7 @@
       }
     ]
   },
-  "itnDstPopTotal": {
+  "bednetDstPopTotal": {
     "chartName": "DSS_SI_ITN_DST_POP_TOTAL",
     "chartType": "metric",
     "valueType": "number",
@@ -4000,7 +4000,7 @@
       }
     ]
   },
-  "itnDstSummaryByDay": {
+  "bednetDstSummaryByDay": {
     "chartName": "DSS_SI_ITN_DST_SUMMARY_BY_DAY",
     "chartType": "xtable",
     "valueType": "number",
@@ -4028,7 +4028,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnDstPopCoverageN": {
+  "bednetDstPopCoverageN": {
     "chartName": "DSS_SI_ITN_DST_POP_COVERAGE_N",
     "chartType": "metric",
     "valueType": "percentage",
@@ -4058,11 +4058,11 @@
       }
     ]
   },
-  "itnCoverageSummaryN": {
+  "bednetCoverageSummaryN": {
     "chartName": "DSS_SI_ITN_COVERAGE_SUMMARY_N",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstSummaryP",
+    "drillChart": "bednetDstSummaryP",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4140,7 +4140,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnDstPopCoverageP": {
+  "bednetDstPopCoverageP": {
     "chartName": "DSS_SI_ITN_DST_POP_COVERAGE_P",
     "chartType": "metric",
     "valueType": "percentage",
@@ -4170,11 +4170,11 @@
       }
     ]
   },
-  "itnDstCoverageByAreaP": {
+  "bednetDstCoverageByAreaP": {
     "chartName": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_P",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "itnDstCoverageByAreaD",
+    "drillChart": "bednetDstCoverageByAreaD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4208,11 +4208,11 @@
     ],
     "kind": "drillDown"
   },
-  "itnDstSummaryP": {
+  "bednetDstSummaryP": {
     "chartName": "DSS_SI_ITN_DST_SUMMARY_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstSummaryD",
+    "drillChart": "bednetDstSummaryD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4309,7 +4309,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnDstDistributorSyncP": {
+  "bednetDstDistributorSyncP": {
     "chartName": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_P",
     "chartType": "xtable",
     "valueType": "number",
@@ -4354,11 +4354,11 @@
       }
     ]
   },
-  "itnDstDistributorSyncTableP": {
+  "bednetDstDistributorSyncTableP": {
     "chartName": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstDistributorSyncTableD",
+    "drillChart": "bednetDstDistributorSyncTableD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4406,7 +4406,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnDstPopCoverageD": {
+  "bednetDstPopCoverageD": {
     "chartName": "DSS_SI_ITN_DST_POP_COVERAGE_D",
     "chartType": "metric",
     "valueType": "percentage",
@@ -4436,7 +4436,7 @@
       }
     ]
   },
-  "itnDstCoverageByAreaD": {
+  "bednetDstCoverageByAreaD": {
     "chartName": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
@@ -4468,11 +4468,11 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnDstSummaryD": {
+  "bednetDstSummaryD": {
     "chartName": "DSS_SI_ITN_DST_SUMMARY_D",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstSummaryByDp",
+    "drillChart": "bednetDstSummaryByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4568,11 +4568,11 @@
       }
     ]
   },
-  "itnDstSummaryByPhu": {
+  "bednetDstSummaryByPhu": {
     "chartName": "DSS_ITN_DST_SUMMARY_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstSummaryByDp",
+    "drillChart": "bednetDstSummaryByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4585,7 +4585,7 @@
       "Nets (negated)"
     ],
     "insight": {},
-    "_comment": "Distribution summary by health facility, drills to itnDstSummaryByDp. Households registered = consent not FALSE; Households served = value_count householdId on ADMINISTRATION_SUCCESS + isDelivered; ITNs required = sum of additionalDetails.requiredBednets over consent TRUE households.",
+    "_comment": "Distribution summary by health facility, drills to bednetDstSummaryByDp. Households registered = consent not FALSE; Households served = value_count householdId on ADMINISTRATION_SUCCESS + isDelivered; ITNs required = sum of additionalDetails.requiredBednets over consent TRUE households.",
     "queries": [
       {
         "module": "COMMON",
@@ -4668,11 +4668,11 @@
       }
     ]
   },
-  "itnDstSummaryByDp": {
+  "bednetDstSummaryByDp": {
     "chartName": "DSS_ITN_DST_SUMMARY_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnDstSummaryByCommunity",
+    "drillChart": "bednetDstSummaryByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4685,7 +4685,7 @@
       "Nets (negated)"
     ],
     "insight": {},
-    "_comment": "Distribution summary by Distribution point, drills to itnDstSummaryByCommunity. Households registered = consent not FALSE; Households served = value_count householdId on ADMINISTRATION_SUCCESS + isDelivered; ITNs required = sum of additionalDetails.requiredBednets over consent TRUE households.",
+    "_comment": "Distribution summary by Distribution point, drills to bednetDstSummaryByCommunity. Households registered = consent not FALSE; Households served = value_count householdId on ADMINISTRATION_SUCCESS + isDelivered; ITNs required = sum of additionalDetails.requiredBednets over consent TRUE households.",
     "queries": [
       {
         "module": "COMMON",
@@ -4768,7 +4768,7 @@
       }
     ]
   },
-  "itnDstSummaryByCommunity": {
+  "bednetDstSummaryByCommunity": {
     "chartName": "DSS_ITN_DST_SUMMARY_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -4863,7 +4863,7 @@
     ],
     "filterKeys": []
   },
-  "itnDstDistributorSyncD": {
+  "bednetDstDistributorSyncD": {
     "chartName": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -4908,7 +4908,7 @@
       }
     ]
   },
-  "itnDstDistributorSyncTableD": {
+  "bednetDstDistributorSyncTableD": {
     "chartName": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -4942,7 +4942,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnWfRegistrars": {
+  "bednetWfRegistrars": {
     "chartName": "DSS_SI_ITN_WF_REGISTRARS",
     "chartType": "xtable",
     "valueType": "number",
@@ -4970,7 +4970,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnWfDistributors": {
+  "bednetWfDistributors": {
     "chartName": "DSS_SI_ITN_WF_DISTRIBUTORS",
     "chartType": "xtable",
     "valueType": "number",
@@ -4999,7 +4999,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnSysSyncTrend": {
+  "bednetSysSyncTrend": {
     "chartName": "DSS_SI_ITN_SYS_SYNC_TREND",
     "chartType": "line",
     "valueType": "number",
@@ -5023,7 +5023,7 @@
     "isCumulative": false,
     "interval": "day"
   },
-  "itnSysUserTable": {
+  "bednetSysUserTable": {
     "chartName": "DSS_SI_ITN_SYS_USER_TABLE",
     "chartType": "xtable",
     "valueType": "number",
@@ -5058,7 +5058,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnCmpByStatus": {
+  "bednetCmpByStatus": {
     "chartName": "DSS_SI_ITN_CMP_BY_STATUS",
     "chartType": "pie",
     "valueType": "number",
@@ -5080,7 +5080,7 @@
       }
     ]
   },
-  "itnCmpByType": {
+  "bednetCmpByType": {
     "chartName": "DSS_SI_ITN_CMP_BY_TYPE",
     "chartType": "pie",
     "valueType": "number",
@@ -5102,7 +5102,7 @@
       }
     ]
   },
-  "itnCmpByAreaP": {
+  "bednetCmpByAreaP": {
     "chartName": "DSS_SI_ITN_CMP_BY_AREA_P",
     "chartType": "line",
     "valueType": "number",
@@ -5126,7 +5126,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpTypeByAreaP": {
+  "bednetCmpTypeByAreaP": {
     "chartName": "DSS_SI_ITN_CMP_TYPE_BY_AREA_P",
     "chartType": "xtable",
     "valueType": "number",
@@ -5149,7 +5149,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnCmpShareByAreaP": {
+  "bednetCmpShareByAreaP": {
     "chartName": "DSS_SI_ITN_CMP_SHARE_BY_AREA_P",
     "chartType": "line",
     "valueType": "percentage",
@@ -5181,7 +5181,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpAvgResolutionP": {
+  "bednetCmpAvgResolutionP": {
     "chartName": "DSS_SI_ITN_CMP_AVG_RESOLUTION_P",
     "chartType": "line",
     "valueType": "number",
@@ -5205,11 +5205,11 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpOpenAgeP": {
+  "bednetCmpOpenAgeP": {
     "chartName": "DSS_SI_ITN_CMP_OPEN_AGE_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnCmpOpenAgeD",
+    "drillChart": "bednetCmpOpenAgeD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5242,11 +5242,11 @@
     ],
     "kind": "drillDown"
   },
-  "itnCmpSummaryP": {
+  "bednetCmpSummaryP": {
     "chartName": "DSS_SI_ITN_CMP_SUMMARY_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnCmpSummaryD",
+    "drillChart": "bednetCmpSummaryD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5278,7 +5278,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnCmpByAreaD": {
+  "bednetCmpByAreaD": {
     "chartName": "DSS_SI_ITN_CMP_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
@@ -5302,7 +5302,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpTypeByAreaD": {
+  "bednetCmpTypeByAreaD": {
     "chartName": "DSS_SI_ITN_CMP_TYPE_BY_AREA_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -5325,7 +5325,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnCmpShareByAreaD": {
+  "bednetCmpShareByAreaD": {
     "chartName": "DSS_SI_ITN_CMP_SHARE_BY_AREA_D",
     "chartType": "line",
     "valueType": "percentage",
@@ -5357,7 +5357,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpAvgResolutionD": {
+  "bednetCmpAvgResolutionD": {
     "chartName": "DSS_SI_ITN_CMP_AVG_RESOLUTION_D",
     "chartType": "line",
     "valueType": "number",
@@ -5381,7 +5381,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnCmpOpenAgeD": {
+  "bednetCmpOpenAgeD": {
     "chartName": "DSS_SI_ITN_CMP_OPEN_AGE_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -5411,7 +5411,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnCmpSummaryD": {
+  "bednetCmpSummaryD": {
     "chartName": "DSS_SI_ITN_CMP_SUMMARY_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -5440,11 +5440,11 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnMapRegHhByDistrict": {
+  "bednetMapRegHhByDistrict": {
     "chartName": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegHhByPhu",
+    "drillChart": "bednetMapRegHhByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5491,11 +5491,11 @@
       }
     ]
   },
-  "itnMapRegHhByPhu": {
+  "bednetMapRegHhByPhu": {
     "chartName": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegHhByDp",
+    "drillChart": "bednetMapRegHhByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5542,11 +5542,11 @@
       }
     ]
   },
-  "itnMapRegHhByDp": {
+  "bednetMapRegHhByDp": {
     "chartName": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegHhByCommunity",
+    "drillChart": "bednetMapRegHhByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5593,7 +5593,7 @@
       }
     ]
   },
-  "itnMapRegHhByCommunity": {
+  "bednetMapRegHhByCommunity": {
     "chartName": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -5639,11 +5639,11 @@
       }
     ]
   },
-  "itnMapRegPopByDistrict": {
+  "bednetMapRegPopByDistrict": {
     "chartName": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegPopByPhu",
+    "drillChart": "bednetMapRegPopByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5690,11 +5690,11 @@
       }
     ]
   },
-  "itnMapRegPopByPhu": {
+  "bednetMapRegPopByPhu": {
     "chartName": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegPopByDp",
+    "drillChart": "bednetMapRegPopByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5741,11 +5741,11 @@
       }
     ]
   },
-  "itnMapRegPopByDp": {
+  "bednetMapRegPopByDp": {
     "chartName": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapRegPopByCommunity",
+    "drillChart": "bednetMapRegPopByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5792,7 +5792,7 @@
       }
     ]
   },
-  "itnMapRegPopByCommunity": {
+  "bednetMapRegPopByCommunity": {
     "chartName": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -5838,11 +5838,11 @@
       }
     ]
   },
-  "itnMapDstHhByDistrict": {
+  "bednetMapDstHhByDistrict": {
     "chartName": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstHhByPhu",
+    "drillChart": "bednetMapDstHhByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5889,11 +5889,11 @@
       }
     ]
   },
-  "itnMapDstHhByPhu": {
+  "bednetMapDstHhByPhu": {
     "chartName": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstHhByDp",
+    "drillChart": "bednetMapDstHhByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5940,11 +5940,11 @@
       }
     ]
   },
-  "itnMapDstHhByDp": {
+  "bednetMapDstHhByDp": {
     "chartName": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstHhByCommunity",
+    "drillChart": "bednetMapDstHhByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -5991,7 +5991,7 @@
       }
     ]
   },
-  "itnMapDstHhByCommunity": {
+  "bednetMapDstHhByCommunity": {
     "chartName": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -6037,11 +6037,11 @@
       }
     ]
   },
-  "itnMapDstPopByDistrict": {
+  "bednetMapDstPopByDistrict": {
     "chartName": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstPopByPhu",
+    "drillChart": "bednetMapDstPopByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6088,11 +6088,11 @@
       }
     ]
   },
-  "itnMapDstPopByPhu": {
+  "bednetMapDstPopByPhu": {
     "chartName": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstPopByDp",
+    "drillChart": "bednetMapDstPopByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6139,11 +6139,11 @@
       }
     ]
   },
-  "itnMapDstPopByDp": {
+  "bednetMapDstPopByDp": {
     "chartName": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstPopByCommunity",
+    "drillChart": "bednetMapDstPopByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6190,7 +6190,7 @@
       }
     ]
   },
-  "itnMapDstPopByCommunity": {
+  "bednetMapDstPopByCommunity": {
     "chartName": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -6236,11 +6236,11 @@
       }
     ]
   },
-  "itnMapDstItnByDistrict": {
+  "bednetMapDstItnByDistrict": {
     "chartName": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstItnByPhu",
+    "drillChart": "bednetMapDstItnByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6287,11 +6287,11 @@
       }
     ]
   },
-  "itnMapDstItnByPhu": {
+  "bednetMapDstItnByPhu": {
     "chartName": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstItnByDp",
+    "drillChart": "bednetMapDstItnByDp",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6338,11 +6338,11 @@
       }
     ]
   },
-  "itnMapDstItnByDp": {
+  "bednetMapDstItnByDp": {
     "chartName": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_DP",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnMapDstItnByCommunity",
+    "drillChart": "bednetMapDstItnByCommunity",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -6389,7 +6389,7 @@
       }
     ]
   },
-  "itnMapDstItnByCommunity": {
+  "bednetMapDstItnByCommunity": {
     "chartName": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_COMMUNITY",
     "chartType": "xtable",
     "valueType": "number",
@@ -6435,7 +6435,7 @@
       }
     ]
   },
-  "itnMapRegHhPoints": {
+  "bednetMapRegHhPoints": {
     "chartName": "DSS_ITN_MAP_REG_HH_POINTS",
     "queries": [
       {
@@ -6482,7 +6482,7 @@
     "action": "",
     "_comment": "Registered household points (caregiverConsent not FALSE) from the household index, clustered with geotile_grid. Single parameterised chart for every boundary level; the UI overrides precision, the bbox corners and hitsCap."
   },
-  "itnMapClosedHhPoints": {
+  "bednetMapClosedHhPoints": {
     "chartName": "DSS_ITN_MAP_CLOSED_HH_POINTS",
     "queries": [
       {
@@ -6529,7 +6529,7 @@
     "action": "",
     "_comment": "Closed household points (caregiverConsent FALSE) from the household index, clustered with geotile_grid. Single parameterised chart for every boundary level; the UI overrides precision, the bbox corners and hitsCap."
   },
-  "itnStkHeadline": {
+  "bednetStkHeadline": {
     "chartName": "DSS_SI_ITN_STK_HEADLINE",
     "chartType": "rawResponse",
     "queries": [
@@ -6716,7 +6716,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkHeadline",
+        "mergeKey": "bednetStkHeadline",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -6733,7 +6733,7 @@
       }
     ]
   },
-  "itnStkLegCountry": {
+  "bednetStkLegCountry": {
     "chartName": "DSS_SI_ITN_STK_LEG_COUNTRY",
     "chartType": "rawResponse",
     "queries": [
@@ -6870,7 +6870,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkLegCountry",
+        "mergeKey": "bednetStkLegCountry",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -6884,7 +6884,7 @@
       }
     ]
   },
-  "itnStkLegDistrict": {
+  "bednetStkLegDistrict": {
     "chartName": "DSS_SI_ITN_STK_LEG_DISTRICT",
     "chartType": "rawResponse",
     "queries": [
@@ -7042,7 +7042,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkLegDistrict",
+        "mergeKey": "bednetStkLegDistrict",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -7056,7 +7056,7 @@
       }
     ]
   },
-  "itnStkLegPhu": {
+  "bednetStkLegPhu": {
     "chartName": "DSS_SI_ITN_STK_LEG_PHU",
     "chartType": "rawResponse",
     "queries": [
@@ -7214,7 +7214,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkLegPhu",
+        "mergeKey": "bednetStkLegPhu",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -7228,7 +7228,7 @@
       }
     ]
   },
-  "itnStkLegDp": {
+  "bednetStkLegDp": {
     "chartName": "DSS_SI_ITN_STK_LEG_DP",
     "chartType": "rawResponse",
     "queries": [
@@ -7386,7 +7386,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkLegDp",
+        "mergeKey": "bednetStkLegDp",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -7400,7 +7400,7 @@
       }
     ]
   },
-  "itnStkLegCdd": {
+  "bednetStkLegCdd": {
     "chartName": "DSS_SI_ITN_STK_LEG_CDD",
     "chartType": "rawResponse",
     "queries": [
@@ -7550,7 +7550,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkLegCdd",
+        "mergeKey": "bednetStkLegCdd",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -7564,7 +7564,7 @@
       }
     ]
   },
-  "itnStkInHand": {
+  "bednetStkInHand": {
     "chartName": "DSS_SI_ITN_STK_IN_HAND",
     "chartType": "rawResponse",
     "queries": [
@@ -7807,7 +7807,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnStkInHand",
+        "mergeKey": "bednetStkInHand",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -7842,7 +7842,7 @@
       }
     ]
   },
-  "itnStkPending": {
+  "bednetStkPending": {
     "chartName": "DSS_SI_ITN_STK_PENDING",
     "chartType": "xtable",
     "valueType": "number",
@@ -7878,7 +7878,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnStkStatusByLevel": {
+  "bednetStkStatusByLevel": {
     "chartName": "DSS_SI_ITN_STK_STATUS_BY_LEVEL",
     "chartType": "line",
     "valueType": "number",
@@ -7918,11 +7918,11 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkByAreaP": {
+  "bednetStkByAreaP": {
     "chartName": "DSS_SI_ITN_STK_BY_AREA_P",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnStkByAreaD",
+    "drillChart": "bednetStkByAreaD",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -8015,7 +8015,7 @@
     ],
     "kind": "drillDown"
   },
-  "itnStkLossByAreaP": {
+  "bednetStkLossByAreaP": {
     "chartName": "DSS_SI_ITN_STK_LOSS_BY_AREA_P",
     "chartType": "line",
     "valueType": "number",
@@ -8047,7 +8047,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkUsageByAreaP": {
+  "bednetStkUsageByAreaP": {
     "chartName": "DSS_SI_ITN_STK_USAGE_BY_AREA_P",
     "chartType": "line",
     "valueType": "percentage",
@@ -8079,7 +8079,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkReturnRateByAreaP": {
+  "bednetStkReturnRateByAreaP": {
     "chartName": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_P",
     "chartType": "line",
     "valueType": "percentage",
@@ -8111,7 +8111,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkByAreaD": {
+  "bednetStkByAreaD": {
     "chartName": "DSS_SI_ITN_STK_BY_AREA_D",
     "chartType": "xtable",
     "valueType": "number",
@@ -8201,7 +8201,7 @@
     "hideInsights": true,
     "sort": "sortKeyAsc"
   },
-  "itnStkLossByAreaD": {
+  "bednetStkLossByAreaD": {
     "chartName": "DSS_SI_ITN_STK_LOSS_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
@@ -8233,7 +8233,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkUsageByAreaD": {
+  "bednetStkUsageByAreaD": {
     "chartName": "DSS_SI_ITN_STK_USAGE_BY_AREA_D",
     "chartType": "line",
     "valueType": "percentage",
@@ -8265,7 +8265,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnStkReturnRateByAreaD": {
+  "bednetStkReturnRateByAreaD": {
     "chartName": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_D",
     "chartType": "line",
     "valueType": "percentage",
@@ -8297,7 +8297,7 @@
     "isCumulative": false,
     "sort": "sortKeyAsc"
   },
-  "itnWfTiles": {
+  "bednetWfTiles": {
     "chartName": "DSS_SI_ITN_WF_TILES",
     "chartType": "rawResponse",
     "queries": [
@@ -8404,7 +8404,7 @@
     "hideHeaderDenomination": true,
     "_comment": "KPI tiles (cards-list): active today, REG-14, DST-13 (selected dates)"
   },
-  "itnDqTiles": {
+  "bednetDqTiles": {
     "chartName": "DSS_SI_ITN_DQ_TILES",
     "chartType": "rawResponse",
     "queries": [
@@ -8524,7 +8524,7 @@
     "hideHeaderDenomination": true,
     "_comment": "KPI tiles (cards-list): REG-15, households > 20 members, registrar-days > 15 households"
   },
-  "itnSysTiles": {
+  "bednetSysTiles": {
     "chartName": "DSS_SI_ITN_SYS_TILES",
     "chartType": "rawResponse",
     "queries": [
@@ -8610,7 +8610,7 @@
     "merges": [
       {
         "mergeType": "linear",
-        "mergeKey": "itnSysTiles",
+        "mergeKey": "bednetSysTiles",
         "flatten": true,
         "datasets": [],
         "outputMappings": [
@@ -8621,7 +8621,7 @@
       }
     ]
   },
-  "itnCmpTiles": {
+  "bednetCmpTiles": {
     "chartName": "DSS_SI_ITN_CMP_TILES",
     "chartType": "rawResponse",
     "queries": [
@@ -8727,7 +8727,7 @@
     "hideHeaderDenomination": true,
     "_comment": "KPI tiles (cards-list): CMP-01/04: received, open, resolved, rejected (selected dates)"
   },
-  "itnBaleTiles1": {
+  "bednetBaleTiles1": {
     "chartName": "DSS_ITN_BALE_TILES_1",
     "chartType": "rawResponse",
     "aggregationPaths": [
@@ -8804,7 +8804,7 @@
       }
     ]
   },
-  "itnBaleTiles2": {
+  "bednetBaleTiles2": {
     "chartName": "DSS_ITN_BALE_TILES_2",
     "chartType": "rawResponse",
     "aggregationPaths": [
@@ -8891,11 +8891,11 @@
       }
     ]
   },
-  "itnBaleSummaryByDistrict": {
+  "bednetBaleSummaryByDistrict": {
     "chartName": "DSS_ITN_BALE_SUMMARY_BY_DISTRICT",
     "chartType": "xtable",
     "valueType": "number",
-    "drillChart": "itnBaleSummaryByPhu",
+    "drillChart": "bednetBaleSummaryByPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -8907,7 +8907,7 @@
       "Bales not scanned"
     ],
     "insight": {},
-    "_comment": "Bale scanning summary by District, drills to itnBaleSummaryByHealthFacility. Stock index, stockEntryType ISSUED AND status ACCEPTED. Not scanned = received - (scanned + manual); compliance % = (scanned + manual) / received x 100.",
+    "_comment": "Bale scanning summary by District, drills to bednetBaleSummaryByHealthFacility. Stock index, stockEntryType ISSUED AND status ACCEPTED. Not scanned = received - (scanned + manual); compliance % = (scanned + manual) / received x 100.",
     "plotLabel": "District",
     "hideHeaderDenomination": true,
     "hideInsights": true,
@@ -8954,7 +8954,7 @@
       }
     ]
   },
-  "itnBaleSummaryByPhu": {
+  "bednetBaleSummaryByPhu": {
     "chartName": "DSS_ITN_BALE_SUMMARY_BY_PHU",
     "chartType": "xtable",
     "valueType": "number",
