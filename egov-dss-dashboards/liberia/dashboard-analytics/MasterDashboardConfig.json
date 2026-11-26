@@ -1055,18 +1055,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 4020,
-              "name": "DSS_SI_ITN_V_INV_HEADLINE",
-              "label": "DSS_SI_ITN_V_INV_HEADLINE",
-              "vizType": "cards-list",
+              "id": 5060,
+              "name": "DSS_ITN_V_INV_REGIONAL_WAREHOUSE_SUMMARY",
+              "label": "DSS_ITN_V_INV_REGIONAL_WAREHOUSE_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkHeadline",
-                  "name": "DSS_SI_ITN_STK_HEADLINE",
+                  "id": "bednetStkRegionalWarehouseSummary",
+                  "name": "DSS_ITN_STK_REGIONAL_WAREHOUSE_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -1079,18 +1079,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 4021,
-              "name": "DSS_SI_ITN_V_INV_LEG_COUNTRY",
-              "label": "DSS_SI_ITN_V_INV_LEG_COUNTRY",
-              "vizType": "cards-list",
+              "id": 5061,
+              "name": "DSS_ITN_V_INV_DISTRICT_WAREHOUSE_SUMMARY",
+              "label": "DSS_ITN_V_INV_DISTRICT_WAREHOUSE_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkLegCountry",
-                  "name": "DSS_SI_ITN_STK_LEG_COUNTRY",
+                  "id": "bednetStkDistrictWarehouseSummary",
+                  "name": "DSS_ITN_STK_DISTRICT_WAREHOUSE_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -1103,18 +1103,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 4022,
-              "name": "DSS_SI_ITN_V_INV_LEG_DISTRICT",
-              "label": "DSS_SI_ITN_V_INV_LEG_DISTRICT",
-              "vizType": "cards-list",
+              "id": 5062,
+              "name": "DSS_ITN_V_INV_DP_PPS_FACILITY_SUMMARY",
+              "label": "DSS_ITN_V_INV_DP_PPS_FACILITY_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkLegDistrict",
-                  "name": "DSS_SI_ITN_STK_LEG_DISTRICT",
+                  "id": "bednetStkDpFacilitySummary",
+                  "name": "DSS_ITN_STK_DP_PPS_FACILITY_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -1127,212 +1127,16 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 4023,
-              "name": "DSS_SI_ITN_V_INV_LEG_PHU",
-              "label": "DSS_SI_ITN_V_INV_LEG_PHU",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegPhu",
-                  "name": "DSS_SI_ITN_STK_LEG_PHU",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 5,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4024,
-              "name": "DSS_SI_ITN_V_INV_LEG_DP",
-              "label": "DSS_SI_ITN_V_INV_LEG_DP",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegDp",
-                  "name": "DSS_SI_ITN_STK_LEG_DP",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 6,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4025,
-              "name": "DSS_SI_ITN_V_INV_LEG_CDD",
-              "label": "DSS_SI_ITN_V_INV_LEG_CDD",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegCdd",
-                  "name": "DSS_SI_ITN_STK_LEG_CDD",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 7,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4026,
-              "name": "DSS_SI_ITN_V_INV_IN_HAND",
-              "label": "DSS_SI_ITN_V_INV_IN_HAND",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkInHand",
-                  "name": "DSS_SI_ITN_STK_IN_HAND",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 8,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4027,
-              "name": "DSS_SI_ITN_V_INV_BY_AREA",
-              "label": "DSS_SI_ITN_V_INV_BY_AREA",
+              "id": 5063,
+              "name": "DSS_ITN_V_INV_STAFF_STOCK_TRANSACTION_SUMMARY",
+              "label": "DSS_ITN_V_INV_STAFF_STOCK_TRANSACTION_SUMMARY",
               "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkByAreaP",
-                  "name": "DSS_SI_ITN_STK_BY_AREA_P",
-                  "code": "",
-                  "chartType": "table",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 9,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4028,
-              "name": "DSS_SI_ITN_V_INV_STATUS",
-              "label": "DSS_SI_ITN_V_INV_STATUS",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkStatusByLevel",
-                  "name": "DSS_SI_ITN_STK_STATUS_BY_LEVEL",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 4029,
-              "name": "DSS_SI_ITN_V_INV_USAGE",
-              "label": "DSS_SI_ITN_V_INV_USAGE",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkUsageByAreaP",
-                  "name": "DSS_SI_ITN_STK_USAGE_BY_AREA_P",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": [],
-                  "tabName": "SI_ITN_USAGE"
-                },
-                {
-                  "id": "bednetStkReturnRateByAreaP",
-                  "name": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_P",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": [],
-                  "tabName": "SI_ITN_RETURN_RATE"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 10,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4030,
-              "name": "DSS_SI_ITN_V_INV_LOSS_BY_AREA",
-              "label": "DSS_SI_ITN_V_INV_LOSS_BY_AREA",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLossByAreaP",
-                  "name": "DSS_SI_ITN_STK_LOSS_BY_AREA_P",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 11,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 4031,
-              "name": "DSS_SI_ITN_V_INV_PENDING",
-              "label": "DSS_SI_ITN_V_INV_PENDING",
-              "vizType": "chart",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkPending",
-                  "name": "DSS_SI_ITN_STK_PENDING",
+                  "id": "bednetStkStaffSummary",
+                  "name": "DSS_ITN_STK_STAFF_STOCK_TRANSACTION_SUMMARY",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -2839,18 +2643,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 5021,
-              "name": "DSS_SI_ITN_V_INV_HEADLINE",
-              "label": "DSS_SI_ITN_V_INV_HEADLINE",
-              "vizType": "cards-list",
+              "id": 5060,
+              "name": "DSS_ITN_V_INV_REGIONAL_WAREHOUSE_SUMMARY",
+              "label": "DSS_ITN_V_INV_REGIONAL_WAREHOUSE_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkHeadline",
-                  "name": "DSS_SI_ITN_STK_HEADLINE",
+                  "id": "bednetStkRegionalWarehouseSummary",
+                  "name": "DSS_ITN_STK_REGIONAL_WAREHOUSE_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -2863,18 +2667,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 5022,
-              "name": "DSS_SI_ITN_V_INV_LEG_COUNTRY",
-              "label": "DSS_SI_ITN_V_INV_LEG_COUNTRY",
-              "vizType": "cards-list",
+              "id": 5061,
+              "name": "DSS_ITN_V_INV_DISTRICT_WAREHOUSE_SUMMARY",
+              "label": "DSS_ITN_V_INV_DISTRICT_WAREHOUSE_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkLegCountry",
-                  "name": "DSS_SI_ITN_STK_LEG_COUNTRY",
+                  "id": "bednetStkDistrictWarehouseSummary",
+                  "name": "DSS_ITN_STK_DISTRICT_WAREHOUSE_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -2887,18 +2691,18 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 5023,
-              "name": "DSS_SI_ITN_V_INV_LEG_DISTRICT",
-              "label": "DSS_SI_ITN_V_INV_LEG_DISTRICT",
-              "vizType": "cards-list",
+              "id": 5062,
+              "name": "DSS_ITN_V_INV_DP_PPS_FACILITY_SUMMARY",
+              "label": "DSS_ITN_V_INV_DP_PPS_FACILITY_SUMMARY",
+              "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkLegDistrict",
-                  "name": "DSS_SI_ITN_STK_LEG_DISTRICT",
+                  "id": "bednetStkDpFacilitySummary",
+                  "name": "DSS_ITN_STK_DP_PPS_FACILITY_SUMMARY",
                   "code": "",
-                  "chartType": "metric",
+                  "chartType": "table",
                   "filter": "",
                   "headers": []
                 }
@@ -2911,212 +2715,16 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 5024,
-              "name": "DSS_SI_ITN_V_INV_LEG_PHU",
-              "label": "DSS_SI_ITN_V_INV_LEG_PHU",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegPhu",
-                  "name": "DSS_SI_ITN_STK_LEG_PHU",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 5,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5025,
-              "name": "DSS_SI_ITN_V_INV_LEG_DP",
-              "label": "DSS_SI_ITN_V_INV_LEG_DP",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegDp",
-                  "name": "DSS_SI_ITN_STK_LEG_DP",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 6,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5026,
-              "name": "DSS_SI_ITN_V_INV_LEG_CDD",
-              "label": "DSS_SI_ITN_V_INV_LEG_CDD",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLegCdd",
-                  "name": "DSS_SI_ITN_STK_LEG_CDD",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 7,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5027,
-              "name": "DSS_SI_ITN_V_INV_IN_HAND",
-              "label": "DSS_SI_ITN_V_INV_IN_HAND",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkInHand",
-                  "name": "DSS_SI_ITN_STK_IN_HAND",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 8,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5028,
-              "name": "DSS_SI_ITN_V_INV_BY_AREA",
-              "label": "DSS_SI_ITN_V_INV_BY_AREA",
+              "id": 5063,
+              "name": "DSS_ITN_V_INV_STAFF_STOCK_TRANSACTION_SUMMARY",
+              "label": "DSS_ITN_V_INV_STAFF_STOCK_TRANSACTION_SUMMARY",
               "vizType": "chart",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetStkByAreaD",
-                  "name": "DSS_SI_ITN_STK_BY_AREA_D",
-                  "code": "",
-                  "chartType": "table",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 9,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5029,
-              "name": "DSS_SI_ITN_V_INV_STATUS",
-              "label": "DSS_SI_ITN_V_INV_STATUS",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkStatusByLevel",
-                  "name": "DSS_SI_ITN_STK_STATUS_BY_LEVEL",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 5030,
-              "name": "DSS_SI_ITN_V_INV_USAGE",
-              "label": "DSS_SI_ITN_V_INV_USAGE",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkUsageByAreaD",
-                  "name": "DSS_SI_ITN_STK_USAGE_BY_AREA_D",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": [],
-                  "tabName": "SI_ITN_USAGE"
-                },
-                {
-                  "id": "bednetStkReturnRateByAreaD",
-                  "name": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_D",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": [],
-                  "tabName": "SI_ITN_RETURN_RATE"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 10,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5031,
-              "name": "DSS_SI_ITN_V_INV_LOSS_BY_AREA",
-              "label": "DSS_SI_ITN_V_INV_LOSS_BY_AREA",
-              "vizType": "chart",
-              "noUnit": false,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkLossByAreaD",
-                  "name": "DSS_SI_ITN_STK_LOSS_BY_AREA_D",
-                  "code": "",
-                  "chartType": "bar",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 11,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
-              "id": 5032,
-              "name": "DSS_SI_ITN_V_INV_PENDING",
-              "label": "DSS_SI_ITN_V_INV_PENDING",
-              "vizType": "chart",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetStkPending",
-                  "name": "DSS_SI_ITN_STK_PENDING",
+                  "id": "bednetStkStaffSummary",
+                  "name": "DSS_ITN_STK_STAFF_STOCK_TRANSACTION_SUMMARY",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
