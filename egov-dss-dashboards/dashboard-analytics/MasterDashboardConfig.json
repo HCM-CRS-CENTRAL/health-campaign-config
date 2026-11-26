@@ -20,7 +20,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHhTotal",
+                  "id": "itnRegHhTotal",
                   "name": "DSS_SI_ITN_REG_HH_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -28,7 +28,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTargetN",
+                  "id": "itnRegHhTargetN",
                   "name": "DSS_SI_ITN_REG_HH_TARGET_N",
                   "code": "",
                   "chartType": "metric",
@@ -36,7 +36,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhCoverageN",
+                  "id": "itnRegHhCoverageN",
                   "name": "DSS_SI_ITN_REG_HH_COVERAGE_N",
                   "code": "",
                   "chartType": "metric",
@@ -54,7 +54,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstServedTotal",
+                  "id": "itnDstServedTotal",
                   "name": "DSS_SI_ITN_DST_SERVED_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -62,7 +62,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstEligible",
+                  "id": "itnDstEligible",
                   "name": "DSS_SI_ITN_DST_ELIGIBLE",
                   "code": "",
                   "chartType": "metric",
@@ -70,7 +70,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstCoverage",
+                  "id": "itnDstCoverage",
                   "name": "DSS_SI_ITN_DST_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -88,7 +88,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstNetsTotal",
+                  "id": "itnDstNetsTotal",
                   "name": "DSS_SI_ITN_DST_NETS_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -96,7 +96,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegItnRequired",
+                  "id": "itnRegItnRequired",
                   "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
                   "code": "",
                   "chartType": "metric",
@@ -104,7 +104,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstNetsCoverage",
+                  "id": "itnDstNetsCoverage",
                   "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -122,7 +122,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopTotal",
+                  "id": "itnRegPopTotal",
                   "name": "DSS_SI_ITN_REG_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -130,7 +130,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopTotal",
+                  "id": "itnDstPopTotal",
                   "name": "DSS_SI_ITN_DST_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -138,7 +138,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopTargetN",
+                  "id": "itnRegPopTargetN",
                   "name": "DSS_SI_ITN_REG_POP_TARGET_N",
                   "code": "",
                   "chartType": "metric",
@@ -146,7 +146,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCoverageN",
+                  "id": "itnDstPopCoverageN",
                   "name": "DSS_SI_ITN_DST_POP_COVERAGE_N",
                   "code": "",
                   "chartType": "metric",
@@ -170,7 +170,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCoverageSummaryN",
+                  "id": "itnCoverageSummaryN",
                   "name": "DSS_SI_ITN_COVERAGE_SUMMARY_N",
                   "code": "",
                   "chartType": "table",
@@ -213,7 +213,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHh",
+                  "id": "itnRegHh",
                   "name": "DSS_SI_ITN_REG_HH",
                   "code": "",
                   "chartType": "metric",
@@ -221,7 +221,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTotal",
+                  "id": "itnRegHhTotal",
                   "name": "DSS_SI_ITN_REG_HH_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -229,7 +229,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTargetP",
+                  "id": "itnRegHhTargetP",
                   "name": "DSS_SI_ITN_REG_HH_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -237,7 +237,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhCoverageP",
+                  "id": "itnRegHhCoverageP",
                   "name": "DSS_SI_ITN_REG_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -255,7 +255,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstServed",
+                  "id": "itnDstServed",
                   "name": "DSS_SI_ITN_DST_SERVED",
                   "code": "",
                   "chartType": "metric",
@@ -263,7 +263,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstServedTotal",
+                  "id": "itnDstServedTotal",
                   "name": "DSS_SI_ITN_DST_SERVED_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -271,7 +271,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstEligible",
+                  "id": "itnDstEligible",
                   "name": "DSS_SI_ITN_DST_ELIGIBLE",
                   "code": "",
                   "chartType": "metric",
@@ -279,7 +279,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstCoverage",
+                  "id": "itnDstCoverage",
                   "name": "DSS_SI_ITN_DST_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -297,7 +297,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstNets",
+                  "id": "itnDstNets",
                   "name": "DSS_SI_ITN_DST_NETS",
                   "code": "",
                   "chartType": "metric",
@@ -305,7 +305,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstNetsTotal",
+                  "id": "itnDstNetsTotal",
                   "name": "DSS_SI_ITN_DST_NETS_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -313,7 +313,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegItnRequired",
+                  "id": "itnRegItnRequired",
                   "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
                   "code": "",
                   "chartType": "metric",
@@ -321,7 +321,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstNetsCoverage",
+                  "id": "itnDstNetsCoverage",
                   "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -339,7 +339,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopTotal",
+                  "id": "itnRegPopTotal",
                   "name": "DSS_SI_ITN_REG_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -347,7 +347,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopTotal",
+                  "id": "itnDstPopTotal",
                   "name": "DSS_SI_ITN_DST_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -355,7 +355,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopTargetP",
+                  "id": "itnRegPopTargetP",
                   "name": "DSS_SI_ITN_REG_POP_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -363,7 +363,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCoverageP",
+                  "id": "itnDstPopCoverageP",
                   "name": "DSS_SI_ITN_DST_POP_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -387,7 +387,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegCoverageByAreaP",
+                  "id": "itnRegCoverageByAreaP",
                   "name": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -396,7 +396,7 @@
                   "tabName": "SI_ITN_REGISTERED"
                 },
                 {
-                  "id": "siItnDstCoverageByAreaP",
+                  "id": "itnDstCoverageByAreaP",
                   "name": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -421,7 +421,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegRegistrarSyncP",
+                  "id": "itnRegRegistrarSyncP",
                   "name": "DSS_ITN_REG_REGISTRAR_SYNC_P",
                   "code": "",
                   "chartType": "table",
@@ -445,7 +445,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHhTargetP",
+                  "id": "itnRegHhTargetP",
                   "name": "DSS_ITN_REG_HH_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -453,7 +453,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTotal",
+                  "id": "itnRegHhTotal",
                   "name": "DSS_ITN_REG_HH_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -461,7 +461,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegOutstandingP",
+                  "id": "itnRegOutstandingP",
                   "name": "DSS_ITN_REG_OUTSTANDING_P",
                   "code": "",
                   "chartType": "metric",
@@ -469,7 +469,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhCoverageP",
+                  "id": "itnRegHhCoverageP",
                   "name": "DSS_ITN_REG_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -487,7 +487,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopTargetP",
+                  "id": "itnRegPopTargetP",
                   "name": "DSS_ITN_REG_POP_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -495,7 +495,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopTotal",
+                  "id": "itnRegPopTotal",
                   "name": "DSS_ITN_REG_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -503,7 +503,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegAvgHhSize",
+                  "id": "itnRegAvgHhSize",
                   "name": "DSS_ITN_REG_AVG_HH_SIZE",
                   "code": "",
                   "chartType": "metric",
@@ -511,7 +511,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopCoverageP",
+                  "id": "itnRegPopCoverageP",
                   "name": "DSS_ITN_REG_POP_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -529,7 +529,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegSettlementsPlanned",
+                  "id": "itnRegSettlementsPlanned",
                   "name": "DSS_ITN_REG_SETTLEMENTS_PLANNED",
                   "code": "",
                   "chartType": "metric",
@@ -537,7 +537,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsRegistered",
+                  "id": "itnRegSettlementsRegistered",
                   "name": "DSS_ITN_REG_SETTLEMENTS_REGISTERED",
                   "code": "",
                   "chartType": "metric",
@@ -545,7 +545,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsOutstanding",
+                  "id": "itnRegSettlementsOutstanding",
                   "name": "DSS_ITN_REG_SETTLEMENTS_OUTSTANDING",
                   "code": "",
                   "chartType": "metric",
@@ -553,7 +553,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsPct",
+                  "id": "itnRegSettlementsPct",
                   "name": "DSS_ITN_REG_SETTLEMENTS_PCT",
                   "code": "",
                   "chartType": "metric",
@@ -577,7 +577,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHhPctByDistrict",
+                  "id": "itnRegHhPctByDistrict",
                   "name": "DSS_ITN_REG_HH_PCT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -586,7 +586,7 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegHhCountByDistrict",
+                  "id": "itnRegHhCountByDistrict",
                   "name": "DSS_ITN_REG_HH_COUNT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -605,7 +605,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopPctByDistrict",
+                  "id": "itnRegPopPctByDistrict",
                   "name": "DSS_ITN_REG_POP_PCT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -614,7 +614,7 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegPopCountByDistrict",
+                  "id": "itnRegPopCountByDistrict",
                   "name": "DSS_ITN_REG_POP_COUNT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -639,7 +639,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegCommPctByDistrict",
+                  "id": "itnRegCommPctByDistrict",
                   "name": "DSS_ITN_REG_COMM_PCT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -648,7 +648,7 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegCommCountByDistrict",
+                  "id": "itnRegCommCountByDistrict",
                   "name": "DSS_ITN_REG_COMM_COUNT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -667,7 +667,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegItnByDistrict",
+                  "id": "itnRegItnByDistrict",
                   "name": "DSS_ITN_REG_ITN_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -691,7 +691,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegDaily",
+                  "id": "itnRegDaily",
                   "name": "DSS_ITN_REG_DAILY",
                   "code": "",
                   "chartType": "line",
@@ -700,7 +700,7 @@
                   "tabName": "DAILY"
                 },
                 {
-                  "id": "siItnRegDailyCum",
+                  "id": "itnRegDailyCum",
                   "name": "DSS_ITN_REG_DAILY_CUM",
                   "code": "",
                   "chartType": "line",
@@ -725,7 +725,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegSummaryByDistrict",
+                  "id": "itnRegSummaryByDistrict",
                   "name": "DSS_ITN_REG_SUMMARY_BY_DISTRICT",
                   "code": "",
                   "chartType": "table",
@@ -749,7 +749,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstDistributorSyncP",
+                  "id": "itnDstDistributorSyncP",
                   "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_P",
                   "code": "",
                   "chartType": "table",
@@ -773,7 +773,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstHhEligible",
+                  "id": "itnDstHhEligible",
                   "name": "DSS_ITN_DST_HH_ELIGIBLE",
                   "code": "",
                   "chartType": "metric",
@@ -781,7 +781,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhServed",
+                  "id": "itnDstHhServed",
                   "name": "DSS_ITN_DST_HH_SERVED",
                   "code": "",
                   "chartType": "metric",
@@ -789,7 +789,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhUnserved",
+                  "id": "itnDstHhUnserved",
                   "name": "DSS_ITN_DST_HH_UNSERVED",
                   "code": "",
                   "chartType": "metric",
@@ -797,7 +797,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhCoverageP",
+                  "id": "itnDstHhCoverageP",
                   "name": "DSS_ITN_DST_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -815,7 +815,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstItnRequired",
+                  "id": "itnDstItnRequired",
                   "name": "DSS_ITN_DST_ITN_REQUIRED",
                   "code": "",
                   "chartType": "metric",
@@ -823,7 +823,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnDistributed",
+                  "id": "itnDstItnDistributed",
                   "name": "DSS_ITN_DST_ITN_DISTRIBUTED",
                   "code": "",
                   "chartType": "metric",
@@ -831,7 +831,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnRemaining",
+                  "id": "itnDstItnRemaining",
                   "name": "DSS_ITN_DST_ITN_REMAINING",
                   "code": "",
                   "chartType": "metric",
@@ -839,7 +839,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnCoverageP",
+                  "id": "itnDstItnCoverageP",
                   "name": "DSS_ITN_DST_ITN_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -857,7 +857,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstPopRegistered",
+                  "id": "itnDstPopRegistered",
                   "name": "DSS_ITN_DST_POP_REGISTERED",
                   "code": "",
                   "chartType": "metric",
@@ -865,7 +865,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCovered",
+                  "id": "itnDstPopCovered",
                   "name": "DSS_ITN_DST_POP_COVERED",
                   "code": "",
                   "chartType": "metric",
@@ -873,7 +873,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopRemaining",
+                  "id": "itnDstPopRemaining",
                   "name": "DSS_ITN_DST_POP_REMAINING",
                   "code": "",
                   "chartType": "metric",
@@ -881,7 +881,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCoveredP",
+                  "id": "itnDstPopCoveredP",
                   "name": "DSS_ITN_DST_POP_COVERED_P",
                   "code": "",
                   "chartType": "metric",
@@ -905,7 +905,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstHhPctByDistrict",
+                  "id": "itnDstHhPctByDistrict",
                   "name": "DSS_ITN_DST_HH_PCT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -914,7 +914,7 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnDstHhCountByDistrict",
+                  "id": "itnDstHhCountByDistrict",
                   "name": "DSS_ITN_DST_HH_COUNT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -933,7 +933,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstItnPctByDistrict",
+                  "id": "itnDstItnPctByDistrict",
                   "name": "DSS_ITN_DST_ITN_PCT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -942,7 +942,7 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnDstItnCountByDistrict",
+                  "id": "itnDstItnCountByDistrict",
                   "name": "DSS_ITN_DST_ITN_COUNT_BY_DISTRICT",
                   "code": "",
                   "chartType": "bar",
@@ -1029,7 +1029,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstSummaryP",
+                  "id": "itnDstSummaryP",
                   "name": "DSS_SI_ITN_DST_SUMMARY_P",
                   "code": "",
                   "chartType": "table",
@@ -1038,7 +1038,7 @@
                   "tabName": "SI_ITN_BY_AREA"
                 },
                 {
-                  "id": "siItnDstSummaryByDay",
+                  "id": "itnDstSummaryByDay",
                   "name": "DSS_SI_ITN_DST_SUMMARY_BY_DAY",
                   "code": "",
                   "chartType": "table",
@@ -1063,7 +1063,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkHeadline",
+                  "id": "itnStkHeadline",
                   "name": "DSS_SI_ITN_STK_HEADLINE",
                   "code": "",
                   "chartType": "metric",
@@ -1087,7 +1087,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegCountry",
+                  "id": "itnStkLegCountry",
                   "name": "DSS_SI_ITN_STK_LEG_COUNTRY",
                   "code": "",
                   "chartType": "metric",
@@ -1111,7 +1111,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegDistrict",
+                  "id": "itnStkLegDistrict",
                   "name": "DSS_SI_ITN_STK_LEG_DISTRICT",
                   "code": "",
                   "chartType": "metric",
@@ -1135,7 +1135,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegPhu",
+                  "id": "itnStkLegPhu",
                   "name": "DSS_SI_ITN_STK_LEG_PHU",
                   "code": "",
                   "chartType": "metric",
@@ -1159,7 +1159,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegDp",
+                  "id": "itnStkLegDp",
                   "name": "DSS_SI_ITN_STK_LEG_DP",
                   "code": "",
                   "chartType": "metric",
@@ -1183,7 +1183,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegCdd",
+                  "id": "itnStkLegCdd",
                   "name": "DSS_SI_ITN_STK_LEG_CDD",
                   "code": "",
                   "chartType": "metric",
@@ -1207,7 +1207,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkInHand",
+                  "id": "itnStkInHand",
                   "name": "DSS_SI_ITN_STK_IN_HAND",
                   "code": "",
                   "chartType": "metric",
@@ -1231,7 +1231,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkByAreaP",
+                  "id": "itnStkByAreaP",
                   "name": "DSS_SI_ITN_STK_BY_AREA_P",
                   "code": "",
                   "chartType": "table",
@@ -1255,7 +1255,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkStatusByLevel",
+                  "id": "itnStkStatusByLevel",
                   "name": "DSS_SI_ITN_STK_STATUS_BY_LEVEL",
                   "code": "",
                   "chartType": "bar",
@@ -1273,7 +1273,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkUsageByAreaP",
+                  "id": "itnStkUsageByAreaP",
                   "name": "DSS_SI_ITN_STK_USAGE_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1282,7 +1282,7 @@
                   "tabName": "SI_ITN_USAGE"
                 },
                 {
-                  "id": "siItnStkReturnRateByAreaP",
+                  "id": "itnStkReturnRateByAreaP",
                   "name": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1307,7 +1307,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLossByAreaP",
+                  "id": "itnStkLossByAreaP",
                   "name": "DSS_SI_ITN_STK_LOSS_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1331,7 +1331,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkPending",
+                  "id": "itnStkPending",
                   "name": "DSS_SI_ITN_STK_PENDING",
                   "code": "",
                   "chartType": "table",
@@ -1355,7 +1355,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnMapRegHhByDistrict",
+                  "id": "itnMapRegHhByDistrict",
                   "name": "DSS_ITN_MAP_REG_HH_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -1364,7 +1364,7 @@
                   "tabName": "HH_REGISTRATION"
                 },
                 {
-                  "id": "siItnMapRegPopByDistrict",
+                  "id": "itnMapRegPopByDistrict",
                   "name": "DSS_ITN_MAP_REG_POP_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -1373,7 +1373,7 @@
                   "tabName": "POP_REGISTRATION"
                 },
                 {
-                  "id": "siItnMapDstHhByDistrict",
+                  "id": "itnMapDstHhByDistrict",
                   "name": "DSS_ITN_MAP_DST_HH_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -1382,7 +1382,7 @@
                   "tabName": "HH_SERVED"
                 },
                 {
-                  "id": "siItnMapDstPopByDistrict",
+                  "id": "itnMapDstPopByDistrict",
                   "name": "DSS_ITN_MAP_DST_POP_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -1391,7 +1391,7 @@
                   "tabName": "POP_SERVED"
                 },
                 {
-                  "id": "siItnMapDstItnByDistrict",
+                  "id": "itnMapDstItnByDistrict",
                   "name": "DSS_ITN_MAP_DST_ITN_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -1400,7 +1400,7 @@
                   "tabName": "ITN_DISTRIBUTION"
                 },
                 {
-                  "id": "siItnMapRegHhPoints",
+                  "id": "itnMapRegHhPoints",
                   "name": "DSS_ITN_MAP_REG_HH_POINTS",
                   "code": "",
                   "chartType": "leafletCoordinateMap",
@@ -1456,7 +1456,7 @@
                   ]
                 },
                 {
-                  "id": "siItnMapClosedHhPoints",
+                  "id": "itnMapClosedHhPoints",
                   "name": "DSS_ITN_MAP_CLOSED_HH_POINTS",
                   "code": "",
                   "chartType": "leafletCoordinateMap",
@@ -1528,7 +1528,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpTiles",
+                  "id": "itnCmpTiles",
                   "name": "DSS_SI_ITN_CMP_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -1552,7 +1552,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByStatus",
+                  "id": "itnCmpByStatus",
                   "name": "DSS_SI_ITN_CMP_BY_STATUS",
                   "code": "",
                   "chartType": "donut",
@@ -1570,7 +1570,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByType",
+                  "id": "itnCmpByType",
                   "name": "DSS_SI_ITN_CMP_BY_TYPE",
                   "code": "",
                   "chartType": "donut",
@@ -1594,7 +1594,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByAreaP",
+                  "id": "itnCmpByAreaP",
                   "name": "DSS_SI_ITN_CMP_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1612,7 +1612,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpShareByAreaP",
+                  "id": "itnCmpShareByAreaP",
                   "name": "DSS_SI_ITN_CMP_SHARE_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1636,7 +1636,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpAvgResolutionP",
+                  "id": "itnCmpAvgResolutionP",
                   "name": "DSS_SI_ITN_CMP_AVG_RESOLUTION_P",
                   "code": "",
                   "chartType": "bar",
@@ -1654,7 +1654,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpTypeByAreaP",
+                  "id": "itnCmpTypeByAreaP",
                   "name": "DSS_SI_ITN_CMP_TYPE_BY_AREA_P",
                   "code": "",
                   "chartType": "table",
@@ -1678,7 +1678,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpSummaryP",
+                  "id": "itnCmpSummaryP",
                   "name": "DSS_SI_ITN_CMP_SUMMARY_P",
                   "code": "",
                   "chartType": "table",
@@ -1696,7 +1696,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpOpenAgeP",
+                  "id": "itnCmpOpenAgeP",
                   "name": "DSS_SI_ITN_CMP_OPEN_AGE_P",
                   "code": "",
                   "chartType": "table",
@@ -1720,7 +1720,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfTiles",
+                  "id": "itnWfTiles",
                   "name": "DSS_SI_ITN_WF_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -1744,7 +1744,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfRegistrars",
+                  "id": "itnWfRegistrars",
                   "name": "DSS_SI_ITN_WF_REGISTRARS",
                   "code": "",
                   "chartType": "table",
@@ -1768,7 +1768,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfDistributors",
+                  "id": "itnWfDistributors",
                   "name": "DSS_SI_ITN_WF_DISTRIBUTORS",
                   "code": "",
                   "chartType": "table",
@@ -1792,7 +1792,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqTiles",
+                  "id": "itnDqTiles",
                   "name": "DSS_SI_ITN_DQ_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -1816,7 +1816,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqByAreaP",
+                  "id": "itnDqByAreaP",
                   "name": "DSS_SI_ITN_DQ_BY_AREA_P",
                   "code": "",
                   "chartType": "bar",
@@ -1840,7 +1840,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqSummaryP",
+                  "id": "itnDqSummaryP",
                   "name": "DSS_SI_ITN_DQ_SUMMARY_P",
                   "code": "",
                   "chartType": "table",
@@ -1864,7 +1864,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysTiles",
+                  "id": "itnSysTiles",
                   "name": "DSS_SI_ITN_SYS_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -1888,7 +1888,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysSyncTrend",
+                  "id": "itnSysSyncTrend",
                   "name": "DSS_SI_ITN_SYS_SYNC_TREND",
                   "code": "",
                   "chartType": "line",
@@ -1912,7 +1912,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysUserTable",
+                  "id": "itnSysUserTable",
                   "name": "DSS_SI_ITN_SYS_USER_TABLE",
                   "code": "",
                   "chartType": "table",
@@ -1936,7 +1936,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegRegistrarSyncTableP",
+                  "id": "itnRegRegistrarSyncTableP",
                   "name": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_P",
                   "code": "",
                   "chartType": "table",
@@ -1954,7 +1954,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstDistributorSyncTableP",
+                  "id": "itnDstDistributorSyncTableP",
                   "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_P",
                   "code": "",
                   "chartType": "table",
@@ -1997,7 +1997,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHh",
+                  "id": "itnRegHh",
                   "name": "DSS_SI_ITN_REG_HH",
                   "code": "",
                   "chartType": "metric",
@@ -2005,7 +2005,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTotal",
+                  "id": "itnRegHhTotal",
                   "name": "DSS_SI_ITN_REG_HH_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2013,7 +2013,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTargetD",
+                  "id": "itnRegHhTargetD",
                   "name": "DSS_SI_ITN_REG_HH_TARGET_D",
                   "code": "",
                   "chartType": "metric",
@@ -2021,7 +2021,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhCoverageD",
+                  "id": "itnRegHhCoverageD",
                   "name": "DSS_SI_ITN_REG_HH_COVERAGE_D",
                   "code": "",
                   "chartType": "metric",
@@ -2039,7 +2039,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstServed",
+                  "id": "itnDstServed",
                   "name": "DSS_SI_ITN_DST_SERVED",
                   "code": "",
                   "chartType": "metric",
@@ -2047,7 +2047,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstServedTotal",
+                  "id": "itnDstServedTotal",
                   "name": "DSS_SI_ITN_DST_SERVED_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2055,7 +2055,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstEligible",
+                  "id": "itnDstEligible",
                   "name": "DSS_SI_ITN_DST_ELIGIBLE",
                   "code": "",
                   "chartType": "metric",
@@ -2063,7 +2063,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstCoverage",
+                  "id": "itnDstCoverage",
                   "name": "DSS_SI_ITN_DST_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -2081,7 +2081,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstNets",
+                  "id": "itnDstNets",
                   "name": "DSS_SI_ITN_DST_NETS",
                   "code": "",
                   "chartType": "metric",
@@ -2089,7 +2089,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstNetsTotal",
+                  "id": "itnDstNetsTotal",
                   "name": "DSS_SI_ITN_DST_NETS_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2097,7 +2097,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegItnRequired",
+                  "id": "itnRegItnRequired",
                   "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
                   "code": "",
                   "chartType": "metric",
@@ -2105,7 +2105,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstNetsCoverage",
+                  "id": "itnDstNetsCoverage",
                   "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -2123,7 +2123,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopTotal",
+                  "id": "itnRegPopTotal",
                   "name": "DSS_SI_ITN_REG_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2131,7 +2131,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopTotal",
+                  "id": "itnDstPopTotal",
                   "name": "DSS_SI_ITN_DST_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2139,7 +2139,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopTargetD",
+                  "id": "itnRegPopTargetD",
                   "name": "DSS_SI_ITN_REG_POP_TARGET_D",
                   "code": "",
                   "chartType": "metric",
@@ -2147,7 +2147,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCoverageD",
+                  "id": "itnDstPopCoverageD",
                   "name": "DSS_SI_ITN_DST_POP_COVERAGE_D",
                   "code": "",
                   "chartType": "metric",
@@ -2171,7 +2171,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegCoverageByAreaD",
+                  "id": "itnRegCoverageByAreaD",
                   "name": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -2180,7 +2180,7 @@
                   "tabName": "SI_ITN_REGISTERED"
                 },
                 {
-                  "id": "siItnDstCoverageByAreaD",
+                  "id": "itnDstCoverageByAreaD",
                   "name": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -2205,7 +2205,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegRegistrarSyncD",
+                  "id": "itnRegRegistrarSyncD",
                   "name": "DSS_ITN_REG_REGISTRAR_SYNC_P",
                   "code": "",
                   "chartType": "table",
@@ -2229,7 +2229,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHhTargetD",
+                  "id": "itnRegHhTargetD",
                   "name": "DSS_ITN_REG_HH_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -2237,7 +2237,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhTotal",
+                  "id": "itnRegHhTotal",
                   "name": "DSS_ITN_REG_HH_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2245,7 +2245,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegOutstandingD",
+                  "id": "itnRegOutstandingD",
                   "name": "DSS_ITN_REG_OUTSTANDING_P",
                   "code": "",
                   "chartType": "metric",
@@ -2253,7 +2253,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegHhCoverageD",
+                  "id": "itnRegHhCoverageD",
                   "name": "DSS_ITN_REG_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2271,7 +2271,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopTargetD",
+                  "id": "itnRegPopTargetD",
                   "name": "DSS_ITN_REG_POP_TARGET_P",
                   "code": "",
                   "chartType": "metric",
@@ -2279,7 +2279,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopTotal",
+                  "id": "itnRegPopTotal",
                   "name": "DSS_ITN_REG_POP_TOTAL",
                   "code": "",
                   "chartType": "metric",
@@ -2287,7 +2287,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegAvgHhSize",
+                  "id": "itnRegAvgHhSize",
                   "name": "DSS_ITN_REG_AVG_HH_SIZE",
                   "code": "",
                   "chartType": "metric",
@@ -2295,7 +2295,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegPopCoverageD",
+                  "id": "itnRegPopCoverageD",
                   "name": "DSS_ITN_REG_POP_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2313,7 +2313,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegSettlementsPlanned",
+                  "id": "itnRegSettlementsPlanned",
                   "name": "DSS_ITN_REG_SETTLEMENTS_PLANNED",
                   "code": "",
                   "chartType": "metric",
@@ -2321,7 +2321,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsRegistered",
+                  "id": "itnRegSettlementsRegistered",
                   "name": "DSS_ITN_REG_SETTLEMENTS_REGISTERED",
                   "code": "",
                   "chartType": "metric",
@@ -2329,7 +2329,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsOutstanding",
+                  "id": "itnRegSettlementsOutstanding",
                   "name": "DSS_ITN_REG_SETTLEMENTS_OUTSTANDING",
                   "code": "",
                   "chartType": "metric",
@@ -2337,7 +2337,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnRegSettlementsPct",
+                  "id": "itnRegSettlementsPct",
                   "name": "DSS_ITN_REG_SETTLEMENTS_PCT",
                   "code": "",
                   "chartType": "metric",
@@ -2361,8 +2361,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegHhPctByChiefdom",
-                  "name": "DSS_ITN_REG_HH_PCT_BY_CHIEFDOM",
+                  "id": "itnRegHhPctByPhu",
+                  "name": "DSS_ITN_REG_HH_PCT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2370,8 +2370,8 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegHhCountByChiefdom",
-                  "name": "DSS_ITN_REG_HH_COUNT_BY_CHIEFDOM",
+                  "id": "itnRegHhCountByPhu",
+                  "name": "DSS_ITN_REG_HH_COUNT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2389,8 +2389,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegPopPctByChiefdom",
-                  "name": "DSS_ITN_REG_POP_PCT_BY_CHIEFDOM",
+                  "id": "itnRegPopPctByPhu",
+                  "name": "DSS_ITN_REG_POP_PCT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2398,8 +2398,8 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegPopCountByChiefdom",
-                  "name": "DSS_ITN_REG_POP_COUNT_BY_CHIEFDOM",
+                  "id": "itnRegPopCountByPhu",
+                  "name": "DSS_ITN_REG_POP_COUNT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2423,8 +2423,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegCommPctByChiefdom",
-                  "name": "DSS_ITN_REG_COMM_PCT_BY_CHIEFDOM",
+                  "id": "itnRegCommPctByPhu",
+                  "name": "DSS_ITN_REG_COMM_PCT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2432,8 +2432,8 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnRegCommCountByChiefdom",
-                  "name": "DSS_ITN_REG_COMM_COUNT_BY_CHIEFDOM",
+                  "id": "itnRegCommCountByPhu",
+                  "name": "DSS_ITN_REG_COMM_COUNT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2451,8 +2451,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegItnByChiefdom",
-                  "name": "DSS_ITN_REG_ITN_BY_CHIEFDOM",
+                  "id": "itnRegItnByPhu",
+                  "name": "DSS_ITN_REG_ITN_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2475,7 +2475,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegDaily",
+                  "id": "itnRegDaily",
                   "name": "DSS_ITN_REG_DAILY",
                   "code": "",
                   "chartType": "line",
@@ -2484,7 +2484,7 @@
                   "tabName": "DAILY"
                 },
                 {
-                  "id": "siItnRegDailyCum",
+                  "id": "itnRegDailyCum",
                   "name": "DSS_ITN_REG_DAILY_CUM",
                   "code": "",
                   "chartType": "line",
@@ -2509,8 +2509,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegSummaryByChiefdom",
-                  "name": "DSS_ITN_REG_SUMMARY_BY_CHIEFDOM",
+                  "id": "itnRegSummaryByPhu",
+                  "name": "DSS_ITN_REG_SUMMARY_BY_PHU",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -2533,7 +2533,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstDistributorSyncD",
+                  "id": "itnDstDistributorSyncD",
                   "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_D",
                   "code": "",
                   "chartType": "table",
@@ -2557,7 +2557,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstHhEligible",
+                  "id": "itnDstHhEligible",
                   "name": "DSS_ITN_DST_HH_ELIGIBLE",
                   "code": "",
                   "chartType": "metric",
@@ -2565,7 +2565,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhServed",
+                  "id": "itnDstHhServed",
                   "name": "DSS_ITN_DST_HH_SERVED",
                   "code": "",
                   "chartType": "metric",
@@ -2573,7 +2573,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhUnserved",
+                  "id": "itnDstHhUnserved",
                   "name": "DSS_ITN_DST_HH_UNSERVED",
                   "code": "",
                   "chartType": "metric",
@@ -2581,7 +2581,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstHhCoverageP",
+                  "id": "itnDstHhCoverageP",
                   "name": "DSS_ITN_DST_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2599,7 +2599,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstItnRequired",
+                  "id": "itnDstItnRequired",
                   "name": "DSS_ITN_DST_ITN_REQUIRED",
                   "code": "",
                   "chartType": "metric",
@@ -2607,7 +2607,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnDistributed",
+                  "id": "itnDstItnDistributed",
                   "name": "DSS_ITN_DST_ITN_DISTRIBUTED",
                   "code": "",
                   "chartType": "metric",
@@ -2615,7 +2615,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnRemaining",
+                  "id": "itnDstItnRemaining",
                   "name": "DSS_ITN_DST_ITN_REMAINING",
                   "code": "",
                   "chartType": "metric",
@@ -2623,7 +2623,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstItnCoverageP",
+                  "id": "itnDstItnCoverageP",
                   "name": "DSS_ITN_DST_ITN_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2641,7 +2641,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstPopRegistered",
+                  "id": "itnDstPopRegistered",
                   "name": "DSS_ITN_DST_POP_REGISTERED",
                   "code": "",
                   "chartType": "metric",
@@ -2649,7 +2649,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCovered",
+                  "id": "itnDstPopCovered",
                   "name": "DSS_ITN_DST_POP_COVERED",
                   "code": "",
                   "chartType": "metric",
@@ -2657,7 +2657,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopRemaining",
+                  "id": "itnDstPopRemaining",
                   "name": "DSS_ITN_DST_POP_REMAINING",
                   "code": "",
                   "chartType": "metric",
@@ -2665,7 +2665,7 @@
                   "headers": []
                 },
                 {
-                  "id": "siItnDstPopCoveredP",
+                  "id": "itnDstPopCoveredP",
                   "name": "DSS_ITN_DST_POP_COVERED_P",
                   "code": "",
                   "chartType": "metric",
@@ -2689,8 +2689,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstHhPctByChiefdom",
-                  "name": "DSS_ITN_DST_HH_PCT_BY_CHIEFDOM",
+                  "id": "itnDstHhPctByPhu",
+                  "name": "DSS_ITN_DST_HH_PCT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2698,8 +2698,8 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnDstHhCountByChiefdom",
-                  "name": "DSS_ITN_DST_HH_COUNT_BY_CHIEFDOM",
+                  "id": "itnDstHhCountByPhu",
+                  "name": "DSS_ITN_DST_HH_COUNT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2717,8 +2717,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstItnPctByChiefdom",
-                  "name": "DSS_ITN_DST_ITN_PCT_BY_CHIEFDOM",
+                  "id": "itnDstItnPctByPhu",
+                  "name": "DSS_ITN_DST_ITN_PCT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2726,8 +2726,8 @@
                   "tabName": "PERCENT"
                 },
                 {
-                  "id": "siItnDstItnCountByChiefdom",
-                  "name": "DSS_ITN_DST_ITN_COUNT_BY_CHIEFDOM",
+                  "id": "itnDstItnCountByPhu",
+                  "name": "DSS_ITN_DST_ITN_COUNT_BY_PHU",
                   "code": "",
                   "chartType": "bar",
                   "filter": "",
@@ -2813,7 +2813,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstSummaryD",
+                  "id": "itnDstSummaryD",
                   "name": "DSS_SI_ITN_DST_SUMMARY_D",
                   "code": "",
                   "chartType": "table",
@@ -2822,7 +2822,7 @@
                   "tabName": "SI_ITN_BY_AREA"
                 },
                 {
-                  "id": "siItnDstSummaryByDay",
+                  "id": "itnDstSummaryByDay",
                   "name": "DSS_SI_ITN_DST_SUMMARY_BY_DAY",
                   "code": "",
                   "chartType": "table",
@@ -2847,7 +2847,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkHeadline",
+                  "id": "itnStkHeadline",
                   "name": "DSS_SI_ITN_STK_HEADLINE",
                   "code": "",
                   "chartType": "metric",
@@ -2871,7 +2871,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegCountry",
+                  "id": "itnStkLegCountry",
                   "name": "DSS_SI_ITN_STK_LEG_COUNTRY",
                   "code": "",
                   "chartType": "metric",
@@ -2895,7 +2895,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegDistrict",
+                  "id": "itnStkLegDistrict",
                   "name": "DSS_SI_ITN_STK_LEG_DISTRICT",
                   "code": "",
                   "chartType": "metric",
@@ -2919,7 +2919,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegPhu",
+                  "id": "itnStkLegPhu",
                   "name": "DSS_SI_ITN_STK_LEG_PHU",
                   "code": "",
                   "chartType": "metric",
@@ -2943,7 +2943,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegDp",
+                  "id": "itnStkLegDp",
                   "name": "DSS_SI_ITN_STK_LEG_DP",
                   "code": "",
                   "chartType": "metric",
@@ -2967,7 +2967,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLegCdd",
+                  "id": "itnStkLegCdd",
                   "name": "DSS_SI_ITN_STK_LEG_CDD",
                   "code": "",
                   "chartType": "metric",
@@ -2991,7 +2991,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkInHand",
+                  "id": "itnStkInHand",
                   "name": "DSS_SI_ITN_STK_IN_HAND",
                   "code": "",
                   "chartType": "metric",
@@ -3015,7 +3015,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkByAreaD",
+                  "id": "itnStkByAreaD",
                   "name": "DSS_SI_ITN_STK_BY_AREA_D",
                   "code": "",
                   "chartType": "table",
@@ -3039,7 +3039,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkStatusByLevel",
+                  "id": "itnStkStatusByLevel",
                   "name": "DSS_SI_ITN_STK_STATUS_BY_LEVEL",
                   "code": "",
                   "chartType": "bar",
@@ -3057,7 +3057,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkUsageByAreaD",
+                  "id": "itnStkUsageByAreaD",
                   "name": "DSS_SI_ITN_STK_USAGE_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3066,7 +3066,7 @@
                   "tabName": "SI_ITN_USAGE"
                 },
                 {
-                  "id": "siItnStkReturnRateByAreaD",
+                  "id": "itnStkReturnRateByAreaD",
                   "name": "DSS_SI_ITN_STK_RETURN_RATE_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3091,7 +3091,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkLossByAreaD",
+                  "id": "itnStkLossByAreaD",
                   "name": "DSS_SI_ITN_STK_LOSS_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3115,7 +3115,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnStkPending",
+                  "id": "itnStkPending",
                   "name": "DSS_SI_ITN_STK_PENDING",
                   "code": "",
                   "chartType": "table",
@@ -3139,7 +3139,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnMapRegHhByChiefdom",
+                  "id": "itnMapRegHhByPhu",
                   "name": "DSS_ITN_MAP_REG_HH_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -3148,7 +3148,7 @@
                   "tabName": "HH_REGISTRATION"
                 },
                 {
-                  "id": "siItnMapRegPopByChiefdom",
+                  "id": "itnMapRegPopByPhu",
                   "name": "DSS_ITN_MAP_REG_POP_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -3157,7 +3157,7 @@
                   "tabName": "POP_REGISTRATION"
                 },
                 {
-                  "id": "siItnMapDstHhByChiefdom",
+                  "id": "itnMapDstHhByPhu",
                   "name": "DSS_ITN_MAP_DST_HH_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -3166,7 +3166,7 @@
                   "tabName": "HH_SERVED"
                 },
                 {
-                  "id": "siItnMapDstPopByChiefdom",
+                  "id": "itnMapDstPopByPhu",
                   "name": "DSS_ITN_MAP_DST_POP_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -3175,7 +3175,7 @@
                   "tabName": "POP_SERVED"
                 },
                 {
-                  "id": "siItnMapDstItnByChiefdom",
+                  "id": "itnMapDstItnByPhu",
                   "name": "DSS_ITN_MAP_DST_ITN_COVERAGE",
                   "code": "",
                   "chartType": "leafletHeatMap",
@@ -3184,7 +3184,7 @@
                   "tabName": "ITN_DISTRIBUTION"
                 },
                 {
-                  "id": "siItnMapRegHhPoints",
+                  "id": "itnMapRegHhPoints",
                   "name": "DSS_ITN_MAP_REG_HH_POINTS",
                   "code": "",
                   "chartType": "leafletCoordinateMap",
@@ -3240,7 +3240,7 @@
                   ]
                 },
                 {
-                  "id": "siItnMapClosedHhPoints",
+                  "id": "itnMapClosedHhPoints",
                   "name": "DSS_ITN_MAP_CLOSED_HH_POINTS",
                   "code": "",
                   "chartType": "leafletCoordinateMap",
@@ -3312,7 +3312,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpTiles",
+                  "id": "itnCmpTiles",
                   "name": "DSS_SI_ITN_CMP_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -3336,7 +3336,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByStatus",
+                  "id": "itnCmpByStatus",
                   "name": "DSS_SI_ITN_CMP_BY_STATUS",
                   "code": "",
                   "chartType": "donut",
@@ -3354,7 +3354,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByType",
+                  "id": "itnCmpByType",
                   "name": "DSS_SI_ITN_CMP_BY_TYPE",
                   "code": "",
                   "chartType": "donut",
@@ -3378,7 +3378,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpByAreaD",
+                  "id": "itnCmpByAreaD",
                   "name": "DSS_SI_ITN_CMP_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3396,7 +3396,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpShareByAreaD",
+                  "id": "itnCmpShareByAreaD",
                   "name": "DSS_SI_ITN_CMP_SHARE_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3420,7 +3420,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpAvgResolutionD",
+                  "id": "itnCmpAvgResolutionD",
                   "name": "DSS_SI_ITN_CMP_AVG_RESOLUTION_D",
                   "code": "",
                   "chartType": "bar",
@@ -3438,7 +3438,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpTypeByAreaD",
+                  "id": "itnCmpTypeByAreaD",
                   "name": "DSS_SI_ITN_CMP_TYPE_BY_AREA_D",
                   "code": "",
                   "chartType": "table",
@@ -3462,7 +3462,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpSummaryD",
+                  "id": "itnCmpSummaryD",
                   "name": "DSS_SI_ITN_CMP_SUMMARY_D",
                   "code": "",
                   "chartType": "table",
@@ -3480,7 +3480,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnCmpOpenAgeD",
+                  "id": "itnCmpOpenAgeD",
                   "name": "DSS_SI_ITN_CMP_OPEN_AGE_D",
                   "code": "",
                   "chartType": "table",
@@ -3504,7 +3504,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfTiles",
+                  "id": "itnWfTiles",
                   "name": "DSS_SI_ITN_WF_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -3528,7 +3528,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfRegistrars",
+                  "id": "itnWfRegistrars",
                   "name": "DSS_SI_ITN_WF_REGISTRARS",
                   "code": "",
                   "chartType": "table",
@@ -3552,7 +3552,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfDistributors",
+                  "id": "itnWfDistributors",
                   "name": "DSS_SI_ITN_WF_DISTRIBUTORS",
                   "code": "",
                   "chartType": "table",
@@ -3576,7 +3576,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqTiles",
+                  "id": "itnDqTiles",
                   "name": "DSS_SI_ITN_DQ_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -3600,7 +3600,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqByAreaD",
+                  "id": "itnDqByAreaD",
                   "name": "DSS_SI_ITN_DQ_BY_AREA_D",
                   "code": "",
                   "chartType": "bar",
@@ -3624,7 +3624,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDqSummaryD",
+                  "id": "itnDqSummaryD",
                   "name": "DSS_SI_ITN_DQ_SUMMARY_D",
                   "code": "",
                   "chartType": "table",
@@ -3648,7 +3648,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysTiles",
+                  "id": "itnSysTiles",
                   "name": "DSS_SI_ITN_SYS_TILES",
                   "code": "",
                   "chartType": "metric",
@@ -3672,7 +3672,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysSyncTrend",
+                  "id": "itnSysSyncTrend",
                   "name": "DSS_SI_ITN_SYS_SYNC_TREND",
                   "code": "",
                   "chartType": "line",
@@ -3696,7 +3696,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnSysUserTable",
+                  "id": "itnSysUserTable",
                   "name": "DSS_SI_ITN_SYS_USER_TABLE",
                   "code": "",
                   "chartType": "table",
@@ -3720,7 +3720,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnRegRegistrarSyncTableD",
+                  "id": "itnRegRegistrarSyncTableD",
                   "name": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_D",
                   "code": "",
                   "chartType": "table",
@@ -3738,7 +3738,7 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstDistributorSyncTableD",
+                  "id": "itnDstDistributorSyncTableD",
                   "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_D",
                   "code": "",
                   "chartType": "table",
