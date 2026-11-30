@@ -12,142 +12,16 @@
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
-              "id": 3001,
-              "name": "DSS_SI_ITN_V_CARDS_REGISTRATION",
-              "label": "DSS_SI_ITN_V_CARDS_REGISTRATION",
-              "vizType": "stacked-collection",
+              "id": 5064,
+              "name": "DSS_ITN_V_OVERVIEW_REG_CARDS",
+              "label": "DSS_ITN_V_OVERVIEW_REG_CARDS",
+              "vizType": "cards-list",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetRegHhTotal",
-                  "name": "DSS_SI_ITN_REG_HH_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetRegHhTargetN",
-                  "name": "DSS_SI_ITN_REG_HH_TARGET_N",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetRegHhCoverageN",
-                  "name": "DSS_SI_ITN_REG_HH_COVERAGE_N",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 3002,
-              "name": "DSS_SI_ITN_V_CARDS_DISTRIBUTION",
-              "label": "DSS_SI_ITN_V_CARDS_DISTRIBUTION",
-              "vizType": "stacked-collection",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetDstServedTotal",
-                  "name": "DSS_SI_ITN_DST_SERVED_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetDstEligible",
-                  "name": "DSS_SI_ITN_DST_ELIGIBLE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetDstCoverage",
-                  "name": "DSS_SI_ITN_DST_COVERAGE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 3003,
-              "name": "DSS_SI_ITN_V_CARDS_NETS",
-              "label": "DSS_SI_ITN_V_CARDS_NETS",
-              "vizType": "stacked-collection",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetDstNetsTotal",
-                  "name": "DSS_SI_ITN_DST_NETS_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetRegItnRequired",
-                  "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetDstNetsCoverage",
-                  "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 3004,
-              "name": "DSS_SI_ITN_V_CARDS_POPULATION",
-              "label": "DSS_SI_ITN_V_CARDS_POPULATION",
-              "vizType": "stacked-collection",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetRegPopTotal",
-                  "name": "DSS_SI_ITN_REG_POP_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetDstPopTotal",
-                  "name": "DSS_SI_ITN_DST_POP_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetRegPopTargetN",
-                  "name": "DSS_SI_ITN_REG_POP_TARGET_N",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "bednetDstPopCoverageN",
-                  "name": "DSS_SI_ITN_DST_POP_COVERAGE_N",
+                  "id": "bednetOverviewRegTiles",
+                  "name": "DSS_ITN_OVERVIEW_REG_TILES",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -159,6 +33,78 @@
         },
         {
           "row": 2,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 5065,
+              "name": "DSS_ITN_V_OVERVIEW_DST_CARDS",
+              "label": "DSS_ITN_V_OVERVIEW_DST_CARDS",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetOverviewDstTiles",
+                  "name": "DSS_ITN_OVERVIEW_DST_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 5066,
+              "name": "DSS_ITN_V_OVERVIEW_SYNC_CARDS",
+              "label": "DSS_ITN_V_OVERVIEW_SYNC_CARDS",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetOverviewSyncTiles",
+                  "name": "DSS_ITN_OVERVIEW_SYNC_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 5067,
+              "name": "DSS_ITN_V_OVERVIEW_COMMUNITY_CARDS",
+              "label": "DSS_ITN_V_OVERVIEW_COMMUNITY_CARDS",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetOverviewCommunityTiles",
+                  "name": "DSS_ITN_OVERVIEW_COMMUNITY_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 5,
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
@@ -279,7 +225,7 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstCoverage",
+                  "id": "bednetDstCoverageP",
                   "name": "DSS_SI_ITN_DST_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -313,15 +259,15 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetRegItnRequired",
-                  "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
+                  "id": "bednetRegItnTargetP",
+                  "name": "DSS_ITN_REG_ITN_TARGET_P",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
                 },
                 {
-                  "id": "bednetDstNetsCoverage",
+                  "id": "bednetDstNetsCoverageP",
                   "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -390,19 +336,19 @@
                   "id": "bednetRegCoverageByAreaP",
                   "name": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_P",
                   "code": "",
-                  "chartType": "bar",
+                  "chartType": "sideBySideBar",
                   "filter": "",
                   "headers": [],
-                  "tabName": "SI_ITN_REGISTERED"
+                  "tabName": "NUMBER"
                 },
                 {
                   "id": "bednetDstCoverageByAreaP",
                   "name": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_P",
                   "code": "",
-                  "chartType": "bar",
+                  "chartType": "sideBySideBar",
                   "filter": "",
                   "headers": [],
-                  "tabName": "SI_ITN_SERVED"
+                  "tabName": "PERCENT"
                 }
               ]
             }
@@ -789,8 +735,8 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstHhUnserved",
-                  "name": "DSS_ITN_DST_HH_UNSERVED",
+                  "id": "bednetRegHhTargetP",
+                  "name": "DSS_SI_ITN_REG_HH_TARGET_P",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -831,8 +777,8 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstItnRemaining",
-                  "name": "DSS_ITN_DST_ITN_REMAINING",
+                  "id": "bednetRegItnTargetP",
+                  "name": "DSS_ITN_REG_ITN_TARGET_P",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -873,8 +819,8 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstPopRemaining",
-                  "name": "DSS_ITN_DST_POP_REMAINING",
+                  "id": "bednetRegPopTargetP",
+                  "name": "DSS_SI_ITN_REG_POP_TARGET_P",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -1036,15 +982,6 @@
                   "filter": "",
                   "headers": [],
                   "tabName": "SI_ITN_BY_AREA"
-                },
-                {
-                  "id": "bednetDstSummaryByDay",
-                  "name": "DSS_SI_ITN_DST_SUMMARY_BY_DAY",
-                  "code": "",
-                  "chartType": "table",
-                  "filter": "",
-                  "headers": [],
-                  "tabName": "SI_ITN_BY_DAY"
                 }
               ]
             }
@@ -1516,30 +1453,6 @@
           "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
           "vizArray": [
             {
-              "id": 4044,
-              "name": "DSS_SI_ITN_V_TEAMS",
-              "label": "DSS_SI_ITN_V_TEAMS",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetWfTiles",
-                  "name": "DSS_SI_ITN_WF_TILES",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
-          "vizArray": [
-            {
               "id": 4045,
               "name": "DSS_SI_ITN_V_REG_TEAMS",
               "label": "DSS_SI_ITN_V_REG_TEAMS",
@@ -1560,7 +1473,7 @@
           ]
         },
         {
-          "row": 3,
+          "row": 2,
           "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
           "vizArray": [
             {
@@ -1588,30 +1501,6 @@
           "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
           "vizArray": [
             {
-              "id": 4047,
-              "name": "DSS_SI_ITN_V_DQ_CARDS",
-              "label": "DSS_SI_ITN_V_DQ_CARDS",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetDqTiles",
-                  "name": "DSS_SI_ITN_DQ_TILES",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
-          "vizArray": [
-            {
               "id": 4048,
               "name": "DSS_SI_ITN_V_DQ_BY_AREA",
               "label": "DSS_SI_ITN_V_DQ_BY_AREA",
@@ -1632,7 +1521,7 @@
           ]
         },
         {
-          "row": 3,
+          "row": 2,
           "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
           "vizArray": [
             {
@@ -1705,30 +1594,6 @@
         },
         {
           "row": 3,
-          "name": "DSS_SI_ITN_TAB_SYNC",
-          "vizArray": [
-            {
-              "id": 4052,
-              "name": "DSS_SI_ITN_V_SYS_USER_TABLE",
-              "label": "DSS_SI_ITN_V_SYS_USER_TABLE",
-              "vizType": "chart",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetSysUserTable",
-                  "name": "DSS_SI_ITN_SYS_USER_TABLE",
-                  "code": "",
-                  "chartType": "table",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 4,
           "name": "DSS_SI_ITN_TAB_SYNC",
           "vizArray": [
             {
@@ -1867,7 +1732,7 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstCoverage",
+                  "id": "bednetDstCoverageD",
                   "name": "DSS_SI_ITN_DST_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -1901,15 +1766,15 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetRegItnRequired",
-                  "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
+                  "id": "bednetRegItnTargetD",
+                  "name": "DSS_ITN_REG_ITN_TARGET_D",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
                 },
                 {
-                  "id": "bednetDstNetsCoverage",
+                  "id": "bednetDstNetsCoverageD",
                   "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
                   "code": "",
                   "chartType": "metric",
@@ -1978,19 +1843,19 @@
                   "id": "bednetRegCoverageByAreaD",
                   "name": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_D",
                   "code": "",
-                  "chartType": "bar",
+                  "chartType": "sideBySideBar",
                   "filter": "",
                   "headers": [],
-                  "tabName": "SI_ITN_REGISTERED"
+                  "tabName": "NUMBER"
                 },
                 {
                   "id": "bednetDstCoverageByAreaD",
                   "name": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_D",
                   "code": "",
-                  "chartType": "bar",
+                  "chartType": "sideBySideBar",
                   "filter": "",
                   "headers": [],
-                  "tabName": "SI_ITN_SERVED"
+                  "tabName": "PERCENT"
                 }
               ]
             }
@@ -2377,15 +2242,15 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstHhUnserved",
-                  "name": "DSS_ITN_DST_HH_UNSERVED",
+                  "id": "bednetRegHhTargetD",
+                  "name": "DSS_SI_ITN_REG_HH_TARGET_D",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
                 },
                 {
-                  "id": "bednetDstHhCoverageP",
+                  "id": "bednetDstHhCoverageD",
                   "name": "DSS_ITN_DST_HH_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2419,15 +2284,15 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstItnRemaining",
-                  "name": "DSS_ITN_DST_ITN_REMAINING",
+                  "id": "bednetRegItnTargetD",
+                  "name": "DSS_ITN_REG_ITN_TARGET_D",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
                 },
                 {
-                  "id": "bednetDstItnCoverageP",
+                  "id": "bednetDstItnCoverageD",
                   "name": "DSS_ITN_DST_ITN_COVERAGE_P",
                   "code": "",
                   "chartType": "metric",
@@ -2461,15 +2326,15 @@
                   "headers": []
                 },
                 {
-                  "id": "bednetDstPopRemaining",
-                  "name": "DSS_ITN_DST_POP_REMAINING",
+                  "id": "bednetRegPopTargetD",
+                  "name": "DSS_SI_ITN_REG_POP_TARGET_D",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
                 },
                 {
-                  "id": "bednetDstPopCoveredP",
+                  "id": "bednetDstPopCoveredD",
                   "name": "DSS_ITN_DST_POP_COVERED_P",
                   "code": "",
                   "chartType": "metric",
@@ -3104,30 +2969,6 @@
           "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
           "vizArray": [
             {
-              "id": 5045,
-              "name": "DSS_SI_ITN_V_TEAMS",
-              "label": "DSS_SI_ITN_V_TEAMS",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetWfTiles",
-                  "name": "DSS_SI_ITN_WF_TILES",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
-          "vizArray": [
-            {
               "id": 5046,
               "name": "DSS_SI_ITN_V_REG_TEAMS",
               "label": "DSS_SI_ITN_V_REG_TEAMS",
@@ -3148,7 +2989,7 @@
           ]
         },
         {
-          "row": 3,
+          "row": 2,
           "name": "DSS_SI_ITN_TAB_TEAM_PERFORMANCE",
           "vizArray": [
             {
@@ -3176,30 +3017,6 @@
           "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
           "vizArray": [
             {
-              "id": 5048,
-              "name": "DSS_SI_ITN_V_DQ_CARDS",
-              "label": "DSS_SI_ITN_V_DQ_CARDS",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetDqTiles",
-                  "name": "DSS_SI_ITN_DQ_TILES",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
-          "vizArray": [
-            {
               "id": 5049,
               "name": "DSS_SI_ITN_V_DQ_BY_AREA",
               "label": "DSS_SI_ITN_V_DQ_BY_AREA",
@@ -3220,7 +3037,7 @@
           ]
         },
         {
-          "row": 3,
+          "row": 2,
           "name": "DSS_SI_ITN_TAB_DATA_QUALITY",
           "vizArray": [
             {
@@ -3296,30 +3113,6 @@
           "name": "DSS_SI_ITN_TAB_SYNC",
           "vizArray": [
             {
-              "id": 5053,
-              "name": "DSS_SI_ITN_V_SYS_USER_TABLE",
-              "label": "DSS_SI_ITN_V_SYS_USER_TABLE",
-              "vizType": "chart",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "bednetSysUserTable",
-                  "name": "DSS_SI_ITN_SYS_USER_TABLE",
-                  "code": "",
-                  "chartType": "table",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "name": "DSS_SI_ITN_TAB_SYNC",
-          "vizArray": [
-            {
               "id": 5054,
               "name": "DSS_SI_ITN_V_REG_SYNC_TABLE",
               "label": "DSS_SI_ITN_V_REG_SYNC_TABLE",
@@ -3328,8 +3121,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetRegRegistrarSyncTableD",
-                  "name": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_D",
+                  "id": "bednetRegRegistrarSyncTableP",
+                  "name": "DSS_SI_ITN_REG_REGISTRAR_SYNC_TABLE_P",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -3346,8 +3139,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "bednetDstDistributorSyncTableD",
-                  "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_D",
+                  "id": "bednetDstDistributorSyncTableP",
+                  "name": "DSS_SI_ITN_DST_DISTRIBUTOR_SYNC_TABLE_P",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
