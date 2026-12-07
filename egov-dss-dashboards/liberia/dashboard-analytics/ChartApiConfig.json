@@ -2517,7 +2517,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Households_with_invalid_GPS\":{\"filter\":{\"bool\":{\"should\":[{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}},{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}},{\"bool\":{\"must\":[{\"exists\":{\"field\":\"Data.household.address.latitude\"}}],\"must_not\":[{\"bool\":{\"must\":[{\"range\":{\"Data.household.address.latitude\":{\"gte\":6.9,\"lte\":10.0}}},{\"range\":{\"Data.household.address.longitude\":{\"gte\":-13.4,\"lte\":-10.2}}}]}}]}}],\"minimum_should_match\":1}},\"aggs\":{\"Households with invalid GPS\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"F_Households_with_invalid_GPS\":{\"filter\":{\"bool\":{\"should\":[{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}},{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}},{\"bool\":{\"must\":[{\"exists\":{\"field\":\"Data.household.address.latitude\"}}],\"must_not\":[{\"bool\":{\"must\":[{\"range\":{\"Data.household.address.latitude\":{\"gte\":6.9,\"lte\":10.0}}},{\"range\":{\"Data.household.address.longitude\":{\"gte\":-13.4,\"lte\":-10.2}}}]}}]}}],\"minimum_should_match\":1}},\"aggs\":{\"Households with invalid GPS\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}}}"
       }
     ],
     "isCumulative": false,
@@ -2544,7 +2544,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"No GPS\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}}},\"Accuracy worse than 50 m\":{\"filter\":{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}}},\"More than 20 members\":{\"filter\":{\"range\":{\"Data.household.memberCount\":{\"gt\":20}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"No GPS\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}}},\"Accuracy worse than 50 m\":{\"filter\":{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}}},\"More than 20 members\":{\"filter\":{\"range\":{\"Data.household.memberCount\":{\"gt\":20}}}}}}}}}}"
       }
     ],
     "plotLabel": "District",
@@ -2797,7 +2797,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Households_with_invalid_GPS\":{\"filter\":{\"bool\":{\"should\":[{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}},{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}},{\"bool\":{\"must\":[{\"exists\":{\"field\":\"Data.household.address.latitude\"}}],\"must_not\":[{\"bool\":{\"must\":[{\"range\":{\"Data.household.address.latitude\":{\"gte\":6.9,\"lte\":10.0}}},{\"range\":{\"Data.household.address.longitude\":{\"gte\":-13.4,\"lte\":-10.2}}}]}}]}}],\"minimum_should_match\":1}},\"aggs\":{\"Households with invalid GPS\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"F_Households_with_invalid_GPS\":{\"filter\":{\"bool\":{\"should\":[{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}},{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}},{\"bool\":{\"must\":[{\"exists\":{\"field\":\"Data.household.address.latitude\"}}],\"must_not\":[{\"bool\":{\"must\":[{\"range\":{\"Data.household.address.latitude\":{\"gte\":6.9,\"lte\":10.0}}},{\"range\":{\"Data.household.address.longitude\":{\"gte\":-13.4,\"lte\":-10.2}}}]}}]}}],\"minimum_should_match\":1}},\"aggs\":{\"Households with invalid GPS\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}}}"
       }
     ],
     "isCumulative": false,
@@ -2824,7 +2824,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"No GPS\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}}},\"Accuracy worse than 50 m\":{\"filter\":{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}}},\"More than 20 members\":{\"filter\":{\"range\":{\"Data.household.memberCount\":{\"gt\":20}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"No GPS\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.geoPoint\"}}]}}},\"Accuracy worse than 50 m\":{\"filter\":{\"range\":{\"Data.household.address.locationAccuracy\":{\"gt\":50}}}},\"More than 20 members\":{\"filter\":{\"range\":{\"Data.household.memberCount\":{\"gt\":20}}}}}}}}}}"
       }
     ],
     "plotLabel": "Health Facility",
@@ -4560,7 +4560,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5483,7 +5483,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5534,7 +5534,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5585,7 +5585,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5631,7 +5631,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5682,7 +5682,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5733,7 +5733,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5784,7 +5784,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5830,7 +5830,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -6459,7 +6459,7 @@
           "bboxBotLat": -90,
           "bboxBotLon": 180
         },
-        "aggrQuery": "{\"size\": ${hitsCap}, \"track_total_hits\": ${trackTotalHitsUpTo}, \"_source\": [\"Data.geoPoint\", \"Data.household.id\", \"Data.userName\", \"Data.household.memberCount\"], \"query\": {\"bool\": {\"must\": [{\"exists\": {\"field\": \"Data.geoPoint\"}}, {\"geo_bounding_box\": {\"Data.geoPoint\": {\"top_left\": {\"lat\": ${bboxTopLat}, \"lon\": ${bboxTopLon}}, \"bottom_right\": {\"lat\": ${bboxBotLat}, \"lon\": ${bboxBotLon}}}}}], \"must_not\": [{\"term\": {\"Data.additionalDetails.caregiverConsent.keyword\": \"FALSE\"}}]}}, \"aggs\": {\"grid\": {\"geotile_grid\": {\"field\": \"Data.geoPoint\", \"precision\": ${precision}, \"size\": ${bucketCap}}, \"aggs\": {\"centroid\": {\"geo_centroid\": {\"field\": \"Data.geoPoint\"}}, \"members\": {\"sum\": {\"field\": \"Data.household.memberCount\"}}}}}}",
+        "aggrQuery": "{\"size\": ${hitsCap}, \"track_total_hits\": ${trackTotalHitsUpTo}, \"_source\": [\"Data.geoPoint\", \"Data.household.id\", \"Data.userName\", \"Data.household.memberCount\"], \"query\": {\"bool\": {\"must\": [{\"exists\": {\"field\": \"Data.geoPoint\"}}, {\"geo_bounding_box\": {\"Data.geoPoint\": {\"top_left\": {\"lat\": ${bboxTopLat}, \"lon\": ${bboxTopLon}}, \"bottom_right\": {\"lat\": ${bboxBotLat}, \"lon\": ${bboxBotLon}}}}}, {\"terms\": {\"Data.additionalDetails.caregiverConsent.keyword\": [\"TRUE\", \"true\"]}}]}}, \"aggs\": {\"grid\": {\"geotile_grid\": {\"field\": \"Data.geoPoint\", \"precision\": ${precision}, \"size\": ${bucketCap}}, \"aggs\": {\"centroid\": {\"geo_centroid\": {\"field\": \"Data.geoPoint\"}}, \"members\": {\"sum\": {\"field\": \"Data.household.memberCount\"}}}}}}",
         "select": {
           "id": "Data.household.id",
           "lat": "Data.geoPoint[1]",
