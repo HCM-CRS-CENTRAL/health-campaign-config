@@ -1282,6 +1282,302 @@
         },
         {
           "row": 1,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4100,
+              "name": "DSS_ITN_V_SUP_OVERVIEW",
+              "label": "DSS_ITN_V_SUP_OVERVIEW",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupTilesP",
+                  "name": "DSS_ITN_SUP_TILES_P",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4101,
+              "name": "DSS_ITN_V_SUP_BY_CHECKLIST",
+              "label": "DSS_ITN_V_SUP_BY_CHECKLIST",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupByChecklist",
+                  "name": "DSS_ITN_SUP_BY_CHECKLIST",
+                  "code": "",
+                  "chartType": "sideBySideBar",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4102,
+              "name": "DSS_ITN_V_SUP_DAILY",
+              "label": "DSS_ITN_V_SUP_DAILY",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDaily",
+                  "name": "DSS_ITN_SUP_DAILY",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "DAILY"
+                },
+                {
+                  "id": "bednetSupDailyCum",
+                  "name": "DSS_ITN_SUP_DAILY_CUM",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "CUMULATIVE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4103,
+              "name": "DSS_ITN_V_SUP_BY_AREA",
+              "label": "DSS_ITN_V_SUP_BY_AREA",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupByAreaP",
+                  "name": "DSS_ITN_SUP_BY_AREA_P",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4104,
+              "name": "DSS_ITN_V_SUP_FIND_HHR",
+              "label": "DSS_ITN_V_SUP_FIND_HHR",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindHhr",
+                  "name": "DSS_ITN_SUP_FIND_HHR",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4105,
+              "name": "DSS_ITN_V_SUP_FIND_DPD",
+              "label": "DSS_ITN_V_SUP_FIND_DPD",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindDpd",
+                  "name": "DSS_ITN_SUP_FIND_DPD",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4106,
+              "name": "DSS_ITN_V_SUP_FIND_LGA",
+              "label": "DSS_ITN_V_SUP_FIND_LGA",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindLga",
+                  "name": "DSS_ITN_SUP_FIND_LGA",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4107,
+              "name": "DSS_ITN_V_SUP_FIND_DXI",
+              "label": "DSS_ITN_V_SUP_FIND_DXI",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindDxi",
+                  "name": "DSS_ITN_SUP_FIND_DXI",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4108,
+              "name": "DSS_ITN_V_SUP_LGA_CAUSES",
+              "label": "DSS_ITN_V_SUP_LGA_CAUSES",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupLgaCauses",
+                  "name": "DSS_ITN_SUP_LGA_CAUSES",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4109,
+              "name": "DSS_ITN_V_SUP_DXI_NOT_REDEEMED",
+              "label": "DSS_ITN_V_SUP_DXI_NOT_REDEEMED",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDxiNotRedeemed",
+                  "name": "DSS_ITN_SUP_DXI_NOT_REDEEMED",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4110,
+              "name": "DSS_ITN_V_SUP_DXI_CHANNELS",
+              "label": "DSS_ITN_V_SUP_DXI_CHANNELS",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDxiChannels",
+                  "name": "DSS_ITN_SUP_DXI_CHANNELS",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 4111,
+              "name": "DSS_ITN_V_SUP_QUESTIONS",
+              "label": "DSS_ITN_V_SUP_QUESTIONS",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupQHhr",
+                  "name": "DSS_ITN_SUP_Q_HHR",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "REGISTRATION"
+                },
+                {
+                  "id": "bednetSupQDpd",
+                  "name": "DSS_ITN_SUP_Q_DPD",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "DISTRIBUTION_POINT"
+                },
+                {
+                  "id": "bednetSupQLga",
+                  "name": "DSS_ITN_SUP_Q_LGA",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "LOGISTICS"
+                },
+                {
+                  "id": "bednetSupQDxi",
+                  "name": "DSS_ITN_SUP_Q_DXI",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "EXIT_INTERVIEW"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 1,
           "name": "DSS_SI_ITN_TAB_COMPLAINTS",
           "vizArray": [
             {
@@ -2791,6 +3087,302 @@
                       "bboxPadding": 1.5
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5100,
+              "name": "DSS_ITN_V_SUP_OVERVIEW",
+              "label": "DSS_ITN_V_SUP_OVERVIEW",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupTilesD",
+                  "name": "DSS_ITN_SUP_TILES_D",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5101,
+              "name": "DSS_ITN_V_SUP_BY_CHECKLIST",
+              "label": "DSS_ITN_V_SUP_BY_CHECKLIST",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupByChecklist",
+                  "name": "DSS_ITN_SUP_BY_CHECKLIST",
+                  "code": "",
+                  "chartType": "sideBySideBar",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5102,
+              "name": "DSS_ITN_V_SUP_DAILY",
+              "label": "DSS_ITN_V_SUP_DAILY",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDaily",
+                  "name": "DSS_ITN_SUP_DAILY",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "DAILY"
+                },
+                {
+                  "id": "bednetSupDailyCum",
+                  "name": "DSS_ITN_SUP_DAILY_CUM",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "CUMULATIVE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5103,
+              "name": "DSS_ITN_V_SUP_BY_AREA",
+              "label": "DSS_ITN_V_SUP_BY_AREA",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupByAreaD",
+                  "name": "DSS_ITN_SUP_BY_AREA_D",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5104,
+              "name": "DSS_ITN_V_SUP_FIND_HHR",
+              "label": "DSS_ITN_V_SUP_FIND_HHR",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindHhr",
+                  "name": "DSS_ITN_SUP_FIND_HHR",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5105,
+              "name": "DSS_ITN_V_SUP_FIND_DPD",
+              "label": "DSS_ITN_V_SUP_FIND_DPD",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindDpd",
+                  "name": "DSS_ITN_SUP_FIND_DPD",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5106,
+              "name": "DSS_ITN_V_SUP_FIND_LGA",
+              "label": "DSS_ITN_V_SUP_FIND_LGA",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindLga",
+                  "name": "DSS_ITN_SUP_FIND_LGA",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5107,
+              "name": "DSS_ITN_V_SUP_FIND_DXI",
+              "label": "DSS_ITN_V_SUP_FIND_DXI",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupFindDxi",
+                  "name": "DSS_ITN_SUP_FIND_DXI",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5108,
+              "name": "DSS_ITN_V_SUP_LGA_CAUSES",
+              "label": "DSS_ITN_V_SUP_LGA_CAUSES",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupLgaCauses",
+                  "name": "DSS_ITN_SUP_LGA_CAUSES",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5109,
+              "name": "DSS_ITN_V_SUP_DXI_NOT_REDEEMED",
+              "label": "DSS_ITN_V_SUP_DXI_NOT_REDEEMED",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDxiNotRedeemed",
+                  "name": "DSS_ITN_SUP_DXI_NOT_REDEEMED",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5110,
+              "name": "DSS_ITN_V_SUP_DXI_CHANNELS",
+              "label": "DSS_ITN_V_SUP_DXI_CHANNELS",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupDxiChannels",
+                  "name": "DSS_ITN_SUP_DXI_CHANNELS",
+                  "code": "",
+                  "chartType": "donut",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "name": "DSS_ITN_TAB_SUPERVISION",
+          "vizArray": [
+            {
+              "id": 5111,
+              "name": "DSS_ITN_V_SUP_QUESTIONS",
+              "label": "DSS_ITN_V_SUP_QUESTIONS",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetSupQHhr",
+                  "name": "DSS_ITN_SUP_Q_HHR",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "REGISTRATION"
+                },
+                {
+                  "id": "bednetSupQDpd",
+                  "name": "DSS_ITN_SUP_Q_DPD",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "DISTRIBUTION_POINT"
+                },
+                {
+                  "id": "bednetSupQLga",
+                  "name": "DSS_ITN_SUP_Q_LGA",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "LOGISTICS"
+                },
+                {
+                  "id": "bednetSupQDxi",
+                  "name": "DSS_ITN_SUP_Q_DXI",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "EXIT_INTERVIEW"
                 }
               ]
             }
