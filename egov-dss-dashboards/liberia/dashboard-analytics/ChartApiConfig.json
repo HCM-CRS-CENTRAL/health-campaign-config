@@ -9238,501 +9238,94 @@
       }
     ]
   },
-  "bednetSupTilesP": {
-    "chartName": "DSS_ITN_SUP_TILES_P",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"total\":{\"value_count\":{\"field\":\"Data.id.keyword\"}},\"today\":{\"filter\":{\"range\":{\"Data.@timestamp\":{\"gte\":\"now/d\"}}}},\"reporting\":{\"cardinality\":{\"field\":\"Data.createdBy.keyword\",\"precision_threshold\":40000}},\"areas\":{\"cardinality\":{\"field\":\"Data.boundaryHierarchyCode.district.keyword\",\"precision_threshold\":40000}},\"passed\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"passed\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"answered\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"answered\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"pass_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"passed\",\"b\":\"answered\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "sup",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_total": "all.buckets.all.total.value",
-          "sup_today": "all.buckets.all.today.doc_count",
-          "sup_reporting": "all.buckets.all.reporting.value",
-          "sup_areas": "all.buckets.all.areas.value",
-          "sup_passed": "all.buckets.all.passed.value",
-          "sup_answered": "all.buckets.all.answered.value",
-          "sup_pass_pct": "all.buckets.all.pass_pct.value"
-        }
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-project-staff-index-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"sup\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"TEAM_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"NATIONAL_SUPERVISOR\"]}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}",
-        "key": "staff",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_assigned": "sup.n.value"
-        }
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-project-index-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"areas\":{\"cardinality\":{\"field\":\"Data.boundaryHierarchyCode.district.keyword\",\"precision_threshold\":40000}}}}",
-        "key": "proj",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_areas_total": "areas.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_total",
-      "sup_today",
-      "sup_reporting",
-      "sup_assigned",
-      "sup_rep_pct",
-      "sup_areas",
-      "sup_areas_total",
-      "sup_area_pct",
-      "sup_passed",
-      "sup_answered",
-      "sup_pass_pct"
-    ],
-    "merges": [
-      {
-        "mergeType": "linear",
-        "mergeKey": "bednetSupTilesP",
-        "flatten": true,
-        "datasets": [],
-        "outputMappings": [
-          {
-            "sup_rep_pct": "multiply(divide(sup_reporting, sup_assigned), 100)"
-          },
-          {
-            "sup_area_pct": "multiply(divide(sup_areas, sup_areas_total), 100)"
-          }
-        ]
-      }
-    ],
-    "cardsList": [
-      {
-        "id": "sup_checklists",
-        "labelKey": "DSS_ITN_TILE_SUP_CHECKLISTS",
-        "valuePath": "sup_total",
-        "valueType": "NUMBER",
-        "descriptionParams": {
-          "today": "sup_today"
-        },
-        "colorRules": {
-          "type": "constant",
-          "color": "#0B4B66"
-        }
-      },
-      {
-        "id": "sup_reporting",
-        "labelKey": "DSS_ITN_TILE_SUP_SUPERVISORS_REPORTING",
-        "valuePath": "sup_rep_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "reporting": "sup_reporting",
-          "assigned": "sup_assigned"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_areas",
-        "labelKey": "DSS_ITN_TILE_SUP_DISTRICTS_SUPERVISED",
-        "valuePath": "sup_area_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "supervised": "sup_areas",
-          "total": "sup_areas_total"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_checks_passed",
-        "labelKey": "DSS_ITN_TILE_SUP_CHECKS_PASSED",
-        "valuePath": "sup_pass_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "passed": "sup_passed",
-          "answered": "sup_answered"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lt": 70,
-              "color": "#D4351C"
-            },
-            {
-              "gte": 70,
-              "lt": 90,
-              "color": "#E6A100"
-            },
-            {
-              "gte": 90,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision tab row 1. Checklists = liberia-service-task-v1 records (today by Data.@timestamp). Supervisors reporting = distinct Data.createdBy / project-staff users with a *_SUPERVISOR role. Areas supervised = distinct district codes with a checklist / district codes in the project index. Checks passed = good answers / answered main YES/NO questions of HHR_, DPD_, LGA_ checklists (YES = good except NEG codes; SKIP codes ignored).",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupTilesD": {
-    "chartName": "DSS_ITN_SUP_TILES_D",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"total\":{\"value_count\":{\"field\":\"Data.id.keyword\"}},\"today\":{\"filter\":{\"range\":{\"Data.@timestamp\":{\"gte\":\"now/d\"}}}},\"reporting\":{\"cardinality\":{\"field\":\"Data.createdBy.keyword\",\"precision_threshold\":40000}},\"areas\":{\"cardinality\":{\"field\":\"Data.boundaryHierarchyCode.healthFacility.keyword\",\"precision_threshold\":40000}},\"passed\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"passed\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"answered\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"answered\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"pass_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"passed\",\"b\":\"answered\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "sup",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_total": "all.buckets.all.total.value",
-          "sup_today": "all.buckets.all.today.doc_count",
-          "sup_reporting": "all.buckets.all.reporting.value",
-          "sup_areas": "all.buckets.all.areas.value",
-          "sup_passed": "all.buckets.all.passed.value",
-          "sup_answered": "all.buckets.all.answered.value",
-          "sup_pass_pct": "all.buckets.all.pass_pct.value"
-        }
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-project-staff-index-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"sup\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"TEAM_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"NATIONAL_SUPERVISOR\"]}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}",
-        "key": "staff",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_assigned": "sup.n.value"
-        }
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-project-index-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"areas\":{\"cardinality\":{\"field\":\"Data.boundaryHierarchyCode.healthFacility.keyword\",\"precision_threshold\":40000}}}}",
-        "key": "proj",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_areas_total": "areas.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_total",
-      "sup_today",
-      "sup_reporting",
-      "sup_assigned",
-      "sup_rep_pct",
-      "sup_areas",
-      "sup_areas_total",
-      "sup_area_pct",
-      "sup_passed",
-      "sup_answered",
-      "sup_pass_pct"
-    ],
-    "merges": [
-      {
-        "mergeType": "linear",
-        "mergeKey": "bednetSupTilesD",
-        "flatten": true,
-        "datasets": [],
-        "outputMappings": [
-          {
-            "sup_rep_pct": "multiply(divide(sup_reporting, sup_assigned), 100)"
-          },
-          {
-            "sup_area_pct": "multiply(divide(sup_areas, sup_areas_total), 100)"
-          }
-        ]
-      }
-    ],
-    "cardsList": [
-      {
-        "id": "sup_checklists",
-        "labelKey": "DSS_ITN_TILE_SUP_CHECKLISTS",
-        "valuePath": "sup_total",
-        "valueType": "NUMBER",
-        "descriptionParams": {
-          "today": "sup_today"
-        },
-        "colorRules": {
-          "type": "constant",
-          "color": "#0B4B66"
-        }
-      },
-      {
-        "id": "sup_reporting",
-        "labelKey": "DSS_ITN_TILE_SUP_SUPERVISORS_REPORTING",
-        "valuePath": "sup_rep_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "reporting": "sup_reporting",
-          "assigned": "sup_assigned"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_areas",
-        "labelKey": "DSS_ITN_TILE_SUP_HF_SUPERVISED",
-        "valuePath": "sup_area_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "supervised": "sup_areas",
-          "total": "sup_areas_total"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_checks_passed",
-        "labelKey": "DSS_ITN_TILE_SUP_CHECKS_PASSED",
-        "valuePath": "sup_pass_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "passed": "sup_passed",
-          "answered": "sup_answered"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lt": 70,
-              "color": "#D4351C"
-            },
-            {
-              "gte": 70,
-              "lt": 90,
-              "color": "#E6A100"
-            },
-            {
-              "gte": 90,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision tab row 1. Checklists = liberia-service-task-v1 records (today by Data.@timestamp). Supervisors reporting = distinct Data.createdBy / project-staff users with a *_SUPERVISOR role. Areas supervised = distinct healthFacility codes with a checklist / healthFacility codes in the project index. Checks passed = good answers / answered main YES/NO questions of HHR_, DPD_, LGA_ checklists (YES = good except NEG codes; SKIP codes ignored).",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupByChecklist": {
+  "bednetSupSyncP": {
     "valueType": "number",
     "drillChart": "none",
     "documentType": "_doc",
     "action": "",
     "insight": {},
-    "_comment": "Supervision row 2: checklists by type (Data.checklistName), one series per supervisor level (Data.role)",
-    "chartName": "DSS_ITN_SUP_BY_CHECKLIST",
-    "chartType": "line",
-    "aggregationPaths": [
-      "District supervisor",
-      "Team supervisor",
-      "Provincial supervisor",
-      "National supervisor"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DISTRICT_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRICT_SUPERVISOR\"}},\"aggs\":{\"District supervisor\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}},\"F_TEAM_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}},\"aggs\":{\"Team supervisor\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}},\"F_PROVINCIAL_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"PROVINCIAL_SUPERVISOR\"}},\"aggs\":{\"Provincial supervisor\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}},\"F_NATIONAL_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"NATIONAL_SUPERVISOR\"}},\"aggs\":{\"National supervisor\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      }
-    ],
-    "isCumulative": false,
-    "sort": "sortKeyAsc"
-  },
-  "bednetSupDaily": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 2: checklists per day",
-    "chartName": "DSS_ITN_SUP_DAILY",
-    "chartType": "line",
-    "aggregationPaths": [
-      "Checklists submitted per day"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"Checklists submitted per day\":{\"date_histogram\":{\"field\":\"Data.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
-      }
-    ],
-    "isCumulative": false,
-    "interval": "day"
-  },
-  "bednetSupDailyCum": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 2: checklists per day (running total)",
-    "chartName": "DSS_ITN_SUP_DAILY_CUM",
-    "chartType": "line",
-    "aggregationPaths": [
-      "Checklists submitted (cumulative)"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"Checklists submitted (cumulative)\":{\"date_histogram\":{\"field\":\"Data.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
-      }
-    ],
-    "isCumulative": true,
-    "interval": "day"
-  },
-  "bednetSupByAreaP": {
-    "valueType": "number",
-    "drillChart": "bednetSupByAreaD",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 3: checklists by district: by type, supervisors reporting, checks passed %",
-    "chartName": "DSS_ITN_SUP_BY_AREA_P",
+    "_comment": "Supervision row 1 banner: supervisors assigned (project-staff *_SUPERVISOR), synced in the selected dates (user-sync), sync rate, checklists submitted. One row for the page boundary (national supervisors have no county, so not on this page)",
+    "chartName": "DSS_ITN_SUP_SYNC_P",
     "chartType": "xtable",
     "aggregationPaths": [
-      "Checklists",
-      "Registration",
-      "Distribution point",
-      "Logistics",
-      "Exit interview",
-      "Supervisors reporting",
-      "Checks answered",
-      "Checks passed"
+      "Supervisors assigned",
+      "Supervisors synced",
+      "Checklists submitted"
     ],
     "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-staff-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":500},\"aggs\":{\"Supervisors assigned\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.syncedTimeStamp",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-user-sync-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":500},\"aggs\":{\"Supervisors synced\":{\"cardinality\":{\"field\":\"Data.syncedUserId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
       {
         "module": "COMMON",
         "dateRefField": "Data.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Checklists\":{\"value_count\":{\"field\":\"Data.id.keyword\"}},\"Registration\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}}},\"Distribution point\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}}},\"Logistics\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}}},\"Exit interview\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}}},\"Supervisors reporting\":{\"cardinality\":{\"field\":\"Data.createdBy.keyword\",\"precision_threshold\":40000}},\"Checks answered\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"answered\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"Checks passed\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"passed\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":500},\"aggs\":{\"Checklists submitted\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
+      }
+    ],
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Supervisors synced",
+          "Supervisors assigned"
+        ],
+        "newField": "Sync rate %"
+      }
+    ]
+  },
+  "bednetSupSyncD": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision row 1 banner: supervisors assigned (project-staff *_SUPERVISOR), synced in the selected dates (user-sync), sync rate, checklists submitted. One row for the page boundary (national supervisors have no county, so not on this page)",
+    "chartName": "DSS_ITN_SUP_SYNC_D",
+    "chartType": "xtable",
+    "aggregationPaths": [
+      "Supervisors assigned",
+      "Supervisors synced",
+      "Checklists submitted"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-staff-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":500},\"aggs\":{\"Supervisors assigned\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.syncedTimeStamp",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-user-sync-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":500},\"aggs\":{\"Supervisors synced\":{\"cardinality\":{\"field\":\"Data.syncedUserId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":500},\"aggs\":{\"Checklists submitted\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
       }
     ],
     "plotLabel": "District",
@@ -9744,12 +9337,232 @@
         "postAggregationTheory": "",
         "actionName": "PercentageComputedField",
         "fields": [
-          "Checks passed",
-          "Checks answered"
+          "Supervisors synced",
+          "Supervisors assigned"
         ],
-        "newField": "Checks passed %"
+        "newField": "Sync rate %"
+      }
+    ]
+  },
+  "bednetSupChkNational": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision: checklists submitted by national supervisors (NATIONAL_SUPERVISOR), by checklist (Data.checklistName)",
+    "chartName": "DSS_ITN_SUP_CHK_NATIONAL_SUPERVISOR",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Checklists"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"F_NATIONAL_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"NATIONAL_SUPERVISOR\"}},\"aggs\":{\"Checklists\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
       }
     ],
+    "isCumulative": false,
+    "showLabel": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupChkProvincial": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision: checklists submitted by provincial supervisors (PROVINCIAL_SUPERVISOR), by checklist (Data.checklistName)",
+    "chartName": "DSS_ITN_SUP_CHK_PROVINCIAL_SUPERVISOR",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Checklists"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"F_PROVINCIAL_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"PROVINCIAL_SUPERVISOR\"}},\"aggs\":{\"Checklists\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "showLabel": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupChkDistrict": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision: checklists submitted by district supervisors (DISTRICT_SUPERVISOR), by checklist (Data.checklistName)",
+    "chartName": "DSS_ITN_SUP_CHK_DISTRICT_SUPERVISOR",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Checklists"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"F_DISTRICT_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRICT_SUPERVISOR\"}},\"aggs\":{\"Checklists\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "showLabel": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupChkTeam": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision: checklists submitted by team supervisors (TEAM_SUPERVISOR), by checklist (Data.checklistName)",
+    "chartName": "DSS_ITN_SUP_CHK_TEAM_SUPERVISOR",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Checklists"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"F_TEAM_SUPERVISOR\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}},\"aggs\":{\"Checklists\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.checklistName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? 'Other' : l;\",\"params\":{\"labels\":{\"HHR_INPROCESS\":\"Registration\",\"DOUBLE_PHASE_DIST\":\"Distribution point\",\"LOGISTICS_ASSESSMENT\":\"Logistics\",\"DOUBLE_PHASE_EXIT_INTERVIEW\":\"Exit interview\"}}},\"size\":20,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "showLabel": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupSyncByAreaP": {
+    "valueType": "percentage",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "percentage",
+    "insight": {},
+    "_comment": "Supervision row 2: supervisor sync rate by district = supervisors synced (selected dates) / assigned x 100 (line handler action percentage: first path / second path)",
+    "chartName": "DSS_ITN_SUP_SYNC_BY_AREA_P",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Supervisor sync rate",
+      "Supervisors assigned"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.syncedTimeStamp",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-user-sync-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_synced\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"Supervisor sync rate\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":500,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.syncedUserId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-staff-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_assigned\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"Supervisors assigned\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":500,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupSyncByAreaD": {
+    "valueType": "percentage",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "percentage",
+    "insight": {},
+    "_comment": "Supervision row 2: supervisor sync rate by health facility = supervisors synced (selected dates) / assigned x 100 (line handler action percentage: first path / second path)",
+    "chartName": "DSS_ITN_SUP_SYNC_BY_AREA_D",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Supervisor sync rate",
+      "Supervisors assigned"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.syncedTimeStamp",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-user-sync-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_synced\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"Supervisor sync rate\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":500,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.syncedUserId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-staff-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_assigned\":{\"filter\":{\"terms\":{\"Data.role.keyword\":[\"NATIONAL_SUPERVISOR\",\"PROVINCIAL_SUPERVISOR\",\"DISTRICT_SUPERVISOR\",\"TEAM_SUPERVISOR\"]}},\"aggs\":{\"Supervisors assigned\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":500,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.userId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupByRole": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision row 4: checklists submitted by supervisor role (Data.role)",
+    "chartName": "DSS_ITN_SUP_BY_ROLE",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Checklists submitted"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"Checklists submitted\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.role.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def l = params.labels.get(doc[f].value); return l == null ? doc[f].value : l;\",\"params\":{\"labels\":{\"NATIONAL_SUPERVISOR\":\"National supervisor\",\"PROVINCIAL_SUPERVISOR\":\"Provincial supervisor\",\"DISTRICT_SUPERVISOR\":\"District supervisor\",\"TEAM_SUPERVISOR\":\"Team supervisor\"}}},\"size\":20},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "showLabel": false,
+    "sort": "sortKeyAsc"
+  },
+  "bednetSupSummaryP": {
+    "valueType": "number",
+    "drillChart": "bednetSupSummaryD",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Supervision row 5 (GEOGRAPHIC_AREA): checklists submitted per supervisor level by district",
+    "chartName": "DSS_ITN_SUP_SUMMARY_P",
+    "chartType": "xtable",
+    "aggregationPaths": [
+      "National supervisors",
+      "Provincial supervisors",
+      "District supervisors",
+      "Team supervisors",
+      "Total checklists"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.createdTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-service-task-v1",
+        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"National supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"NATIONAL_SUPERVISOR\"}}},\"Provincial supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"PROVINCIAL_SUPERVISOR\"}}},\"District supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRICT_SUPERVISOR\"}}},\"Team supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}}},\"Total checklists\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
+      }
+    ],
+    "plotLabel": "District",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "showFooter": true,
     "filterKeys": [
       {
         "key": "district",
@@ -9758,24 +9571,21 @@
     ],
     "kind": "drillDown"
   },
-  "bednetSupByAreaD": {
+  "bednetSupSummaryD": {
     "valueType": "number",
     "drillChart": "none",
     "documentType": "_doc",
     "action": "",
     "insight": {},
-    "_comment": "Supervision row 3: checklists by health facility: by type, supervisors reporting, checks passed %",
-    "chartName": "DSS_ITN_SUP_BY_AREA_D",
+    "_comment": "Supervision row 5 (GEOGRAPHIC_AREA): checklists submitted per supervisor level by health facility",
+    "chartName": "DSS_ITN_SUP_SUMMARY_D",
     "chartType": "xtable",
     "aggregationPaths": [
-      "Checklists",
-      "Registration",
-      "Distribution point",
-      "Logistics",
-      "Exit interview",
-      "Supervisors reporting",
-      "Checks answered",
-      "Checks passed"
+      "National supervisors",
+      "Provincial supervisors",
+      "District supervisors",
+      "Team supervisors",
+      "Total checklists"
     ],
     "queries": [
       {
@@ -9783,856 +9593,30 @@
         "dateRefField": "Data.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Checklists\":{\"value_count\":{\"field\":\"Data.id.keyword\"}},\"Registration\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}}},\"Distribution point\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}}},\"Logistics\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}}},\"Exit interview\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}}},\"Supervisors reporting\":{\"cardinality\":{\"field\":\"Data.createdBy.keyword\",\"precision_threshold\":40000}},\"Checks answered\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"answered\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}},\"Checks passed\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; int n = 0; for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0) continue; if (!(c.startsWith('HHR_') || c.startsWith('DPD_') || c.startsWith('LGA_'))) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.mode == 'answered') { n++; } else if ((v == 'YES') != params.neg.contains(c)) { n++; } } return n;\",\"params\":{\"mode\":\"passed\",\"neg\":[\"DPD_DEV_Q07\",\"HHR_DEV_Q07\",\"HHR_Q16\",\"HHR_Q22\",\"DPD_SBC_Q08\"],\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"]}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"National supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"NATIONAL_SUPERVISOR\"}}},\"Provincial supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"PROVINCIAL_SUPERVISOR\"}}},\"District supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRICT_SUPERVISOR\"}}},\"Team supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}}},\"Total checklists\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
       }
     ],
     "plotLabel": "Health Facility",
     "hideHeaderDenomination": true,
     "hideInsights": true,
     "sort": "sortKeyAsc",
-    "computedFields": [
-      {
-        "postAggregationTheory": "",
-        "actionName": "PercentageComputedField",
-        "fields": [
-          "Checks passed",
-          "Checks answered"
-        ],
-        "newField": "Checks passed %"
-      }
-    ]
+    "showFooter": true
   },
-  "bednetSupFindHhr": {
-    "chartName": "DSS_ITN_SUP_FIND_HHR",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}}}},\"aggs\":{\"hhr_all_hh_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q01\",\"v\":\"YES\"}}}},\"hhr_all_hh_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q01\",\"v\":\"ANY\"}}}},\"hhr_all_hh_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhr_all_hh_good\",\"b\":\"hhr_all_hh_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"hhr_consent_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q05\",\"v\":\"YES\"}}}},\"hhr_consent_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q05\",\"v\":\"ANY\"}}}},\"hhr_consent_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhr_consent_good\",\"b\":\"hhr_consent_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"hhr_sync_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q21\",\"v\":\"YES\"}}}},\"hhr_sync_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q21\",\"v\":\"ANY\"}}}},\"hhr_sync_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhr_sync_good\",\"b\":\"hhr_sync_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"hhr_devices_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q24\",\"v\":\"YES\"}}}},\"hhr_devices_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"HHR_Q24\",\"v\":\"ANY\"}}}},\"hhr_devices_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhr_devices_good\",\"b\":\"hhr_devices_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "find",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_hhr_all_hh_good": "all.buckets.all.hhr_all_hh_good.value",
-          "sup_hhr_all_hh_ans": "all.buckets.all.hhr_all_hh_ans.value",
-          "sup_hhr_all_hh_pct": "all.buckets.all.hhr_all_hh_pct.value",
-          "sup_hhr_consent_good": "all.buckets.all.hhr_consent_good.value",
-          "sup_hhr_consent_ans": "all.buckets.all.hhr_consent_ans.value",
-          "sup_hhr_consent_pct": "all.buckets.all.hhr_consent_pct.value",
-          "sup_hhr_sync_good": "all.buckets.all.hhr_sync_good.value",
-          "sup_hhr_sync_ans": "all.buckets.all.hhr_sync_ans.value",
-          "sup_hhr_sync_pct": "all.buckets.all.hhr_sync_pct.value",
-          "sup_hhr_devices_good": "all.buckets.all.hhr_devices_good.value",
-          "sup_hhr_devices_ans": "all.buckets.all.hhr_devices_ans.value",
-          "sup_hhr_devices_pct": "all.buckets.all.hhr_devices_pct.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_hhr_all_hh_good",
-      "sup_hhr_all_hh_ans",
-      "sup_hhr_all_hh_pct",
-      "sup_hhr_consent_good",
-      "sup_hhr_consent_ans",
-      "sup_hhr_consent_pct",
-      "sup_hhr_sync_good",
-      "sup_hhr_sync_ans",
-      "sup_hhr_sync_pct",
-      "sup_hhr_devices_good",
-      "sup_hhr_devices_ans",
-      "sup_hhr_devices_pct"
-    ],
-    "cardsList": [
-      {
-        "id": "sup_hhr_all_hh",
-        "labelKey": "DSS_ITN_TILE_SUP_HHR_ALL_HH",
-        "valuePath": "sup_hhr_all_hh_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_hhr_all_hh_good",
-          "answered": "sup_hhr_all_hh_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_hhr_consent",
-        "labelKey": "DSS_ITN_TILE_SUP_HHR_CONSENT",
-        "valuePath": "sup_hhr_consent_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_hhr_consent_good",
-          "answered": "sup_hhr_consent_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_hhr_sync",
-        "labelKey": "DSS_ITN_TILE_SUP_HHR_SYNC",
-        "valuePath": "sup_hhr_sync_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_hhr_sync_good",
-          "answered": "sup_hhr_sync_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_hhr_devices",
-        "labelKey": "DSS_ITN_TILE_SUP_HHR_DEVICES",
-        "valuePath": "sup_hhr_devices_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_hhr_devices_good",
-          "answered": "sup_hhr_devices_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision key findings (HHR_INPROCESS): % of checklists answering YES, of those answering YES/NO, per question: HHR_Q01, HHR_Q05, HHR_Q21, HHR_Q24",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupFindDpd": {
-    "chartName": "DSS_ITN_SUP_FIND_DPD",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}}}},\"aggs\":{\"dpd_devices_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_DEV_Q04\",\"v\":\"YES\"}}}},\"dpd_devices_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_DEV_Q04\",\"v\":\"ANY\"}}}},\"dpd_devices_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dpd_devices_good\",\"b\":\"dpd_devices_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dpd_scanning_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_Q16\",\"v\":\"YES\"}}}},\"dpd_scanning_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_Q16\",\"v\":\"ANY\"}}}},\"dpd_scanning_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dpd_scanning_good\",\"b\":\"dpd_scanning_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dpd_stock_match_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_Q09\",\"v\":\"YES\"}}}},\"dpd_stock_match_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_Q09\",\"v\":\"ANY\"}}}},\"dpd_stock_match_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dpd_stock_match_good\",\"b\":\"dpd_stock_match_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dpd_health_education_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_SBC_Q02\",\"v\":\"YES\"}}}},\"dpd_health_education_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DPD_SBC_Q02\",\"v\":\"ANY\"}}}},\"dpd_health_education_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dpd_health_education_good\",\"b\":\"dpd_health_education_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "find",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_dpd_devices_good": "all.buckets.all.dpd_devices_good.value",
-          "sup_dpd_devices_ans": "all.buckets.all.dpd_devices_ans.value",
-          "sup_dpd_devices_pct": "all.buckets.all.dpd_devices_pct.value",
-          "sup_dpd_scanning_good": "all.buckets.all.dpd_scanning_good.value",
-          "sup_dpd_scanning_ans": "all.buckets.all.dpd_scanning_ans.value",
-          "sup_dpd_scanning_pct": "all.buckets.all.dpd_scanning_pct.value",
-          "sup_dpd_stock_match_good": "all.buckets.all.dpd_stock_match_good.value",
-          "sup_dpd_stock_match_ans": "all.buckets.all.dpd_stock_match_ans.value",
-          "sup_dpd_stock_match_pct": "all.buckets.all.dpd_stock_match_pct.value",
-          "sup_dpd_health_education_good": "all.buckets.all.dpd_health_education_good.value",
-          "sup_dpd_health_education_ans": "all.buckets.all.dpd_health_education_ans.value",
-          "sup_dpd_health_education_pct": "all.buckets.all.dpd_health_education_pct.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_dpd_devices_good",
-      "sup_dpd_devices_ans",
-      "sup_dpd_devices_pct",
-      "sup_dpd_scanning_good",
-      "sup_dpd_scanning_ans",
-      "sup_dpd_scanning_pct",
-      "sup_dpd_stock_match_good",
-      "sup_dpd_stock_match_ans",
-      "sup_dpd_stock_match_pct",
-      "sup_dpd_health_education_good",
-      "sup_dpd_health_education_ans",
-      "sup_dpd_health_education_pct"
-    ],
-    "cardsList": [
-      {
-        "id": "sup_dpd_devices",
-        "labelKey": "DSS_ITN_TILE_SUP_DPD_DEVICES",
-        "valuePath": "sup_dpd_devices_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dpd_devices_good",
-          "answered": "sup_dpd_devices_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dpd_scanning",
-        "labelKey": "DSS_ITN_TILE_SUP_DPD_SCANNING",
-        "valuePath": "sup_dpd_scanning_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dpd_scanning_good",
-          "answered": "sup_dpd_scanning_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dpd_stock_match",
-        "labelKey": "DSS_ITN_TILE_SUP_DPD_STOCK_MATCH",
-        "valuePath": "sup_dpd_stock_match_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dpd_stock_match_good",
-          "answered": "sup_dpd_stock_match_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dpd_health_education",
-        "labelKey": "DSS_ITN_TILE_SUP_DPD_HEALTH_EDUCATION",
-        "valuePath": "sup_dpd_health_education_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dpd_health_education_good",
-          "answered": "sup_dpd_health_education_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision key findings (DOUBLE_PHASE_DIST): % of checklists answering YES, of those answering YES/NO, per question: DPD_DEV_Q04, DPD_Q16, DPD_Q09, DPD_SBC_Q02",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupFindLga": {
-    "chartName": "DSS_ITN_SUP_FIND_LGA",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}}}},\"aggs\":{\"lga_store_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q01\",\"v\":\"YES\"}}}},\"lga_store_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q01\",\"v\":\"ANY\"}}}},\"lga_store_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"lga_store_good\",\"b\":\"lga_store_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"lga_tools_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q02\",\"v\":\"YES\"}}}},\"lga_tools_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q02\",\"v\":\"ANY\"}}}},\"lga_tools_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"lga_tools_good\",\"b\":\"lga_tools_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"lga_stock_tally_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q04\",\"v\":\"YES\"}}}},\"lga_stock_tally_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q04\",\"v\":\"ANY\"}}}},\"lga_stock_tally_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"lga_stock_tally_good\",\"b\":\"lga_stock_tally_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"lga_nets_available_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q13\",\"v\":\"YES\"}}}},\"lga_nets_available_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"LGA_Q13\",\"v\":\"ANY\"}}}},\"lga_nets_available_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"lga_nets_available_good\",\"b\":\"lga_nets_available_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "find",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_lga_store_good": "all.buckets.all.lga_store_good.value",
-          "sup_lga_store_ans": "all.buckets.all.lga_store_ans.value",
-          "sup_lga_store_pct": "all.buckets.all.lga_store_pct.value",
-          "sup_lga_tools_good": "all.buckets.all.lga_tools_good.value",
-          "sup_lga_tools_ans": "all.buckets.all.lga_tools_ans.value",
-          "sup_lga_tools_pct": "all.buckets.all.lga_tools_pct.value",
-          "sup_lga_stock_tally_good": "all.buckets.all.lga_stock_tally_good.value",
-          "sup_lga_stock_tally_ans": "all.buckets.all.lga_stock_tally_ans.value",
-          "sup_lga_stock_tally_pct": "all.buckets.all.lga_stock_tally_pct.value",
-          "sup_lga_nets_available_good": "all.buckets.all.lga_nets_available_good.value",
-          "sup_lga_nets_available_ans": "all.buckets.all.lga_nets_available_ans.value",
-          "sup_lga_nets_available_pct": "all.buckets.all.lga_nets_available_pct.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_lga_store_good",
-      "sup_lga_store_ans",
-      "sup_lga_store_pct",
-      "sup_lga_tools_good",
-      "sup_lga_tools_ans",
-      "sup_lga_tools_pct",
-      "sup_lga_stock_tally_good",
-      "sup_lga_stock_tally_ans",
-      "sup_lga_stock_tally_pct",
-      "sup_lga_nets_available_good",
-      "sup_lga_nets_available_ans",
-      "sup_lga_nets_available_pct"
-    ],
-    "cardsList": [
-      {
-        "id": "sup_lga_store",
-        "labelKey": "DSS_ITN_TILE_SUP_LGA_STORE",
-        "valuePath": "sup_lga_store_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_lga_store_good",
-          "answered": "sup_lga_store_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_lga_tools",
-        "labelKey": "DSS_ITN_TILE_SUP_LGA_TOOLS",
-        "valuePath": "sup_lga_tools_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_lga_tools_good",
-          "answered": "sup_lga_tools_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_lga_stock_tally",
-        "labelKey": "DSS_ITN_TILE_SUP_LGA_STOCK_TALLY",
-        "valuePath": "sup_lga_stock_tally_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_lga_stock_tally_good",
-          "answered": "sup_lga_stock_tally_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_lga_nets_available",
-        "labelKey": "DSS_ITN_TILE_SUP_LGA_NETS_AVAILABLE",
-        "valuePath": "sup_lga_nets_available_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_lga_nets_available_good",
-          "answered": "sup_lga_nets_available_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision key findings (LOGISTICS_ASSESSMENT): % of checklists answering YES, of those answering YES/NO, per question: LGA_Q01, LGA_Q02, LGA_Q04, LGA_Q13",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupFindDxi": {
-    "chartName": "DSS_ITN_SUP_FIND_DXI",
-    "chartType": "rawResponse",
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}}}},\"aggs\":{\"dxi_redeemed_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q01\",\"v\":\"YES\"}}}},\"dxi_redeemed_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q01\",\"v\":\"ANY\"}}}},\"dxi_redeemed_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dxi_redeemed_good\",\"b\":\"dxi_redeemed_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dxi_satisfied_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q03\",\"v\":\"YES\"}}}},\"dxi_satisfied_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q03\",\"v\":\"ANY\"}}}},\"dxi_satisfied_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dxi_satisfied_good\",\"b\":\"dxi_satisfied_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dxi_right_qty_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q05\",\"v\":\"YES\"}}}},\"dxi_right_qty_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q05\",\"v\":\"ANY\"}}}},\"dxi_right_qty_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dxi_right_qty_good\",\"b\":\"dxi_right_qty_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"dxi_message_good\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q08\",\"v\":\"YES\"}}}},\"dxi_message_ans\":{\"sum\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return 0; for (def a : d.attributes) { if (a.attributeCode != params.code) continue; def v = a.value == null ? null : a.value.value; if (params.v == 'ANY') { return (v == 'YES' || v == 'NO') ? 1 : 0; } return v == params.v ? 1 : 0; } return 0;\",\"params\":{\"code\":\"DXI_Q08\",\"v\":\"ANY\"}}}},\"dxi_message_pct\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"dxi_message_good\",\"b\":\"dxi_message_ans\"},\"script\":\"params.b > 0 ? Math.round(params.a * 1000.0 / params.b) / 10.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
-        "key": "find",
-        "transformData": "linearAggregation",
-        "select": {
-          "sup_dxi_redeemed_good": "all.buckets.all.dxi_redeemed_good.value",
-          "sup_dxi_redeemed_ans": "all.buckets.all.dxi_redeemed_ans.value",
-          "sup_dxi_redeemed_pct": "all.buckets.all.dxi_redeemed_pct.value",
-          "sup_dxi_satisfied_good": "all.buckets.all.dxi_satisfied_good.value",
-          "sup_dxi_satisfied_ans": "all.buckets.all.dxi_satisfied_ans.value",
-          "sup_dxi_satisfied_pct": "all.buckets.all.dxi_satisfied_pct.value",
-          "sup_dxi_right_qty_good": "all.buckets.all.dxi_right_qty_good.value",
-          "sup_dxi_right_qty_ans": "all.buckets.all.dxi_right_qty_ans.value",
-          "sup_dxi_right_qty_pct": "all.buckets.all.dxi_right_qty_pct.value",
-          "sup_dxi_message_good": "all.buckets.all.dxi_message_good.value",
-          "sup_dxi_message_ans": "all.buckets.all.dxi_message_ans.value",
-          "sup_dxi_message_pct": "all.buckets.all.dxi_message_pct.value"
-        }
-      }
-    ],
-    "aggregationPaths": [
-      "sup_dxi_redeemed_good",
-      "sup_dxi_redeemed_ans",
-      "sup_dxi_redeemed_pct",
-      "sup_dxi_satisfied_good",
-      "sup_dxi_satisfied_ans",
-      "sup_dxi_satisfied_pct",
-      "sup_dxi_right_qty_good",
-      "sup_dxi_right_qty_ans",
-      "sup_dxi_right_qty_pct",
-      "sup_dxi_message_good",
-      "sup_dxi_message_ans",
-      "sup_dxi_message_pct"
-    ],
-    "cardsList": [
-      {
-        "id": "sup_dxi_redeemed",
-        "labelKey": "DSS_ITN_TILE_SUP_DXI_REDEEMED",
-        "valuePath": "sup_dxi_redeemed_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dxi_redeemed_good",
-          "answered": "sup_dxi_redeemed_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dxi_satisfied",
-        "labelKey": "DSS_ITN_TILE_SUP_DXI_SATISFIED",
-        "valuePath": "sup_dxi_satisfied_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dxi_satisfied_good",
-          "answered": "sup_dxi_satisfied_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dxi_right_qty",
-        "labelKey": "DSS_ITN_TILE_SUP_DXI_RIGHT_QTY",
-        "valuePath": "sup_dxi_right_qty_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dxi_right_qty_good",
-          "answered": "sup_dxi_right_qty_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "sup_dxi_message",
-        "labelKey": "DSS_ITN_TILE_SUP_DXI_MESSAGE",
-        "valuePath": "sup_dxi_message_pct",
-        "valueType": "PERCENTAGE",
-        "descriptionParams": {
-          "yes": "sup_dxi_message_good",
-          "answered": "sup_dxi_message_ans"
-        },
-        "colorRules": {
-          "type": "range",
-          "ranges": [
-            {
-              "lte": 25,
-              "color": "#D4351C"
-            },
-            {
-              "gt": 25,
-              "lte": 50,
-              "color": "#F47738"
-            },
-            {
-              "gt": 50,
-              "lte": 75,
-              "color": "#E6A100"
-            },
-            {
-              "gt": 75,
-              "color": "#00703C"
-            }
-          ]
-        }
-      }
-    ],
-    "_comment": "Supervision key findings (DOUBLE_PHASE_EXIT_INTERVIEW): % of checklists answering YES, of those answering YES/NO, per question: DXI_Q01, DXI_Q03, DXI_Q05, DXI_Q08",
-    "isCumulative": false,
-    "valueType": "number",
-    "showLabel": true,
-    "drillChart": "none",
-    "filterKeys": [],
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "hideInsights": true,
-    "hideHeaderDenomination": true
-  },
-  "bednetSupLgaCauses": {
+  "bednetSupSummaryDay": {
     "valueType": "number",
     "drillChart": "none",
     "documentType": "_doc",
     "action": "",
     "insight": {},
-    "_comment": "Supervision row 6: root cause where a stock variance is recorded (LGA_Q07; LGA_Q04.NO.Q7 on older forms)",
-    "chartName": "DSS_ITN_SUP_LGA_CAUSES",
-    "chartType": "pie",
-    "aggregationPaths": [
-      "Stock variance causes"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_LOGISTICS_ASSESSMENT\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}},\"aggs\":{\"Stock variance causes\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { if (!params.codes.contains(a.attributeCode)) continue; def v = a.value == null ? null : a.value.value; if (v == null) continue; for (def p : v.toString().splitOnToken('.')) { if (p == '' || p == 'NOT_SELECTED') continue; def l = params.labels.get(p); out.add(l == null ? p : l); } } return out;\",\"params\":{\"codes\":[\"LGA_Q07\",\"LGA_Q04.NO.Q7\"],\"labels\":{\"LOSS_IN_TRANSIT\":\"Loss during transit\",\"LOSS_IN_STORAGE\":\"Loss during storage\",\"DATA_NOT_SYNCED\":\"Data not yet synced\",\"OTHERS\":\"Others (specify)\"}}},\"size\":30}}}}}}"
-      }
-    ]
-  },
-  "bednetSupDxiNotRedeemed": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 6: exit interview, why the net was not redeemed (DXI_Q01.NO.Q2)",
-    "chartName": "DSS_ITN_SUP_DXI_NOT_REDEEMED",
-    "chartType": "pie",
-    "aggregationPaths": [
-      "Reasons net not redeemed"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_EXIT_INTERVIEW\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}},\"aggs\":{\"Reasons net not redeemed\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { if (!params.codes.contains(a.attributeCode)) continue; def v = a.value == null ? null : a.value.value; if (v == null) continue; for (def p : v.toString().splitOnToken('.')) { if (p == '' || p == 'NOT_SELECTED') continue; def l = params.labels.get(p); out.add(l == null ? p : l); } } return out;\",\"params\":{\"codes\":[\"DXI_Q01.NO.Q2\"],\"labels\":{\"NOT_REGISTERED\":\"Was not registered\",\"LOST_VOUCHER\":\"Lost my voucher\",\"DP_TOO_FAR\":\"DP is too far\",\"DP_DISTANCE_FAR\":\"Distance to the DP location too far\",\"DONT_KNOW_WHERE\":\"Do not know where to go\",\"OTHERS\":\"Others (specify)\"}}},\"size\":30}}}}}}"
-      }
-    ]
-  },
-  "bednetSupDxiChannels": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 6: exit interview, channels the campaign message came through (DXI_Q10.YES.Q11)",
-    "chartName": "DSS_ITN_SUP_DXI_CHANNELS",
-    "chartType": "pie",
-    "aggregationPaths": [
-      "Campaign message channels"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_EXIT_INTERVIEW\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}},\"aggs\":{\"Campaign message channels\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { if (!params.codes.contains(a.attributeCode)) continue; def v = a.value == null ? null : a.value.value; if (v == null) continue; for (def p : v.toString().splitOnToken('.')) { if (p == '' || p == 'NOT_SELECTED') continue; def l = params.labels.get(p); out.add(l == null ? p : l); } } return out;\",\"params\":{\"codes\":[\"DXI_Q10.YES.Q11\"],\"labels\":{\"RADIO\":\"Radio\",\"TV\":\"TV\",\"SOCIAL_MEDIA\":\"Social media\",\"STREET_ANNOUNCEMENT\":\"Street announcement\",\"TOWN_CRIERS\":\"Town criers\",\"CSOS\":\"CSOs\",\"OTHERS\":\"Others (specify)\"}}},\"size\":30}}}}}}"
-      }
-    ]
-  },
-  "bednetSupQHhr": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 7: per question of HHR_INPROCESS: checklists answering YES / NO / either, % YES (comment questions skipped; '(YES = problem)' marks questions where YES is the bad answer)",
-    "chartName": "DSS_ITN_SUP_Q_HHR",
+    "_comment": "Supervision row 5 (DAYWISE): checklists submitted per supervisor level by day",
+    "chartName": "DSS_ITN_SUP_SUMMARY_DAY",
     "chartType": "xtable",
     "aggregationPaths": [
-      "YES",
-      "NO",
-      "Answered"
+      "National supervisors",
+      "Provincial supervisors",
+      "District supervisors",
+      "Team supervisors",
+      "Total checklists"
     ],
     "queries": [
       {
@@ -10640,196 +9624,13 @@
         "dateRefField": "Data.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_HHR_INPROCESS\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"HHR_\",\"v\":\"YES\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"HHR_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"HHR_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"HHR_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"HHR_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"HHR_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"HHR_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"HHR_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"HHR_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"HHR_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"HHR_Q01\":\"Q01 - Are enumerators visiting all assigned households within their designated enumeration areas?\",\"HHR_Q02\":\"Q02 - Are all Door-to-Door or Distribution team members present?\",\"HHR_Q03\":\"Q03 - Have all team members been recruited locally and trained?\",\"HHR_Q04\":\"Q04 - Are enumerators introducing themselves and explaining the purpose of the campaign to househo...\",\"HHR_Q05\":\"Q05 - Are enumerators obtaining consent before collecting household information?\",\"HHR_Q06\":\"Q06 - Are enumerators physically verifying the existence of each household before registration?\",\"HHR_Q07\":\"Q07 - Are enumerators correctly capturing the number of household members?\",\"HHR_Q08\":\"Q08 - Are household heads or responsible representatives correctly identified and recorded?\",\"HHR_Q09\":\"Q09 - Are enumerators checking for duplicate household registrations?\",\"HHR_Q10\":\"Q10 - Are enumerators recording households that are absent, inaccessible, or refusing enumeration?\",\"HHR_Q11\":\"Q11 - Are household members being accurately counted to determine ITN requirements?\",\"HHR_Q12\":\"Q12 - Is the approved ITN allocation formula being consistently applied on the devices?\",\"HHR_Q13\":\"Q13 - Are tokens being generated correctly from the devices?\",\"HHR_Q14\":\"Q14 - Are the digitally generated tokens being written on the token cards correctly?\",\"HHR_Q15\":\"Q15 - Are households receiving allocations based on verified household population figures?\",\"HHR_Q16\":\"Q16 - Are there discrepancies between the information provided by households and the information e... (YES = problem)\",\"HHR_Q17\":\"Q17 - Are household population figures consistent with the number of individuals reported during e...\",\"HHR_Q18\":\"Q18 - Are enumerators correctly assigned to the correct demographic area of their work within the...\",\"HHR_Q19\":\"Q19 - Are enumerators correctly selecting the correct demographic area of their work within the DI...\",\"HHR_Q20\":\"Q20 - Are duplicate or suspicious household records being flagged and investigated?\",\"HHR_Q21\":\"Q21 - Are enumerators synchronizing collected data with the central server regularly?\",\"HHR_Q22\":\"Q22 - Are there unresolved synchronization errors or records pending submission? (YES = problem)\",\"HHR_Q23\":\"Q23 - Are supervisors reviewing submitted records and correcting identified data-quality issues?\",\"HHR_Q24\":\"Q24 - Are devices functioning properly, with adequate battery power, storage, and connectivity?\",\"HHR_Q25\":\"Q25 - Is this a Single phase or Double phase campaign location?\",\"HHR_Q26\":\"Q26 - (single phase) Are all ITNs scanned issued out to households?\",\"HHR_Q27\":\"Q27 - (single phase) Are the enumeration and distribution teams in the household giving the key me...\",\"HHR_Q28\":\"Q28 - (single phase) Check the data on the device. Does the data on the device align to the physic...\",\"HHR_Q29\":\"Q29 - (single phase) Is distribution being orderly done?\",\"HHR_Q30\":\"Q30 - (single phase) Is ITN scanning being carried out during distribution to beneficiaries using...\",\"HHR_Q31\":\"Q31 - (single phase) Is the number of ITNs issued to the household the same as scanned on the devi...\",\"HHR_Q33\":\"Q33 - (single phase) Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"YES\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_HHR_INPROCESS\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"HHR_\",\"v\":\"NO\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"HHR_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"HHR_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"HHR_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"HHR_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"HHR_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"HHR_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"HHR_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"HHR_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"HHR_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"HHR_Q01\":\"Q01 - Are enumerators visiting all assigned households within their designated enumeration areas?\",\"HHR_Q02\":\"Q02 - Are all Door-to-Door or Distribution team members present?\",\"HHR_Q03\":\"Q03 - Have all team members been recruited locally and trained?\",\"HHR_Q04\":\"Q04 - Are enumerators introducing themselves and explaining the purpose of the campaign to househo...\",\"HHR_Q05\":\"Q05 - Are enumerators obtaining consent before collecting household information?\",\"HHR_Q06\":\"Q06 - Are enumerators physically verifying the existence of each household before registration?\",\"HHR_Q07\":\"Q07 - Are enumerators correctly capturing the number of household members?\",\"HHR_Q08\":\"Q08 - Are household heads or responsible representatives correctly identified and recorded?\",\"HHR_Q09\":\"Q09 - Are enumerators checking for duplicate household registrations?\",\"HHR_Q10\":\"Q10 - Are enumerators recording households that are absent, inaccessible, or refusing enumeration?\",\"HHR_Q11\":\"Q11 - Are household members being accurately counted to determine ITN requirements?\",\"HHR_Q12\":\"Q12 - Is the approved ITN allocation formula being consistently applied on the devices?\",\"HHR_Q13\":\"Q13 - Are tokens being generated correctly from the devices?\",\"HHR_Q14\":\"Q14 - Are the digitally generated tokens being written on the token cards correctly?\",\"HHR_Q15\":\"Q15 - Are households receiving allocations based on verified household population figures?\",\"HHR_Q16\":\"Q16 - Are there discrepancies between the information provided by households and the information e... (YES = problem)\",\"HHR_Q17\":\"Q17 - Are household population figures consistent with the number of individuals reported during e...\",\"HHR_Q18\":\"Q18 - Are enumerators correctly assigned to the correct demographic area of their work within the...\",\"HHR_Q19\":\"Q19 - Are enumerators correctly selecting the correct demographic area of their work within the DI...\",\"HHR_Q20\":\"Q20 - Are duplicate or suspicious household records being flagged and investigated?\",\"HHR_Q21\":\"Q21 - Are enumerators synchronizing collected data with the central server regularly?\",\"HHR_Q22\":\"Q22 - Are there unresolved synchronization errors or records pending submission? (YES = problem)\",\"HHR_Q23\":\"Q23 - Are supervisors reviewing submitted records and correcting identified data-quality issues?\",\"HHR_Q24\":\"Q24 - Are devices functioning properly, with adequate battery power, storage, and connectivity?\",\"HHR_Q25\":\"Q25 - Is this a Single phase or Double phase campaign location?\",\"HHR_Q26\":\"Q26 - (single phase) Are all ITNs scanned issued out to households?\",\"HHR_Q27\":\"Q27 - (single phase) Are the enumeration and distribution teams in the household giving the key me...\",\"HHR_Q28\":\"Q28 - (single phase) Check the data on the device. Does the data on the device align to the physic...\",\"HHR_Q29\":\"Q29 - (single phase) Is distribution being orderly done?\",\"HHR_Q30\":\"Q30 - (single phase) Is ITN scanning being carried out during distribution to beneficiaries using...\",\"HHR_Q31\":\"Q31 - (single phase) Is the number of ITNs issued to the household the same as scanned on the devi...\",\"HHR_Q33\":\"Q33 - (single phase) Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"NO\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_HHR_INPROCESS\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"HHR_INPROCESS\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"HHR_\",\"v\":\"ANY\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"HHR_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"HHR_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"HHR_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"HHR_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"HHR_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"HHR_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"HHR_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"HHR_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"HHR_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"HHR_Q01\":\"Q01 - Are enumerators visiting all assigned households within their designated enumeration areas?\",\"HHR_Q02\":\"Q02 - Are all Door-to-Door or Distribution team members present?\",\"HHR_Q03\":\"Q03 - Have all team members been recruited locally and trained?\",\"HHR_Q04\":\"Q04 - Are enumerators introducing themselves and explaining the purpose of the campaign to househo...\",\"HHR_Q05\":\"Q05 - Are enumerators obtaining consent before collecting household information?\",\"HHR_Q06\":\"Q06 - Are enumerators physically verifying the existence of each household before registration?\",\"HHR_Q07\":\"Q07 - Are enumerators correctly capturing the number of household members?\",\"HHR_Q08\":\"Q08 - Are household heads or responsible representatives correctly identified and recorded?\",\"HHR_Q09\":\"Q09 - Are enumerators checking for duplicate household registrations?\",\"HHR_Q10\":\"Q10 - Are enumerators recording households that are absent, inaccessible, or refusing enumeration?\",\"HHR_Q11\":\"Q11 - Are household members being accurately counted to determine ITN requirements?\",\"HHR_Q12\":\"Q12 - Is the approved ITN allocation formula being consistently applied on the devices?\",\"HHR_Q13\":\"Q13 - Are tokens being generated correctly from the devices?\",\"HHR_Q14\":\"Q14 - Are the digitally generated tokens being written on the token cards correctly?\",\"HHR_Q15\":\"Q15 - Are households receiving allocations based on verified household population figures?\",\"HHR_Q16\":\"Q16 - Are there discrepancies between the information provided by households and the information e... (YES = problem)\",\"HHR_Q17\":\"Q17 - Are household population figures consistent with the number of individuals reported during e...\",\"HHR_Q18\":\"Q18 - Are enumerators correctly assigned to the correct demographic area of their work within the...\",\"HHR_Q19\":\"Q19 - Are enumerators correctly selecting the correct demographic area of their work within the DI...\",\"HHR_Q20\":\"Q20 - Are duplicate or suspicious household records being flagged and investigated?\",\"HHR_Q21\":\"Q21 - Are enumerators synchronizing collected data with the central server regularly?\",\"HHR_Q22\":\"Q22 - Are there unresolved synchronization errors or records pending submission? (YES = problem)\",\"HHR_Q23\":\"Q23 - Are supervisors reviewing submitted records and correcting identified data-quality issues?\",\"HHR_Q24\":\"Q24 - Are devices functioning properly, with adequate battery power, storage, and connectivity?\",\"HHR_Q25\":\"Q25 - Is this a Single phase or Double phase campaign location?\",\"HHR_Q26\":\"Q26 - (single phase) Are all ITNs scanned issued out to households?\",\"HHR_Q27\":\"Q27 - (single phase) Are the enumeration and distribution teams in the household giving the key me...\",\"HHR_Q28\":\"Q28 - (single phase) Check the data on the device. Does the data on the device align to the physic...\",\"HHR_Q29\":\"Q29 - (single phase) Is distribution being orderly done?\",\"HHR_Q30\":\"Q30 - (single phase) Is ITN scanning being carried out during distribution to beneficiaries using...\",\"HHR_Q31\":\"Q31 - (single phase) Is the number of ITNs issued to the household the same as scanned on the devi...\",\"HHR_Q33\":\"Q33 - (single phase) Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Answered\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"rows\":{\"date_histogram\":{\"field\":\"Data.@timestamp\",\"calendar_interval\":\"day\",\"min_doc_count\":1,\"format\":\"yyyy-MM-dd\"},\"aggs\":{\"National supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"NATIONAL_SUPERVISOR\"}}},\"Provincial supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"PROVINCIAL_SUPERVISOR\"}}},\"District supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRICT_SUPERVISOR\"}}},\"Team supervisors\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}}},\"Total checklists\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}"
       }
     ],
-    "plotLabel": "Question",
+    "plotLabel": "Date",
     "hideHeaderDenomination": true,
     "hideInsights": true,
     "sort": "sortKeyAsc",
-    "computedFields": [
-      {
-        "postAggregationTheory": "",
-        "actionName": "PercentageComputedField",
-        "fields": [
-          "YES",
-          "Answered"
-        ],
-        "newField": "% YES"
-      }
-    ]
-  },
-  "bednetSupQDpd": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 7: per question of DOUBLE_PHASE_DIST: checklists answering YES / NO / either, % YES (comment questions skipped; '(YES = problem)' marks questions where YES is the bad answer)",
-    "chartName": "DSS_ITN_SUP_Q_DPD",
-    "chartType": "xtable",
-    "aggregationPaths": [
-      "YES",
-      "NO",
-      "Answered"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_DIST\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DPD_\",\"v\":\"YES\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DPD_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"DPD_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"DPD_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"DPD_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"DPD_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"DPD_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"DPD_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"DPD_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"DPD_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"DPD_Q01\":\"Q01 - Are all Door-to-Door or Distribution team members present?\",\"DPD_Q02\":\"Q02 - Have all team members been recruited locally and trained?\",\"DPD_Q03\":\"Q03 - How many members of the team were trained? (enter a number from 0 to 3)\",\"DPD_Q04\":\"Q04 - Are there tables for the retrieval of vouchers and distribution of nets at DP?\",\"DPD_Q05\":\"Q05 - Is there a rope or line for crowd control at DP?\",\"DPD_Q06\":\"Q06 - Is distribution being orderly done?\",\"DPD_Q07\":\"Q07 - Is there a banner hanging to identify the distribution point?\",\"DPD_Q08\":\"Q08 - Are vouchers being verified and scanned by the voucher verifier (D2D or DP)?\",\"DPD_Q09\":\"Q09 - Check the data on the device. Does the data on the device align to the physical stock of net...\",\"DPD_Q10\":\"Q10 - Is there a \\\"priority line\\\" for people that are aged, pregnant women or physically challenged...\",\"DPD_Q11\":\"Q11 - Is the DP supervisor present?\",\"DPD_Q12\":\"Q12 - Observe the process. Is the DP team following the tasks for receiving vouchers and issuing n...\",\"DPD_Q13\":\"Q13 - Is a line being drawn across each voucher to indicate it has been received and ITN issued?\",\"DPD_Q14\":\"Q14 - Are the valid vouchers being put into a separate voucher box from the invalid vouchers?\",\"DPD_Q15\":\"Q15 - Are children under 18 being served at the DP?\",\"DPD_Q16\":\"Q16 - Is ITN scanning being carried out during distribution to beneficiaries using the Liberia HCM...\",\"DPD_Q17\":\"Q17 - Is the number of ITNs issued to the household the same as scanned on the devices, and does i...\",\"DPD_Q19\":\"Q19 - Any other observations or comments?\",\"DPD_SBC_Q01\":\"SBC Q01 - Was the Health Educators demonstration site appropriately set up?\",\"DPD_SBC_Q02\":\"SBC Q02 - Are health education activities being carried out at demonstration site?\",\"DPD_SBC_Q03\":\"SBC Q03 - Is there a net hanging at the demonstration area?\",\"DPD_SBC_Q04\":\"SBC Q04 - Is the Health Educator giving the key messages on the use and care of the ITN?\",\"DPD_SBC_Q05\":\"SBC Q05 - Is the health educator using the flash cards to demonstrate ITN use and care?\",\"DPD_SBC_Q07\":\"SBC Q07 - Were any good practices observed at the DP?\",\"DPD_SBC_Q08\":\"SBC Q08 - Were there any additional problems observed at this DP? (YES = problem)\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"YES\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_DIST\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DPD_\",\"v\":\"NO\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DPD_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"DPD_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"DPD_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"DPD_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"DPD_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"DPD_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"DPD_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"DPD_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"DPD_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"DPD_Q01\":\"Q01 - Are all Door-to-Door or Distribution team members present?\",\"DPD_Q02\":\"Q02 - Have all team members been recruited locally and trained?\",\"DPD_Q03\":\"Q03 - How many members of the team were trained? (enter a number from 0 to 3)\",\"DPD_Q04\":\"Q04 - Are there tables for the retrieval of vouchers and distribution of nets at DP?\",\"DPD_Q05\":\"Q05 - Is there a rope or line for crowd control at DP?\",\"DPD_Q06\":\"Q06 - Is distribution being orderly done?\",\"DPD_Q07\":\"Q07 - Is there a banner hanging to identify the distribution point?\",\"DPD_Q08\":\"Q08 - Are vouchers being verified and scanned by the voucher verifier (D2D or DP)?\",\"DPD_Q09\":\"Q09 - Check the data on the device. Does the data on the device align to the physical stock of net...\",\"DPD_Q10\":\"Q10 - Is there a \\\"priority line\\\" for people that are aged, pregnant women or physically challenged...\",\"DPD_Q11\":\"Q11 - Is the DP supervisor present?\",\"DPD_Q12\":\"Q12 - Observe the process. Is the DP team following the tasks for receiving vouchers and issuing n...\",\"DPD_Q13\":\"Q13 - Is a line being drawn across each voucher to indicate it has been received and ITN issued?\",\"DPD_Q14\":\"Q14 - Are the valid vouchers being put into a separate voucher box from the invalid vouchers?\",\"DPD_Q15\":\"Q15 - Are children under 18 being served at the DP?\",\"DPD_Q16\":\"Q16 - Is ITN scanning being carried out during distribution to beneficiaries using the Liberia HCM...\",\"DPD_Q17\":\"Q17 - Is the number of ITNs issued to the household the same as scanned on the devices, and does i...\",\"DPD_Q19\":\"Q19 - Any other observations or comments?\",\"DPD_SBC_Q01\":\"SBC Q01 - Was the Health Educators demonstration site appropriately set up?\",\"DPD_SBC_Q02\":\"SBC Q02 - Are health education activities being carried out at demonstration site?\",\"DPD_SBC_Q03\":\"SBC Q03 - Is there a net hanging at the demonstration area?\",\"DPD_SBC_Q04\":\"SBC Q04 - Is the Health Educator giving the key messages on the use and care of the ITN?\",\"DPD_SBC_Q05\":\"SBC Q05 - Is the health educator using the flash cards to demonstrate ITN use and care?\",\"DPD_SBC_Q07\":\"SBC Q07 - Were any good practices observed at the DP?\",\"DPD_SBC_Q08\":\"SBC Q08 - Were there any additional problems observed at this DP? (YES = problem)\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"NO\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_DIST\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_DIST\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DPD_\",\"v\":\"ANY\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DPD_DEV_Q01\":\"DEV Q01 - Are devices available at the District?\",\"DPD_DEV_Q02\":\"DEV Q02 - Is there a safe place for storage of the devices?\",\"DPD_DEV_Q03\":\"DEV Q03 - Is there a secured charging area in the HF catchment area for the devices?\",\"DPD_DEV_Q04\":\"DEV Q04 - Are devices available at the DP?\",\"DPD_DEV_Q05\":\"DEV Q05 - Are there sufficient devices for all of the planned DPs (e.g. D2D, fixed, outreach and mobile)?\",\"DPD_DEV_Q06\":\"DEV Q06 - Are all of the devices sufficiently charged for the day's work?\",\"DPD_DEV_Q07\":\"DEV Q07 - Has the team experienced any challenges with the devices? (YES = problem)\",\"DPD_DEV_Q08\":\"DEV Q08 - If the team is working in an offline location, is the nearest sync spot known to the team an...\",\"DPD_DEV_Q09\":\"DEV Q09 - Any other observations or comments?\",\"DPD_Q01\":\"Q01 - Are all Door-to-Door or Distribution team members present?\",\"DPD_Q02\":\"Q02 - Have all team members been recruited locally and trained?\",\"DPD_Q03\":\"Q03 - How many members of the team were trained? (enter a number from 0 to 3)\",\"DPD_Q04\":\"Q04 - Are there tables for the retrieval of vouchers and distribution of nets at DP?\",\"DPD_Q05\":\"Q05 - Is there a rope or line for crowd control at DP?\",\"DPD_Q06\":\"Q06 - Is distribution being orderly done?\",\"DPD_Q07\":\"Q07 - Is there a banner hanging to identify the distribution point?\",\"DPD_Q08\":\"Q08 - Are vouchers being verified and scanned by the voucher verifier (D2D or DP)?\",\"DPD_Q09\":\"Q09 - Check the data on the device. Does the data on the device align to the physical stock of net...\",\"DPD_Q10\":\"Q10 - Is there a \\\"priority line\\\" for people that are aged, pregnant women or physically challenged...\",\"DPD_Q11\":\"Q11 - Is the DP supervisor present?\",\"DPD_Q12\":\"Q12 - Observe the process. Is the DP team following the tasks for receiving vouchers and issuing n...\",\"DPD_Q13\":\"Q13 - Is a line being drawn across each voucher to indicate it has been received and ITN issued?\",\"DPD_Q14\":\"Q14 - Are the valid vouchers being put into a separate voucher box from the invalid vouchers?\",\"DPD_Q15\":\"Q15 - Are children under 18 being served at the DP?\",\"DPD_Q16\":\"Q16 - Is ITN scanning being carried out during distribution to beneficiaries using the Liberia HCM...\",\"DPD_Q17\":\"Q17 - Is the number of ITNs issued to the household the same as scanned on the devices, and does i...\",\"DPD_Q19\":\"Q19 - Any other observations or comments?\",\"DPD_SBC_Q01\":\"SBC Q01 - Was the Health Educators demonstration site appropriately set up?\",\"DPD_SBC_Q02\":\"SBC Q02 - Are health education activities being carried out at demonstration site?\",\"DPD_SBC_Q03\":\"SBC Q03 - Is there a net hanging at the demonstration area?\",\"DPD_SBC_Q04\":\"SBC Q04 - Is the Health Educator giving the key messages on the use and care of the ITN?\",\"DPD_SBC_Q05\":\"SBC Q05 - Is the health educator using the flash cards to demonstrate ITN use and care?\",\"DPD_SBC_Q07\":\"SBC Q07 - Were any good practices observed at the DP?\",\"DPD_SBC_Q08\":\"SBC Q08 - Were there any additional problems observed at this DP? (YES = problem)\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Answered\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      }
-    ],
-    "plotLabel": "Question",
-    "hideHeaderDenomination": true,
-    "hideInsights": true,
-    "sort": "sortKeyAsc",
-    "computedFields": [
-      {
-        "postAggregationTheory": "",
-        "actionName": "PercentageComputedField",
-        "fields": [
-          "YES",
-          "Answered"
-        ],
-        "newField": "% YES"
-      }
-    ]
-  },
-  "bednetSupQLga": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 7: per question of LOGISTICS_ASSESSMENT: checklists answering YES / NO / either, % YES (comment questions skipped; '(YES = problem)' marks questions where YES is the bad answer)",
-    "chartName": "DSS_ITN_SUP_Q_LGA",
-    "chartType": "xtable",
-    "aggregationPaths": [
-      "YES",
-      "NO",
-      "Answered"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_LOGISTICS_ASSESSMENT\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"LGA_\",\"v\":\"YES\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"LGA_Q01\":\"Q01 - Is the district warehouse/store or DP-level store adequate for the ITNs held at this location?\",\"LGA_Q02\":\"Q02 - Are the logistics tools (paper based and digital) being used for all logistics transactions...\",\"LGA_Q04\":\"Q04 - Does the quantity of ITNs physically observed tally against the available stock records (dev...\",\"LGA_Q07\":\"Q07 - Where a variance is recorded, what is the root cause?\",\"LGA_Q08\":\"Q08 - Is a daily reconciliation of ITNs conducted at the visited site using the devices and stock...\",\"LGA_Q09\":\"Q09 - Do the daily reconciliation records show quantities received, distributed/issued, returned,...\",\"LGA_Q10\":\"Q10 - Are differences identified during daily reconciliation investigated and documented?\",\"LGA_Q11\":\"Q11 - Has the PPS/DP supervisor made arrangements for net movement to households, outreach and mob...\",\"LGA_Q12\":\"Q12 - Has the PPS supervisor communicated to community leaders about the D2D distribution?\",\"LGA_Q13\":\"Q13 - Are nets available at the PPS/DP?\",\"LGA_Q14\":\"Q14 - Is there a plan for re-stocking when supplies are running low?\",\"LGA_Q16\":\"Q16 - Is the Logistics Personnel aware of the reverse logistics process (>= 5 open bales to County...\",\"LGA_Q17\":\"Q17 - Are leftover ITNs identified and quantified at the end of distribution at each DP/PPS, as ap...\",\"LGA_Q18\":\"Q18 - Is the theoretical leftover stock checked against device records and the stock card for alig...\",\"LGA_Q19\":\"Q19 - Is waste collected at the Distribution Point or by the distribution teams?\",\"LGA_Q21\":\"Q21 - Are any gaps in waste collection documented and referred to for corrective action?\",\"LGA_Q22\":\"Q22 - Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"YES\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_LOGISTICS_ASSESSMENT\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"LGA_\",\"v\":\"NO\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"LGA_Q01\":\"Q01 - Is the district warehouse/store or DP-level store adequate for the ITNs held at this location?\",\"LGA_Q02\":\"Q02 - Are the logistics tools (paper based and digital) being used for all logistics transactions...\",\"LGA_Q04\":\"Q04 - Does the quantity of ITNs physically observed tally against the available stock records (dev...\",\"LGA_Q07\":\"Q07 - Where a variance is recorded, what is the root cause?\",\"LGA_Q08\":\"Q08 - Is a daily reconciliation of ITNs conducted at the visited site using the devices and stock...\",\"LGA_Q09\":\"Q09 - Do the daily reconciliation records show quantities received, distributed/issued, returned,...\",\"LGA_Q10\":\"Q10 - Are differences identified during daily reconciliation investigated and documented?\",\"LGA_Q11\":\"Q11 - Has the PPS/DP supervisor made arrangements for net movement to households, outreach and mob...\",\"LGA_Q12\":\"Q12 - Has the PPS supervisor communicated to community leaders about the D2D distribution?\",\"LGA_Q13\":\"Q13 - Are nets available at the PPS/DP?\",\"LGA_Q14\":\"Q14 - Is there a plan for re-stocking when supplies are running low?\",\"LGA_Q16\":\"Q16 - Is the Logistics Personnel aware of the reverse logistics process (>= 5 open bales to County...\",\"LGA_Q17\":\"Q17 - Are leftover ITNs identified and quantified at the end of distribution at each DP/PPS, as ap...\",\"LGA_Q18\":\"Q18 - Is the theoretical leftover stock checked against device records and the stock card for alig...\",\"LGA_Q19\":\"Q19 - Is waste collected at the Distribution Point or by the distribution teams?\",\"LGA_Q21\":\"Q21 - Are any gaps in waste collection documented and referred to for corrective action?\",\"LGA_Q22\":\"Q22 - Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"NO\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_LOGISTICS_ASSESSMENT\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"LOGISTICS_ASSESSMENT\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"LGA_\",\"v\":\"ANY\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"LGA_Q01\":\"Q01 - Is the district warehouse/store or DP-level store adequate for the ITNs held at this location?\",\"LGA_Q02\":\"Q02 - Are the logistics tools (paper based and digital) being used for all logistics transactions...\",\"LGA_Q04\":\"Q04 - Does the quantity of ITNs physically observed tally against the available stock records (dev...\",\"LGA_Q07\":\"Q07 - Where a variance is recorded, what is the root cause?\",\"LGA_Q08\":\"Q08 - Is a daily reconciliation of ITNs conducted at the visited site using the devices and stock...\",\"LGA_Q09\":\"Q09 - Do the daily reconciliation records show quantities received, distributed/issued, returned,...\",\"LGA_Q10\":\"Q10 - Are differences identified during daily reconciliation investigated and documented?\",\"LGA_Q11\":\"Q11 - Has the PPS/DP supervisor made arrangements for net movement to households, outreach and mob...\",\"LGA_Q12\":\"Q12 - Has the PPS supervisor communicated to community leaders about the D2D distribution?\",\"LGA_Q13\":\"Q13 - Are nets available at the PPS/DP?\",\"LGA_Q14\":\"Q14 - Is there a plan for re-stocking when supplies are running low?\",\"LGA_Q16\":\"Q16 - Is the Logistics Personnel aware of the reverse logistics process (>= 5 open bales to County...\",\"LGA_Q17\":\"Q17 - Are leftover ITNs identified and quantified at the end of distribution at each DP/PPS, as ap...\",\"LGA_Q18\":\"Q18 - Is the theoretical leftover stock checked against device records and the stock card for alig...\",\"LGA_Q19\":\"Q19 - Is waste collected at the Distribution Point or by the distribution teams?\",\"LGA_Q21\":\"Q21 - Are any gaps in waste collection documented and referred to for corrective action?\",\"LGA_Q22\":\"Q22 - Any other observations or comments?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Answered\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      }
-    ],
-    "plotLabel": "Question",
-    "hideHeaderDenomination": true,
-    "hideInsights": true,
-    "sort": "sortKeyAsc",
-    "computedFields": [
-      {
-        "postAggregationTheory": "",
-        "actionName": "PercentageComputedField",
-        "fields": [
-          "YES",
-          "Answered"
-        ],
-        "newField": "% YES"
-      }
-    ]
-  },
-  "bednetSupQDxi": {
-    "valueType": "number",
-    "drillChart": "none",
-    "documentType": "_doc",
-    "action": "",
-    "insight": {},
-    "_comment": "Supervision row 7: per question of DOUBLE_PHASE_EXIT_INTERVIEW: checklists answering YES / NO / either, % YES (comment questions skipped; '(YES = problem)' marks questions where YES is the bad answer)",
-    "chartName": "DSS_ITN_SUP_Q_DXI",
-    "chartType": "xtable",
-    "aggregationPaths": [
-      "YES",
-      "NO",
-      "Answered"
-    ],
-    "queries": [
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_EXIT_INTERVIEW\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DXI_\",\"v\":\"YES\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DXI_Q01\":\"Q01 - Have you gone to the DP to redeem your net?\",\"DXI_Q03\":\"Q03 - Are you satisfied with the ITN distribution?\",\"DXI_Q05\":\"Q05 - Did you receive the right quantity of nets?\",\"DXI_Q08\":\"Q08 - Did you receive any message about the nets or malaria at the DP?\",\"DXI_Q10\":\"Q10 - Did you receive any message from any other channel about the campaign?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"YES\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_EXIT_INTERVIEW\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DXI_\",\"v\":\"NO\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DXI_Q01\":\"Q01 - Have you gone to the DP to redeem your net?\",\"DXI_Q03\":\"Q03 - Are you satisfied with the ITN distribution?\",\"DXI_Q05\":\"Q05 - Did you receive the right quantity of nets?\",\"DXI_Q08\":\"Q08 - Did you receive any message about the nets or malaria at the DP?\",\"DXI_Q10\":\"Q10 - Did you receive any message from any other channel about the campaign?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"NO\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "Data.createdTime",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-service-task-v1",
-        "aggrQuery": "{\"aggs\":{\"F_DOUBLE_PHASE_EXIT_INTERVIEW\":{\"filter\":{\"term\":{\"Data.checklistName.keyword\":\"DOUBLE_PHASE_EXIT_INTERVIEW\"}},\"aggs\":{\"rows\":{\"terms\":{\"script\":{\"source\":\"def d = params['_source']['Data']; if (d == null || d.attributes == null) return new ArrayList(); def out = new ArrayList(); for (def a : d.attributes) { def c = a.attributeCode; if (c == null || c.indexOf('.') >= 0 || !c.startsWith(params.prefix)) continue; if (params.skip.contains(c)) continue; def v = a.value == null ? null : a.value.value; if (v != 'YES' && v != 'NO') continue; if (params.v != 'ANY' && v != params.v) continue; def l = params.labels.get(c); out.add(l == null ? c : l); } return out;\",\"params\":{\"prefix\":\"DXI_\",\"v\":\"ANY\",\"skip\":[\"DPD_DEV_Q09\",\"HHR_DEV_Q09\",\"DPD_Q19\",\"HHR_Q33\",\"LGA_Q22\",\"DPD_SBC_Q07\"],\"labels\":{\"DXI_Q01\":\"Q01 - Have you gone to the DP to redeem your net?\",\"DXI_Q03\":\"Q03 - Are you satisfied with the ITN distribution?\",\"DXI_Q05\":\"Q05 - Did you receive the right quantity of nets?\",\"DXI_Q08\":\"Q08 - Did you receive any message about the nets or malaria at the DP?\",\"DXI_Q10\":\"Q10 - Did you receive any message from any other channel about the campaign?\"}}},\"size\":200,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Answered\":{\"value_count\":{\"field\":\"Data.id.keyword\"}}}}}}}}"
-      }
-    ],
-    "plotLabel": "Question",
-    "hideHeaderDenomination": true,
-    "hideInsights": true,
-    "sort": "sortKeyAsc",
-    "computedFields": [
-      {
-        "postAggregationTheory": "",
-        "actionName": "PercentageComputedField",
-        "fields": [
-          "YES",
-          "Answered"
-        ],
-        "newField": "% YES"
-      }
-    ]
+    "showFooter": true
   }
 }
