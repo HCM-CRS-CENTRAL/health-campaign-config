@@ -9126,5 +9126,116 @@
         ]
       }
     ]
+  },
+  "bednetL1PopTiles": {
+    "chartName": "DSS_ITN_L1_POP_TILES",
+    "chartType": "rawResponse",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"pop\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"children\":{\"sum\":{\"script\":{\"source\":\"def f='Data.additionalDetails.childrenCount.keyword'; if (doc.containsKey(f) && doc[f].size()>0) { try { return Double.parseDouble(doc[f].value); } catch (Exception e) { return 0; } } return 0;\"}}},\"children_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"children\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}}}}}}",
+        "key": "pop",
+        "transformData": "linearAggregation",
+        "select": {
+          "l1_pop_registered": "all.buckets.all.pop.value",
+          "l1_children": "all.buckets.all.children.value",
+          "l1_children_per_hh": "all.buckets.all.children_per_hh.value"
+        }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"pop_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"INDIVIDUAL\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.county.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.district.keyword\"}}]}},\"aggs\":{\"v\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}",
+        "key": "target",
+        "transformData": "linearAggregation",
+        "select": {
+          "l1_pop_target": "pop_target.v.value"
+        }
+      }
+    ],
+    "aggregationPaths": [
+      "l1_pop_cov_pct",
+      "l1_pop_registered",
+      "l1_pop_target",
+      "l1_children",
+      "l1_children_per_hh"
+    ],
+    "cardsList": [
+      {
+        "id": "l1_pop_coverage",
+        "labelKey": "DSS_ITN_TILE_L1_POP_COVERAGE",
+        "valuePath": "l1_pop_cov_pct",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "registered": "l1_pop_registered",
+          "target": "l1_pop_target"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lte": 25,
+              "color": "#D4351C"
+            },
+            {
+              "gt": 25,
+              "lte": 50,
+              "color": "#F47738"
+            },
+            {
+              "gt": 50,
+              "lte": 75,
+              "color": "#E6A100"
+            },
+            {
+              "gt": 75,
+              "color": "#00703C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "l1_children",
+        "labelKey": "DSS_ITN_TILE_L1_CHILDREN_UNDER_5",
+        "valuePath": "l1_children",
+        "valueType": "NUMBER",
+        "descriptionParams": {
+          "perHousehold": "l1_children_per_hh"
+        },
+        "colorRules": {
+          "type": "constant",
+          "color": "#0B4B66"
+        }
+      }
+    ],
+    "isCumulative": false,
+    "valueType": "number",
+    "showLabel": true,
+    "drillChart": "none",
+    "filterKeys": [],
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "hideInsights": true,
+    "hideHeaderDenomination": true,
+    "_comment": "Overview cards-list row 3 (level-one), ported from si PROD siItnL1PopTiles. Population coverage = sum household.memberCount (caregiverConsent TRUE) / INDIVIDUAL overallTarget at county level x 100 (same target as ov_pop_target). Children under 5 = sum additionalDetails.childrenCount (consent TRUE); text field in Liberia, so scripted sum of the keyword.",
+    "merges": [
+      {
+        "mergeType": "linear",
+        "mergeKey": "bednetL1PopTiles",
+        "flatten": true,
+        "datasets": [],
+        "outputMappings": [
+          {
+            "l1_pop_cov_pct": "multiply(divide(l1_pop_registered, l1_pop_target), 100)"
+          }
+        ]
+      }
+    ]
   }
 }

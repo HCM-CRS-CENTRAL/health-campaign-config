@@ -60,6 +60,30 @@
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
+              "id": 5068,
+              "name": "DSS_ITN_V_L1_POPULATION",
+              "label": "DSS_ITN_V_L1_POPULATION",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetL1PopTiles",
+                  "name": "DSS_ITN_L1_POP_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
               "id": 5066,
               "name": "DSS_ITN_V_OVERVIEW_SYNC_CARDS",
               "label": "DSS_ITN_V_OVERVIEW_SYNC_CARDS",
@@ -80,7 +104,7 @@
           ]
         },
         {
-          "row": 4,
+          "row": 5,
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
@@ -104,7 +128,7 @@
           ]
         },
         {
-          "row": 5,
+          "row": 6,
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
