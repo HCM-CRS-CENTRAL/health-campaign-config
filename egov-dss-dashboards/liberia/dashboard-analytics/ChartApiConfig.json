@@ -9136,13 +9136,15 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"pop\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"children\":{\"sum\":{\"script\":{\"source\":\"def f='Data.additionalDetails.childrenCount.keyword'; if (doc.containsKey(f) && doc[f].size()>0) { try { return Double.parseDouble(doc[f].value); } catch (Exception e) { return 0; } } return 0;\"}}},\"children_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"children\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"pop\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"children\":{\"sum\":{\"script\":{\"source\":\"def f='Data.additionalDetails.childrenCount.keyword'; if (doc.containsKey(f) && doc[f].size()>0) { try { return Double.parseDouble(doc[f].value); } catch (Exception e) { return 0; } } return 0;\"}}},\"children_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"children\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\",\"gap_policy\":\"insert_zeros\"}},\"avg_hh_size\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"pop\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\",\"gap_policy\":\"insert_zeros\"}}}}}}",
         "key": "pop",
         "transformData": "linearAggregation",
         "select": {
           "l1_pop_registered": "all.buckets.all.pop.value",
           "l1_children": "all.buckets.all.children.value",
-          "l1_children_per_hh": "all.buckets.all.children_per_hh.value"
+          "l1_children_per_hh": "all.buckets.all.children_per_hh.value",
+          "l1_hh_registered": "all.buckets.all.hh.value",
+          "l1_avg_hh_size": "all.buckets.all.avg_hh_size.value"
         }
       },
       {
@@ -9163,7 +9165,9 @@
       "l1_pop_registered",
       "l1_pop_target",
       "l1_children",
-      "l1_children_per_hh"
+      "l1_children_per_hh",
+      "l1_hh_registered",
+      "l1_avg_hh_size"
     ],
     "cardsList": [
       {
@@ -9200,6 +9204,20 @@
         }
       },
       {
+        "id": "l1_avg_hh_size",
+        "labelKey": "DSS_ITN_TILE_L1_AVG_HH_SIZE",
+        "valuePath": "l1_avg_hh_size",
+        "valueType": "NUMBER",
+        "descriptionParams": {
+          "population": "l1_pop_registered",
+          "households": "l1_hh_registered"
+        },
+        "colorRules": {
+          "type": "constant",
+          "color": "#0B4B66"
+        }
+      },
+      {
         "id": "l1_children",
         "labelKey": "DSS_ITN_TILE_L1_CHILDREN_UNDER_5",
         "valuePath": "l1_children",
@@ -9223,7 +9241,7 @@
     "insight": {},
     "hideInsights": true,
     "hideHeaderDenomination": true,
-    "_comment": "Overview cards-list row 3 (level-one), ported from si PROD siItnL1PopTiles. Population coverage = sum household.memberCount (caregiverConsent TRUE) / INDIVIDUAL overallTarget at county level x 100 (same target as ov_pop_target). Children under 5 = sum additionalDetails.childrenCount (consent TRUE); text field in Liberia, so scripted sum of the keyword.",
+    "_comment": "Overview cards-list row 3 (level-one), ported from si PROD siItnL1PopTiles. Population coverage = sum household.memberCount (caregiverConsent TRUE) / INDIVIDUAL overallTarget at county level x 100 (same target as ov_pop_target). Children under 5 = sum additionalDetails.childrenCount (consent TRUE); text field in Liberia, so scripted sum of the keyword. Average household size = population registered / households registered (consent TRUE), 2 decimals.",
     "merges": [
       {
         "mergeType": "linear",
@@ -9632,5 +9650,260 @@
     "hideInsights": true,
     "sort": "sortKeyAsc",
     "showFooter": true
+  },
+  "bednetMapRegHhByCounty": {
+    "chartName": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_COUNTY",
+    "chartType": "xtable",
+    "valueType": "number",
+    "drillChart": "bednetMapRegHhByDistrict",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households registered",
+      "Household target"
+    ],
+    "insight": {},
+    "_comment": "Leaflet coverage layer (Household registration coverage) by County (national page; drills to the district layer): Households registered (caregiverConsent not FALSE) / HOUSEHOLD microplan target. percentage_value colours the polygons; the map follows drillChart to the next boundary level.",
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Households registered",
+          "Household target"
+        ],
+        "newField": "percentage_value"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "county",
+        "column": "County"
+      }
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-project-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Household_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"HOUSEHOLD\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.county.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.district.keyword\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Household target\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
+      }
+    ]
+  },
+  "bednetMapRegPopByCounty": {
+    "chartName": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_COUNTY",
+    "chartType": "xtable",
+    "valueType": "number",
+    "drillChart": "bednetMapRegPopByDistrict",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Population registered",
+      "Population target"
+    ],
+    "insight": {},
+    "_comment": "Leaflet coverage layer (Population registration coverage) by County (national page; drills to the district layer): Population registered (members of households with caregiverConsent not FALSE) / INDIVIDUAL microplan target. percentage_value colours the polygons; the map follows drillChart to the next boundary level.",
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Population registered",
+          "Population target"
+        ],
+        "newField": "percentage_value"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "county",
+        "column": "County"
+      }
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-project-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Population_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"INDIVIDUAL\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.county.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.district.keyword\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population target\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
+      }
+    ]
+  },
+  "bednetMapDstHhByCounty": {
+    "chartName": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_COUNTY",
+    "chartType": "xtable",
+    "valueType": "number",
+    "drillChart": "bednetMapDstHhByDistrict",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households served",
+      "Households eligible"
+    ],
+    "insight": {},
+    "_comment": "Leaflet coverage layer (Household served coverage) by County (national page; drills to the district layer): Households served (value_count householdId, ADMINISTRATION_SUCCESS + isDelivered) / households eligible (caregiverConsent TRUE). percentage_value colours the polygons; the map follows drillChart to the next boundary level.",
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Households served",
+          "Households eligible"
+        ],
+        "newField": "percentage_value"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "county",
+        "column": "County"
+      }
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households served\":{\"value_count\":{\"field\":\"Data.householdId.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Eligible\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households eligible\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      }
+    ]
+  },
+  "bednetMapDstPopByCounty": {
+    "chartName": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_COUNTY",
+    "chartType": "xtable",
+    "valueType": "number",
+    "drillChart": "bednetMapDstPopByDistrict",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Population covered",
+      "Population registered"
+    ],
+    "insight": {},
+    "_comment": "Leaflet coverage layer (Population served coverage) by County (national page; drills to the district layer): Population covered (memberCount on ADMINISTRATION_SUCCESS + isDelivered tasks) / population registered in eligible households (caregiverConsent TRUE). percentage_value colours the polygons; the map follows drillChart to the next boundary level.",
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Population covered",
+          "Population registered"
+        ],
+        "newField": "percentage_value"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "county",
+        "column": "County"
+      }
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population covered\":{\"sum\":{\"field\":\"Data.memberCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Eligible\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+      }
+    ]
+  },
+  "bednetMapDstItnByCounty": {
+    "chartName": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_COUNTY",
+    "chartType": "xtable",
+    "valueType": "number",
+    "drillChart": "bednetMapDstItnByDistrict",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "ITNs distributed",
+      "ITNs required"
+    ],
+    "insight": {},
+    "_comment": "Leaflet coverage layer (ITN distribution coverage) by County (national page; drills to the district layer): ITNs distributed (quantity on ADMINISTRATION_SUCCESS + isDelivered tasks) / ITNs required (sum of requiredBednets, caregiverConsent TRUE). percentage_value colours the polygons; the map follows drillChart to the next boundary level.",
+    "plotLabel": "County",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "ITNs distributed",
+          "ITNs required"
+        ],
+        "newField": "percentage_value"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "county",
+        "column": "County"
+      }
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Distributed\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"ITNs distributed\":{\"sum\":{\"field\":\"Data.quantity\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"healthFacility\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Required\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+      }
+    ]
   }
 }

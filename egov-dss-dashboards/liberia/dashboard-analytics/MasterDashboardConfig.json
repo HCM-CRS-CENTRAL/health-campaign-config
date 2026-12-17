@@ -132,6 +132,193 @@
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
+              "id": 5069,
+              "name": "DSS_ITN_V_L1_MAPS",
+              "label": "DSS_ITN_V_L1_MAPS",
+              "vizType": "leafletMap",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetMapRegHhByCounty",
+                  "name": "DSS_ITN_MAP_REG_HH_COVERAGE_BY_COUNTY",
+                  "code": "",
+                  "chartType": "leafletHeatMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "HH_REGISTRATION"
+                },
+                {
+                  "id": "bednetMapRegPopByCounty",
+                  "name": "DSS_ITN_MAP_REG_POP_COVERAGE_BY_COUNTY",
+                  "code": "",
+                  "chartType": "leafletHeatMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "POP_REGISTRATION"
+                },
+                {
+                  "id": "bednetMapDstHhByCounty",
+                  "name": "DSS_ITN_MAP_DST_HH_COVERAGE_BY_COUNTY",
+                  "code": "",
+                  "chartType": "leafletHeatMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "HH_SERVED"
+                },
+                {
+                  "id": "bednetMapDstPopByCounty",
+                  "name": "DSS_ITN_MAP_DST_POP_COVERAGE_BY_COUNTY",
+                  "code": "",
+                  "chartType": "leafletHeatMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "POP_SERVED"
+                },
+                {
+                  "id": "bednetMapDstItnByCounty",
+                  "name": "DSS_ITN_MAP_DST_ITN_COVERAGE_BY_COUNTY",
+                  "code": "",
+                  "chartType": "leafletHeatMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "ITN_DISTRIBUTION"
+                },
+                {
+                  "id": "bednetMapRegHhPoints",
+                  "name": "DSS_ITN_MAP_REG_HH_POINTS",
+                  "code": "",
+                  "chartType": "leafletCoordinateMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "REGISTERED_HOUSEHOLDS",
+                  "_comment": "Point layer copied from the Abia householdPointMap pattern. scaling is indexed by boundary drill depth from the dashboard scope; the last entry repeats for deeper levels. hitsCap = count below which individual households are drawn instead of clusters.",
+                  "style": {
+                    "clusterColors": [
+                      "#FFE9A8",
+                      "#FFD24D",
+                      "#FFA424",
+                      "#F76707",
+                      "#D9480F",
+                      "#A02C0A"
+                    ],
+                    "pointColor": "#C84C0E",
+                    "clusterMinRadius": 5,
+                    "clusterMaxRadius": 22,
+                    "pointRadius": 4,
+                    "shape": "circle",
+                    "iconSize": 22
+                  },
+                  "scaling": [
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1500,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 2000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 2000,
+                      "bboxPadding": 1.5
+                    }
+                  ]
+                },
+                {
+                  "id": "bednetMapClosedHhPoints",
+                  "name": "DSS_ITN_MAP_CLOSED_HH_POINTS",
+                  "code": "",
+                  "chartType": "leafletCoordinateMap",
+                  "filter": "",
+                  "headers": [],
+                  "tabName": "CLOSED_HOUSEHOLDS",
+                  "_comment": "Point layer copied from the Abia householdPointMap pattern. scaling is indexed by boundary drill depth from the dashboard scope; the last entry repeats for deeper levels. hitsCap = count below which individual households are drawn instead of clusters.",
+                  "style": {
+                    "clusterColors": [
+                      "#E9D8FD",
+                      "#C9A7F5",
+                      "#A77BEA",
+                      "#8550D9",
+                      "#6430B8",
+                      "#43198A"
+                    ],
+                    "pointColor": "#6430B8",
+                    "clusterMinRadius": 5,
+                    "clusterMaxRadius": 22,
+                    "pointRadius": 4,
+                    "shape": "circle",
+                    "iconSize": 22
+                  },
+                  "scaling": [
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 1500,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 2000,
+                      "bboxPadding": 2.0
+                    },
+                    {
+                      "mode": "viewport",
+                      "zoomOffset": 3,
+                      "maxPrecision": 22,
+                      "hitsCap": 2000,
+                      "bboxPadding": 1.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
               "id": 3005,
               "name": "DSS_SI_ITN_V_COVERAGE_SUMMARY",
               "label": "DSS_SI_ITN_V_COVERAGE_SUMMARY",
