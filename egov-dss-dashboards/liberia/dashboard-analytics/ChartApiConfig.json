@@ -10479,5 +10479,35 @@
         "newField": "Total attendance %"
       }
     ]
+  },
+  "bednetDstClosedRevisitedP": {
+    "chartName": "DSS_SI_ITN_DST_CLOSED_REVISITED",
+    "chartType": "metric",
+    "valueType": "percentage",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "percentage",
+    "aggregationPaths": [
+      "Closed households revisited",
+      "Closed households"
+    ],
+    "insight": {},
+    "_comment": "Overview > Distribution, under the closed-households line (bednetDstEligible, PR #6): closed households revisited / closed households x 100. Revisited = household record with the closure-form field Data.additionalDetails.date that was updated again (Data.household.rowVersion >= 2). Closed = CLOSED_HOUSEHOLD project tasks, any role (same as the line above). No date filter, like the rest of the card.",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_closed_marker\":{\"filter\":{\"exists\":{\"field\":\"Data.additionalDetails.date\"}},\"aggs\":{\"F_revisited\":{\"filter\":{\"range\":{\"Data.household.rowVersion\":{\"gte\":2}}},\"aggs\":{\"Closed households revisited\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"term\":{\"Data.administrationStatus.keyword\":\"CLOSED_HOUSEHOLD\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.householdId.keyword\"}}}}}}"
+      }
+    ]
   }
 }
