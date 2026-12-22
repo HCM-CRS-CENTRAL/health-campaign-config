@@ -442,14 +442,6 @@
                   "chartType": "metric",
                   "filter": "",
                   "headers": []
-                },
-                {
-                  "id": "bednetDstClosedRevisitedP",
-                  "name": "DSS_SI_ITN_DST_CLOSED_REVISITED",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
                 }
               ]
             },
