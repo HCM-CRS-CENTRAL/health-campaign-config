@@ -9905,5 +9905,587 @@
         "aggrQuery": "{\"aggs\":{\"F_Required\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.county.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
+  },
+  "bednetAttTiles": {
+    "chartName": "DSS_ITN_ATT_TILES",
+    "chartType": "rawResponse",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},{\"term\":{\"Data.attendanceLog.type.keyword\":\"ENTRY\"}}]}},\"aggs\":{\"m\":{\"filter\":{\"term\":{\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\":\"MORNING\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"precision_threshold\":40000}}}},\"e\":{\"filter\":{\"term\":{\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\":\"EVENING\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"precision_threshold\":40000}}}},\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}}}}}}",
+        "key": "log",
+        "transformData": "linearAggregation",
+        "select": {
+          "att_present": "all.buckets.all.F.present.value",
+          "att_morning": "all.buckets.all.F.m.n.value",
+          "att_evening": "all.buckets.all.F.e.n.value"
+        }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendee-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.attendee.denrollmentDate\"}}]}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}},\"regs\":{\"cardinality\":{\"field\":\"Data.attendee.registerId.keyword\",\"precision_threshold\":40000}}}}}}}}",
+        "key": "att",
+        "transformData": "linearAggregation",
+        "select": {
+          "att_enrolled": "all.buckets.all.F.n.value",
+          "att_registers": "all.buckets.all.F.regs.value"
+        }
+      }
+    ],
+    "aggregationPaths": [
+      "att_enrolled",
+      "att_registers",
+      "att_present",
+      "att_morning",
+      "att_evening",
+      "att_rate",
+      "att_retention"
+    ],
+    "merges": [
+      {
+        "mergeType": "linear",
+        "mergeKey": "DSS_ITN_ATT_TILES",
+        "flatten": true,
+        "datasets": [],
+        "outputMappings": [
+          {
+            "att_rate": "multiply(divide(att_present, att_enrolled), 100)"
+          },
+          {
+            "att_retention": "multiply(divide(att_evening, att_morning), 100)"
+          }
+        ]
+      }
+    ],
+    "cardsList": [
+      {
+        "id": "att_enrolled",
+        "labelKey": "DSS_ITN_TILE_ATT_ENROLLED",
+        "valuePath": "att_enrolled",
+        "valueType": "NUMBER",
+        "descriptionParams": {
+          "registers": "att_registers"
+        },
+        "colorRules": {
+          "type": "constant",
+          "color": "#0B4B66"
+        }
+      },
+      {
+        "id": "att_present",
+        "labelKey": "DSS_ITN_TILE_ATT_PRESENT",
+        "valuePath": "att_present",
+        "valueType": "NUMBER",
+        "descriptionParams": {
+          "morning": "att_morning",
+          "evening": "att_evening"
+        },
+        "colorRules": {
+          "type": "constant",
+          "color": "#0B4B66"
+        }
+      },
+      {
+        "id": "att_rate",
+        "labelKey": "DSS_ITN_TILE_ATT_RATE",
+        "valuePath": "att_rate",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "present": "att_present",
+          "enrolled": "att_enrolled"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "att_retention",
+        "labelKey": "DSS_ITN_TILE_ATT_RETENTION",
+        "valuePath": "att_retention",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "evening": "att_evening",
+          "morning": "att_morning"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      }
+    ],
+    "_comment": "Attendance row 1. Enrolled = attendee index, not de-enrolled (no date filter). Present = attended both sessions on the same day (ACTIVE ENTRY in MORNING and EVENING), at least one day in the selected dates. Rate = present / enrolled. Retention = people present in the evening / in the morning.",
+    "isCumulative": false,
+    "valueType": "number",
+    "showLabel": true,
+    "drillChart": "none",
+    "filterKeys": [],
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "hideInsights": true,
+    "hideHeaderDenomination": true
+  },
+  "bednetAttDaily": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Attendance row 2: distinct people present per day (session date Data.attendanceTime): morning, evening, both",
+    "chartName": "DSS_ITN_ATT_DAILY",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Morning session",
+      "Evening session",
+      "Both sessions"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},{\"term\":{\"Data.attendanceLog.type.keyword\":\"ENTRY\"}}]}},\"aggs\":{\"F_m\":{\"filter\":{\"term\":{\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\":\"MORNING\"}},\"aggs\":{\"Morning session\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"precision_threshold\":40000}}}}}},\"F_e\":{\"filter\":{\"term\":{\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\":\"EVENING\"}},\"aggs\":{\"Evening session\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"precision_threshold\":40000}}}}}},\"Both sessions\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "interval": "day"
+  },
+  "bednetAttByRole": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Attendance row 2: enrolled vs present (both sessions) by role group, role from the username (see file header)",
+    "chartName": "DSS_ITN_ATT_BY_ROLE",
+    "chartType": "line",
+    "aggregationPaths": [
+      "Enrolled",
+      "Present both sessions"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendee-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.attendee.denrollmentDate\"}}]}},\"aggs\":{\"Enrolled\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.userName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def u = doc[f].value.toLowerCase(); if (u.contains('-reg-dis-')) return params.rd; if (u.contains('-dist-sup-')) return params.ds; if (u.contains('-reg-')) return params.reg; return 'Other';\",\"params\":{\"reg\":\"Registrars\",\"rd\":\"Registrar-distributors\",\"ds\":\"District supervisors\"}},\"size\":10,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},{\"term\":{\"Data.attendanceLog.type.keyword\":\"ENTRY\"}}]}},\"aggs\":{\"Present both sessions\":{\"terms\":{\"script\":{\"source\":\"def f = 'Data.userName.keyword'; if (!doc.containsKey(f) || doc[f].size() == 0) return 'Other'; def u = doc[f].value.toLowerCase(); if (u.contains('-reg-dis-')) return params.rd; if (u.contains('-dist-sup-')) return params.ds; if (u.contains('-reg-')) return params.reg; return 'Other';\",\"params\":{\"reg\":\"Registrars\",\"rd\":\"Registrar-distributors\",\"ds\":\"District supervisors\"}},\"size\":10,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"n\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "showLabel": true,
+    "sort": "sortKeyAsc"
+  },
+  "bednetAttMarking": {
+    "chartName": "DSS_ITN_ATT_MARKING",
+    "chartType": "rawResponse",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"F\":{\"filter\":{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},\"aggs\":{\"logs\":{\"value_count\":{\"field\":\"Data.attendanceLog.id.keyword\"}},\"same_day\":{\"filter\":{\"script\":{\"script\":{\"source\":\"def c = 'Data.attendanceLog.auditDetails.createdTime'; def t = 'Data.attendanceLog.time'; doc[c].size() > 0 && doc[t].size() > 0 && doc[c].value - doc[t].value <= 86400000L\"}}}},\"gps\":{\"filter\":{\"exists\":{\"field\":\"Data.attendanceLog.additionalDetails.latitude\"}}},\"regs\":{\"cardinality\":{\"field\":\"Data.attendanceLog.registerId.keyword\",\"precision_threshold\":40000}},\"takers\":{\"cardinality\":{\"field\":\"Data.attendanceTakerUserName.keyword\",\"precision_threshold\":40000}}}}}}}}",
+        "key": "log",
+        "transformData": "linearAggregation",
+        "select": {
+          "mk_logs": "all.buckets.all.F.logs.value",
+          "mk_same_day": "all.buckets.all.F.same_day.doc_count",
+          "mk_gps": "all.buckets.all.F.gps.doc_count",
+          "mk_regs_marked": "all.buckets.all.F.regs.value",
+          "mk_takers": "all.buckets.all.F.takers.value"
+        }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendee-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.attendee.denrollmentDate\"}}]}},\"aggs\":{\"regs\":{\"cardinality\":{\"field\":\"Data.attendee.registerId.keyword\",\"precision_threshold\":40000}}}}}}}}",
+        "key": "att",
+        "transformData": "linearAggregation",
+        "select": {
+          "mk_regs_total": "all.buckets.all.F.regs.value"
+        }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-staff-index-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"F\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"TEAM_SUPERVISOR\"}},\"aggs\":{\"n\":{\"cardinality\":{\"field\":\"Data.userName.keyword\",\"precision_threshold\":40000}}}}}}}}",
+        "key": "staff",
+        "transformData": "linearAggregation",
+        "select": {
+          "mk_supervisors": "all.buckets.all.F.n.value"
+        }
+      }
+    ],
+    "aggregationPaths": [
+      "mk_regs_marked",
+      "mk_regs_total",
+      "mk_regs_pct",
+      "mk_takers",
+      "mk_supervisors",
+      "mk_takers_pct",
+      "mk_logs",
+      "mk_same_day",
+      "mk_same_day_pct",
+      "mk_gps",
+      "mk_gps_pct"
+    ],
+    "merges": [
+      {
+        "mergeType": "linear",
+        "mergeKey": "DSS_ITN_ATT_MARKING",
+        "flatten": true,
+        "datasets": [],
+        "outputMappings": [
+          {
+            "mk_regs_pct": "multiply(divide(mk_regs_marked, mk_regs_total), 100)"
+          },
+          {
+            "mk_takers_pct": "multiply(divide(mk_takers, mk_supervisors), 100)"
+          },
+          {
+            "mk_same_day_pct": "multiply(divide(mk_same_day, mk_logs), 100)"
+          },
+          {
+            "mk_gps_pct": "multiply(divide(mk_gps, mk_logs), 100)"
+          }
+        ]
+      }
+    ],
+    "cardsList": [
+      {
+        "id": "mk_registers",
+        "labelKey": "DSS_ITN_TILE_ATT_REGISTERS_MARKING",
+        "valuePath": "mk_regs_pct",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "marked": "mk_regs_marked",
+          "total": "mk_regs_total"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mk_takers",
+        "labelKey": "DSS_ITN_TILE_ATT_TAKERS_ACTIVE",
+        "valuePath": "mk_takers_pct",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "active": "mk_takers",
+          "total": "mk_supervisors"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mk_same_day",
+        "labelKey": "DSS_ITN_TILE_ATT_SAME_DAY",
+        "valuePath": "mk_same_day_pct",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "same": "mk_same_day",
+          "logs": "mk_logs"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mk_gps",
+        "labelKey": "DSS_ITN_TILE_ATT_GPS",
+        "valuePath": "mk_gps_pct",
+        "valueType": "PERCENTAGE",
+        "descriptionParams": {
+          "gps": "mk_gps",
+          "logs": "mk_logs"
+        },
+        "colorRules": {
+          "type": "range",
+          "ranges": [
+            {
+              "lt": 70,
+              "color": "#D4351C"
+            },
+            {
+              "gte": 70,
+              "lt": 90,
+              "color": "#E6A100"
+            },
+            {
+              "gte": 90,
+              "color": "#00703C"
+            }
+          ]
+        }
+      }
+    ],
+    "_comment": "Attendance row 3 (active logs in the selected dates). Registers marking = registers with a log / registers with enrolled staff. Takers active = distinct attendance takers / team supervisors in the staff index. Same day = log created within 24 h of the session time. GPS = logs with a latitude.",
+    "isCumulative": false,
+    "valueType": "number",
+    "showLabel": true,
+    "drillChart": "none",
+    "filterKeys": [],
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "hideInsights": true,
+    "hideHeaderDenomination": true
+  },
+  "bednetAttSummaryP": {
+    "valueType": "number",
+    "drillChart": "bednetAttSummaryD",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Attendance row 4: by district: enrolled (attendee index, not de-enrolled) and present (both sessions, at least one day in the selected dates) per role group (from the username) and in total; % = present / enrolled",
+    "chartName": "DSS_ITN_ATT_SUMMARY_P",
+    "chartType": "xtable",
+    "aggregationPaths": [
+      "Registrars enrolled",
+      "Registrars present",
+      "Registrar-distributors enrolled",
+      "Registrar-distributors present",
+      "District supervisors enrolled",
+      "District supervisors present",
+      "Total enrolled",
+      "Total present"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendee-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.attendee.denrollmentDate\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"F_0\":{\"filter\":{\"bool\":{\"filter\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-*\",\"case_insensitive\":true}}}],\"must_not\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}}]}},\"aggs\":{\"Registrars enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"F_1\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},\"aggs\":{\"Registrar-distributors enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"F_2\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}},\"aggs\":{\"District supervisors enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"Total enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},{\"term\":{\"Data.attendanceLog.type.keyword\":\"ENTRY\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"F_0\":{\"filter\":{\"bool\":{\"filter\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-*\",\"case_insensitive\":true}}}],\"must_not\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}}]}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Registrars present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"F_1\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Registrar-distributors present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"F_2\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"District supervisors present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Total present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}}}}}}"
+      }
+    ],
+    "plotLabel": "District",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Registrars present",
+          "Registrars enrolled"
+        ],
+        "newField": "Registrars attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Registrar-distributors present",
+          "Registrar-distributors enrolled"
+        ],
+        "newField": "Registrar-distributors attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "District supervisors present",
+          "District supervisors enrolled"
+        ],
+        "newField": "District supervisors attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Total present",
+          "Total enrolled"
+        ],
+        "newField": "Total attendance %"
+      }
+    ],
+    "filterKeys": [
+      {
+        "key": "district",
+        "column": "District"
+      }
+    ],
+    "kind": "drillDown"
+  },
+  "bednetAttSummaryD": {
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "insight": {},
+    "_comment": "Attendance row 4: by health facility: enrolled (attendee index, not de-enrolled) and present (both sessions, at least one day in the selected dates) per role group (from the username) and in total; % = present / enrolled",
+    "chartName": "DSS_ITN_ATT_SUMMARY_D",
+    "chartType": "xtable",
+    "aggregationPaths": [
+      "Registrars enrolled",
+      "Registrars present",
+      "Registrar-distributors enrolled",
+      "Registrar-distributors present",
+      "District supervisors enrolled",
+      "District supervisors present",
+      "Total enrolled",
+      "Total present"
+    ],
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendee-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.attendee.denrollmentDate\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"F_0\":{\"filter\":{\"bool\":{\"filter\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-*\",\"case_insensitive\":true}}}],\"must_not\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}}]}},\"aggs\":{\"Registrars enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"F_1\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},\"aggs\":{\"Registrar-distributors enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"F_2\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}},\"aggs\":{\"District supervisors enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}},\"Total enrolled\":{\"cardinality\":{\"field\":\"Data.attendee.individualId.keyword\",\"precision_threshold\":40000}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "Data.attendanceTime",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "liberia-attendance-log-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.attendanceLog.status.keyword\":\"ACTIVE\"}},{\"term\":{\"Data.attendanceLog.type.keyword\":\"ENTRY\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.healthFacility.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"F_0\":{\"filter\":{\"bool\":{\"filter\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-*\",\"case_insensitive\":true}}}],\"must_not\":[{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}}]}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Registrars present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"F_1\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-reg-dis-*\",\"case_insensitive\":true}}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Registrar-distributors present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"F_2\":{\"filter\":{\"wildcard\":{\"Data.userName.keyword\":{\"value\":\"*-dist-sup-*\",\"case_insensitive\":true}}},\"aggs\":{\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"District supervisors present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}},\"p\":{\"terms\":{\"field\":\"Data.attendanceLog.individualId.keyword\",\"size\":20000},\"aggs\":{\"d\":{\"date_histogram\":{\"field\":\"Data.attendanceTime\",\"calendar_interval\":\"day\",\"min_doc_count\":1},\"aggs\":{\"slots\":{\"cardinality\":{\"field\":\"Data.attendanceLog.additionalDetails.attendanceSlot.keyword\",\"precision_threshold\":40000}},\"both\":{\"bucket_selector\":{\"buckets_path\":{\"s\":\"slots\"},\"script\":\"params.s >= 2\"}}}},\"keep\":{\"bucket_selector\":{\"buckets_path\":{\"n\":\"d._bucket_count\"},\"script\":\"params.n > 0\"}},\"one\":{\"bucket_script\":{\"buckets_path\":{\"c\":\"_count\"},\"script\":\"1\"}}}},\"Total present\":{\"sum_bucket\":{\"buckets_path\":\"p>one\",\"gap_policy\":\"insert_zeros\"}}}}}}}}"
+      }
+    ],
+    "plotLabel": "Health Facility",
+    "hideHeaderDenomination": true,
+    "hideInsights": true,
+    "sort": "sortKeyAsc",
+    "computedFields": [
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Registrars present",
+          "Registrars enrolled"
+        ],
+        "newField": "Registrars attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Registrar-distributors present",
+          "Registrar-distributors enrolled"
+        ],
+        "newField": "Registrar-distributors attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "District supervisors present",
+          "District supervisors enrolled"
+        ],
+        "newField": "District supervisors attendance %"
+      },
+      {
+        "postAggregationTheory": "",
+        "actionName": "PercentageComputedField",
+        "fields": [
+          "Total present",
+          "Total enrolled"
+        ],
+        "newField": "Total attendance %"
+      }
+    ]
   }
 }

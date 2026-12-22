@@ -1653,6 +1653,120 @@
         },
         {
           "row": 1,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 4200,
+              "name": "DSS_ITN_V_ATT_OVERVIEW",
+              "label": "DSS_ITN_V_ATT_OVERVIEW",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttTiles",
+                  "name": "DSS_ITN_ATT_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 4201,
+              "name": "DSS_ITN_V_ATT_DAILY",
+              "label": "DSS_ITN_V_ATT_DAILY",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttDaily",
+                  "name": "DSS_ITN_ATT_DAILY",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 4202,
+              "name": "DSS_ITN_V_ATT_BY_ROLE",
+              "label": "DSS_ITN_V_ATT_BY_ROLE",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttByRole",
+                  "name": "DSS_ITN_ATT_BY_ROLE",
+                  "code": "",
+                  "chartType": "sideBySideBar",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 4203,
+              "name": "DSS_ITN_V_ATT_MARKING",
+              "label": "DSS_ITN_V_ATT_MARKING",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttMarking",
+                  "name": "DSS_ITN_ATT_MARKING",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 4204,
+              "name": "DSS_ITN_V_ATT_SUMMARY",
+              "label": "DSS_ITN_V_ATT_SUMMARY",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttSummaryP",
+                  "name": "DSS_ITN_ATT_SUMMARY_P",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 1,
           "name": "DSS_SI_ITN_TAB_COMPLAINTS",
           "vizArray": [
             {
@@ -3346,6 +3460,120 @@
                   "filter": "",
                   "headers": [],
                   "tabName": "DAYWISE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 5200,
+              "name": "DSS_ITN_V_ATT_OVERVIEW",
+              "label": "DSS_ITN_V_ATT_OVERVIEW",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttTiles",
+                  "name": "DSS_ITN_ATT_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 5201,
+              "name": "DSS_ITN_V_ATT_DAILY",
+              "label": "DSS_ITN_V_ATT_DAILY",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttDaily",
+                  "name": "DSS_ITN_ATT_DAILY",
+                  "code": "",
+                  "chartType": "line",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            },
+            {
+              "id": 5202,
+              "name": "DSS_ITN_V_ATT_BY_ROLE",
+              "label": "DSS_ITN_V_ATT_BY_ROLE",
+              "vizType": "chart",
+              "noUnit": false,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttByRole",
+                  "name": "DSS_ITN_ATT_BY_ROLE",
+                  "code": "",
+                  "chartType": "sideBySideBar",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 5203,
+              "name": "DSS_ITN_V_ATT_MARKING",
+              "label": "DSS_ITN_V_ATT_MARKING",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttMarking",
+                  "name": "DSS_ITN_ATT_MARKING",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_ITN_TAB_ATTENDANCE",
+          "vizArray": [
+            {
+              "id": 5204,
+              "name": "DSS_ITN_V_ATT_SUMMARY",
+              "label": "DSS_ITN_V_ATT_SUMMARY",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "bednetAttSummaryD",
+                  "name": "DSS_ITN_ATT_SUMMARY_D",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
                 }
               ]
             }
