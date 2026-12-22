@@ -3790,25 +3790,17 @@
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
-      "Households registered",
-      "Closed households (negated)"
+      "Closed households"
     ],
     "insight": {},
-    "_comment": "KPI DST-01: registered − closed",
+    "_comment": "Closed households: count of householdId on project tasks with administrationStatus CLOSED_HOUSEHOLD (any role) (project-task index only)",
     "queries": [
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "liberia-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"county\":\"Data.boundaryHierarchy.county.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "liberia-project-task-index-v1",
-        "aggrQuery": "{\"aggs\":{\"W_Closed_households_negated\":{\"filters\":{\"filters\":{\"all\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"CLOSED_HOUSEHOLD\"}}]}}}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.householdId.keyword\"}},\"Closed households (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"term\":{\"Data.administrationStatus.keyword\":\"CLOSED_HOUSEHOLD\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.householdId.keyword\"}}}}}}"
       }
     ]
   },
